@@ -222,6 +222,7 @@ class Identified extends gEditorial\Module
 
 		$this->action( 'template_newpost_beforetitle', 6, 8, FALSE, $this->base );
 		$this->filter( 'pairedrest_prepped_post', 3, 99, FALSE, $this->base );
+		$this->filter( 'pairedimports_fields', 6, 22, FALSE, $this->base );
 		$this->filter( 'pairedmetabox_tablelist_columns', 6, 12, FALSE, $this->base );
 		$this->filter( 'subcontent_provide_summary', 4, 8, FALSE, $this->base );
 		$this->filter( 'linediscovery_data_for_post', 4, 8, FALSE, $this->base );
@@ -468,6 +469,27 @@ class Identified extends gEditorial\Module
 		return array_merge( $prepped, [
 			$this->constant( 'restapi_attribute' ) => $this->get_identifier( $post ),
 		] );
+	}
+
+	public function pairedimports_fields(
+		array $fields,
+		mixed $post,
+		array $posttypes,
+		array $enabled,
+		array $required,
+		?string $context,
+	): array {
+
+		if ( ! $post = WordPress\Post::get( $post ) )
+			return $fields;
+
+		if ( ! $this->posttype_supported( $post->post_type ) )
+			return $fields;
+
+		// NOTE: prepends!
+		return array_merge( [
+			'identifier' => _x( 'Identifier', 'Column', 'geditorial-identified' ),
+		], $fields );
 	}
 
 	public function pairedmetabox_tablelist_columns(

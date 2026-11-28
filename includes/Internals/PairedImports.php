@@ -118,12 +118,15 @@ trait PairedImports
 	protected function pairedimports_define_fields(): array
 	{
 		return $this->get_strings( 'pairedimports', 'fields', [
-			'identifier' => _x( 'Identifier', 'Internal: PairedImports: Field', 'geditorial' ),
-			'title'      => _x( 'Title', 'Internal: PairedImports: Field', 'geditorial' ),
+			'title' => _x( 'Title', 'Internal: PairedImports: Field', 'geditorial' ),
 		] );
 	}
 
-	protected function pairedimports_get_fields( ?string $context = NULL, ?string $settings_key = NULL )
+	protected function pairedimports_get_fields(
+		mixed   $post         = FALSE,
+		array   $posttypes    = [],
+		?string $context      = NULL,
+		?string $settings_key = NULL )
 	{
 		$all      = $this->pairedimports_define_fields();
 		$required = [ 'title' ];
@@ -134,8 +137,11 @@ trait PairedImports
 			if ( in_array( $field, $required, TRUE ) || in_array( $field, $enabled, TRUE ) )
 				$fields[$field] = $label;
 
-		return $this->filters( 'pairedimports_fields',
+		// @hook `geditorial_pairedimports_fields`
+		return apply_filters( $this->hook_base( 'pairedimports', 'fields' ),
 			$fields,
+			$post,
+			$posttypes,
 			$enabled,
 			$required,
 			$context ?? 'display',
@@ -192,7 +198,7 @@ trait PairedImports
 				/* translators: `%s`: count number */
 				'countselected' => _x( '%s selected', 'Internal: PairedImports: String', 'geditorial' ),
 			] ),
-			'fields'  => $this->pairedimports_get_fields( 'edit' ),
+			'fields'  => $this->pairedimports_get_fields( $post, $posttypes, 'edit' ),
 			'config'  => [
 				'linked'       => $post->ID,
 				'route'        => WordPress\Post::getRestRoute( $post ),
