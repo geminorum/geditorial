@@ -6,6 +6,11 @@ use geminorum\gEditorial\Core;
 
 class IsIt extends Core\Base
 {
+	public static function term( false|int|string|array $term = '' ): bool
+	{
+		return ( is_tax( $term ) || is_tag( $term ) || is_category( $term ) );
+	}
+
 	/**
 	 * Checks compatibility with the current WordPress version.
 	 * @source `is_wp_version_compatible()`
@@ -408,6 +413,9 @@ class IsIt extends Core\Base
 
 		if ( function_exists( 'is_sitemap' ) && isset( $wp_query ) )
 			return is_sitemap();
+
+		// get_query_var( 'sitemap' )
+		// get_query_var( 'sitemap-stylesheet' )
 
 		return FALSE !== strpos( $_SERVER['REQUEST_URI'], 'wp-sitemap' );
 	}

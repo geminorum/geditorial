@@ -71,10 +71,10 @@ class Term extends Core\Base
 	 * Retrieves the user capability for a given term.
 	 * NOTE: caches the results
 	 *
-	 * @param  mixed       $term
-	 * @param  null|string $capability
-	 * @param  int|null    $user_id
-	 * @param  bool        $fallback
+	 * @param mixed $term
+	 * @param null|string $capability
+	 * @param null|int $user_id
+	 * @param bool $fallback
 	 * @return bool
 	 */
 	public static function can( mixed $term, ?string $capability, ?int $user_id = NULL, bool $fallback = FALSE ): bool
@@ -510,6 +510,17 @@ class Term extends Core\Base
 		return wp_insert_term( $term, $taxonomy, [ 'slug' => $slug ] );
 	}
 
+	public static function prop( mixed $term, string $prop = 'name', ?string $fallback = '' ): ?string
+	{
+		if ( ! $term = self::get( $term ) )
+			return $fallback;
+
+		if ( isset( $term->{$prop} ) )
+			return $term->{$prop};
+
+		return $fallback;
+	}
+
 	/**
 	 * Retrieves a term object default properties.
 	 *
@@ -586,7 +597,6 @@ class Term extends Core\Base
 
 	/**
 	 * Returns default term information to use when populating the `New Term` form.
-	 * @source `get_default_post_to_edit()`
 	 *
 	 * @param string $taxonomy
 	 * @return object
