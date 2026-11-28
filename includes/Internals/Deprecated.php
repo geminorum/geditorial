@@ -9,6 +9,47 @@ use geminorum\gEditorial\WordPress;
 
 trait Deprecated
 {
+	// NOTE: do not use `thick-box` anymore!
+	// NOTE: must `add_thickbox()` on load
+	#[\Deprecated()]
+	public function do_render_thickbox_mainbutton(
+		object $post,
+		string $context = 'framepage',
+		array  $extra   = [],
+		bool   $inline  = FALSE,
+		string $width   = '800',
+	): void {
+
+		// NOTE: for inline only: modal id must be: `{$base}-{$module}-thickbox-{$context}`
+		if ( $inline && $context && method_exists( $this, self::und( 'admin_footer', $context ) ) )
+			$this->action( 'admin_footer', 0, 20, $context );
+
+		$name  = Services\CustomPostType::getLabel( $post->post_type, 'singular_name' );
+		$title = $this->get_string( 'mainbutton_title', $context ?: $post->post_type, 'metabox', NULL );
+		$text  = $this->get_string( 'mainbutton_text', $context ?: $post->post_type, 'metabox', $name );
+
+		if ( $inline )
+			// WTF: thick-box bug: does not process the query arguments after `TB_inline`!
+			$link = '#TB_inline?dummy=dummy&width='.$width.'&inlineId='.$this->classs( 'thickbox', $context ).( $extra ? '&'.http_build_query( $extra ) : '' ); // &modal=true
+
+		else
+			// WTF: thick-box bug: does not pass the query arguments after `TB_iframe`!
+			$link = $this->get_adminpage_url( TRUE, array_merge( [
+				'linked'   => $post->ID,
+				'noheader' => 1,
+				'width'    => $width,
+			], $extra, [ 'TB_iframe' => 'true' ] ), $context );
+
+		$html = Core\HTML::tag( 'a', [
+			'href'  => $link,
+			'id'    => $this->classs( 'mainbutton', $context ),
+			'class' => Core\Link::buttonClass( FALSE, [ '-button-full', '-button-icon', '-mainbutton', 'thickbox' ] ),
+			'title' => $title ? sprintf( $title, WordPress\Post::title( $post, $name ), $name ) : FALSE,
+		], sprintf( $text, Services\Icons::get( $this->module->icon ), $name ) );
+
+		echo Core\HTML::wrap( $html, 'field-wrap -buttons' );
+	}
+
 	// OVERRIDE: if has no admin menu but using the hook
 	#[\Deprecated( 'USE `$this->get_adminpage_url( FALSE )`' )]
 	public function get_adminmenu( $page = TRUE, $extra = [] )
@@ -138,7 +179,7 @@ trait Deprecated
 
 	// DEFAULT METHOD
 	#[\Deprecated()]
-	public function dISABLED_render_metabox( object $post, false|array $box, array $fields = NULL, ?string $context = NULL ): void
+	public function dISABLED_render_metabox( object $post, false|array $box, ?array $fields = NULL, ?string $context = NULL ): void
 	{
 		$fields ??= $this->get_posttype_fields( $post->post_type );
 

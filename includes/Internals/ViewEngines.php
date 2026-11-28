@@ -9,9 +9,25 @@ defined( 'ABSPATH' ) || die( header( 'HTTP/1.0 403 Forbidden' ) );
 
 trait ViewEngines
 {
-
+	/**
+	 * Holds the current system base identifier.
+	 *
+	 * @var string
+	 */
 	protected $base = NULL;
-	protected $key  = NULL;
+
+	/**
+	 * Holds the current module key identifier.
+	 *
+	 * @var string
+	 */
+	protected $key = NULL;
+
+	/**
+	 * Holds the current module path directory.
+	 *
+	 * @var string
+	 */
 	protected $path = NULL;
 
 	protected $view_engines = [];
@@ -111,7 +127,7 @@ trait ViewEngines
 	protected function viewengine__get( string $path = '' ): object
 	{
 		$args = [
-			'cache_file_mode' => FS_CHMOD_FILE,
+			'cache_file_mode' => self::const( 'FS_CHMOD_FILE', Core\File::FS_CHMOD_FILE ),
 			'cache'           => get_temp_dir(),
 
 			'template_class_prefix' => sprintf( '__%s_%s_', $this->base, $this->key ),

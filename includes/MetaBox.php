@@ -654,13 +654,17 @@ class MetaBox extends WordPress\Main
 			'lazy_load_term_meta'    => FALSE,
 		];
 
-		// FIXME: WORKING BUT: creates problem with old setups
-		// that main post is not connected to the paired term.
-		// if ( $taxonomy )
-		// 	$args['tax_query'] = [ [
-		// 		'taxonomy' => $taxonomy,
-		// 		'operator' => 'EXISTS',
-		// 	] ];
+		/***
+			WTF?!: WORKING BUT: creates problem with old setups
+			that main post is not connected to the paired term.
+			```
+			if ( $taxonomy )
+				$args['tax_query'] = [ [
+					'taxonomy' => $taxonomy,
+					'operator' => 'EXISTS',
+				] ];
+			```
+		**/
 
 		$query = new \WP_Query();
 		$posts = $query->query( $args );
@@ -909,6 +913,7 @@ class MetaBox extends WordPress\Main
 				'class' => '-wrap field-wrap -select',
 				'title' => $obj->labels->menu_name,
 			], $terms );
+
 		else
 			self::fieldEmptyTaxonomy( $obj, NULL, $post->post_type );
 	}
@@ -979,7 +984,7 @@ class MetaBox extends WordPress\Main
 			'field_class' => 'wp-tab-panel',
 			'taxonomy'    => $object->name,
 			'edit'        => $edit,
-			'name'        => $name ?: self::dsh( static::BASE, 'object_tax' )
+			'name'        => $name ?: self::dsh( static::BASE, 'object_tax' ),
 		] );
 
 		echo '</td></tr>'.$after;
@@ -1007,7 +1012,12 @@ class MetaBox extends WordPress\Main
 		if ( empty( $data ) || ! is_array( $data ) )
 			return FALSE;
 
-		$result = wp_set_object_terms( $object_id, Core\Arraay::prepNumeral( $data ), $object->name, FALSE );
+		$result = wp_set_object_terms(
+			$object_id,
+			Core\Arraay::prepNumeral( $data ),
+			$object->name,
+			FALSE,
+		);
 
 		clean_object_term_cache( $object_id, $object->name );
 
@@ -1016,8 +1026,7 @@ class MetaBox extends WordPress\Main
 
 	public static function getFieldDefaults( string $field, ?string $module = NULL ): array
 	{
-		// if ( ! $module ??= static::MODULE )
-		// 	return FALSE;
+		// `if ( ! $module ??= static::MODULE ) return FALSE;`
 
 		return [
 			'name'         => $field,

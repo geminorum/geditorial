@@ -337,7 +337,7 @@ class Settings extends WordPress\Main
 			return sprintf(
 				/* translators: `%s`: options */
 				_x( '&ndash; Select %s &ndash;', 'Settings: Dropdown Select Option None', 'geditorial-admin' ),
-				$string
+				$string,
 			);
 
 		return _x( '&ndash; Select &ndash;', 'Settings: Dropdown Select Option None', 'geditorial-admin' );
@@ -349,7 +349,7 @@ class Settings extends WordPress\Main
 			return sprintf(
 				/* translators: `%s`: options */
 				_x( 'None %s', 'Settings: Radio Select Option None', 'geditorial-admin' ),
-				$string
+				$string,
 			);
 
 		return _x( 'None', 'Settings: Radio Select Option None', 'geditorial-admin' );
@@ -361,7 +361,7 @@ class Settings extends WordPress\Main
 			return sprintf(
 				/* translators: `%s`: options */
 				_x( '&ndash; All %s &ndash;', 'Settings: Dropdown Select Option All', 'geditorial-admin' ),
-				$string
+				$string,
 			);
 
 		return _x( '&ndash; All &ndash;', 'Settings: Dropdown Select Option All', 'geditorial-admin' );
@@ -383,7 +383,11 @@ class Settings extends WordPress\Main
 			case 'on'   : $string = _x( 'on', 'Settings: Field Separate', 'geditorial-admin' );    break;
 		}
 
-		printf( '%s<span class="-field-sep">&nbsp;&mdash; %s &mdash;&nbsp;</span>%s', $before, $string, $after );
+		printf( '%s<span class="-field-sep">&nbsp;&mdash; %s &mdash;&nbsp;</span>%s',
+			$before,
+			$string,
+			$after,
+		);
 	}
 
 	public static function fieldAfterText( false|string $text, string $wrap = 'span', string $class = '-text-wrap' ): string
@@ -391,7 +395,7 @@ class Settings extends WordPress\Main
 		return $text ? Core\HTML::tag( $wrap, [ 'class' => '-field-after '.$class ], $text ) : '';
 	}
 
-	public static function fieldAfterIcon( $url = '', $title = NULL, $icon = 'info' ): string
+	public static function fieldAfterIcon( string $url = '', ?string $title = NULL, mixed $icon = 'info' ): string
 	{
 		if ( ! $url )
 			return '';
@@ -404,7 +408,8 @@ class Settings extends WordPress\Main
 				'tooltip'     => $title ?? _x( 'See More Information', 'Settings', 'geditorial-admin' ),
 				'tooltip-pos' => Core\L10n::rtl() ? 'left' : 'right',
 			],
-		], Core\HTML::getDashicon( $icon ) );
+		// `], Core\HTML::getDashicon( $icon ) );`
+		], Services\Icons::get( $icon ) );
 
 		return '<span class="-field-after -icon-wrap">'.$html.'</span>';
 	}
@@ -413,21 +418,24 @@ class Settings extends WordPress\Main
 	public static function fieldAfterPostTypeConstant(): string
 	{
 		return self::fieldAfterIcon( '#',
-			_x( 'Must not exceed 20 characters and may only contain lowercase alphanumeric characters, dashes, and underscores.', 'Setting: Setting Info', 'geditorial-admin' ) );
+			_x( 'Must not exceed 20 characters and may only contain lowercase alphanumeric characters, dashes, and underscores.', 'Setting: Setting Info', 'geditorial-admin' ),
+		);
 	}
 
 	// NOTE: @see `WordPress\Taxonomy::NAME_INPUT_PATTERN`
 	public static function fieldAfterTaxonomyConstant(): string
 	{
 		return self::fieldAfterIcon( '#',
-			_x( 'Must not exceed 32 characters and may only contain lowercase alphanumeric characters, dashes, and underscores.', 'Setting: Setting Info', 'geditorial-admin' ) );
+			_x( 'Must not exceed 32 characters and may only contain lowercase alphanumeric characters, dashes, and underscores.', 'Setting: Setting Info', 'geditorial-admin' ),
+		);
 	}
 
 	// NOTE: @see `WordPress\ShortCode::NAME_INPUT_PATTERN`
 	public static function fieldAfterShortCodeConstant(): string
 	{
 		return self::fieldAfterIcon( '#',
-			_x( 'Do not use spaces or reserved characters.', 'Setting: Setting Info', 'geditorial-admin' ) );
+			_x( 'Do not use spaces or reserved characters.', 'Setting: Setting Info', 'geditorial-admin' ),
+		);
 	}
 
 	/**
@@ -508,7 +516,7 @@ class Settings extends WordPress\Main
 			self::dsh( static::BASE, 'admin-wrap' ),
 			self::dsh( static::BASE, $context ),
 			self::dsh( static::BASE, $context, $sub ),
-			self::dsh( 'sub', $sub )
+			self::dsh( 'sub', $sub ),
 		).'">';
 	}
 
@@ -539,14 +547,14 @@ class Settings extends WordPress\Main
 
 	// @REF: `get_admin_page_title()`
 	public static function headerTitle(
-		?string $context = NULL,
-		?string $title = NULL,
-		null|false|string|array $back = NULL,
-		?string $to = NULL,
-		string|array|false $icon = '',
-		false|int $count = FALSE,
-		bool $search = FALSE,
-		bool $filters = FALSE,
+		?string                 $context = NULL,
+		?string                 $title   = NULL,
+		null|false|string|array $back    = NULL,
+		?string                 $to      = NULL,
+		string|array|false      $icon    = '',
+		false|int               $count   = FALSE,
+		bool                    $search  = FALSE,
+		bool                    $filters = FALSE,
 	): void {
 
 		$system = Plugin::system();
@@ -561,7 +569,7 @@ class Settings extends WordPress\Main
 			$to = $system ? sprintf(
 				/* translators: `%s`: system string */
 				_x( 'Back to %s', 'Settings', 'geditorial-admin' ),
-				$system
+				$system,
 			) : _x( 'Back to Editorial', 'Settings', 'geditorial-admin' );
 
 		if ( is_array( $icon ) )
@@ -618,10 +626,10 @@ class Settings extends WordPress\Main
 	}
 
 	public static function sideOpen(
-		?string $title = NULL,
-		?string $uri = '',
-		?string $active = '',
-		array $subs = [],
+		?string           $title   = NULL,
+		?string           $uri     = '',
+		?string           $active  = '',
+		array             $subs    = [],
 		null|false|string $heading = NULL,
 	): void {
 
@@ -654,7 +662,7 @@ class Settings extends WordPress\Main
 			return;
 
 		Core\HTML::h2( $subtitle, 'wp-heading-inline settings-title' );
-		// echo '<hr class="wp-header-end">'; // NOTE: notices will be pulled after this!
+		// `echo '<hr class="wp-header-end">';` // NOTE: notices will be pulled after this!
 	}
 
 	public static function sideClose(): void
@@ -733,7 +741,7 @@ class Settings extends WordPress\Main
 			$extra[] = sprintf(
 				/* translators: `%s`: count */
 				_x( '%s item(s) counted!', 'Settings: Message', 'geditorial-admin' ),
-				Core\Number::format( $_REQUEST['count'] )
+				Core\Number::format( $_REQUEST['count'] ),
 			);
 
 		return count( $extra ) ? ' ('.implode( WordPress\Strings::separator(), $extra ).')' : '';
@@ -763,7 +771,7 @@ class Settings extends WordPress\Main
 	{
 		return [ 'onclick' => sprintf(
 			'return confirm(\'%s\')',
-			Core\HTML::escape( $message ?? _x( 'Are you sure? This operation can not be undone.', 'Settings: Confirm', 'geditorial-admin' ) )
+			Core\HTML::escape( $message ?? _x( 'Are you sure? This operation can not be undone.', 'Settings: Confirm', 'geditorial-admin' ) ),
 		) ];
 	}
 
@@ -861,7 +869,7 @@ class Settings extends WordPress\Main
 			sprintf(
 				/* translators: `%s`: count */
 				$message ?? _x( '%s Counted!', 'Settings: Message', 'geditorial-admin' ),
-				Core\Number::format( $count ?? self::req( 'count', 0 ) )
+				Core\Number::format( $count ?? self::req( 'count', 0 ) ),
 			),
 			$class.' fade',
 		);
@@ -880,7 +888,7 @@ class Settings extends WordPress\Main
 			return sprintf(
 				/* translators: `%s`: message */
 				_x( 'huh? %s', 'Settings: Message', 'geditorial-admin' ),
-				$message
+				$message,
 			);
 
 		return _x( 'huh?', 'Settings: Message', 'geditorial-admin' );
@@ -914,7 +922,7 @@ class Settings extends WordPress\Main
 			'readonly'       => FALSE,
 
 			'default'  => '',
-			'defaults' => [],   // default value to ignore && override the saved
+			'defaults' => [],   // Default value to ignore && override the saved
 
 			'option_group' => 'settings',
 			'option_base'  => 'geditorial',
@@ -925,16 +933,16 @@ class Settings extends WordPress\Main
 			'name_attr'  => NULL,    // override
 			'step_attr'  => '1',     // for number type
 			'min_attr'   => '0',     // for number type
-			'rows_attr'  => '5',     // for textarea type
-			'cols_attr'  => '45',    // for textarea type
+			'rows_attr'  => '5',     // for `textarea` type
+			'cols_attr'  => '45',    // for `textarea` type
 
 			'placeholder' => FALSE,
-			'constant'    => FALSE,   // override value if constant defined & disabling
+			'constant'    => FALSE,   // Override value if constant defined & disabling
 			'ortho'       => FALSE,
 			'validator'   => NULL,
 
-			'data'   => [],     // data attr
-			'extra'  => [],     // extra args to pass to deeper generator
+			'data'   => [],     // data attribute
+			'extra'  => [],     // Extra arguments to pass to deeper generator
 			'hidden' => [],     // extra hidden values
 			'cap'    => NULL,
 
@@ -1019,7 +1027,7 @@ class Settings extends WordPress\Main
 
 			$value = $args['options'][$args['field']];
 
-			// override: using settings default instead of module's option
+			// NOTE: override using settings default instead of module's option.
 			if ( isset( $args['defaults'][$args['field']] )
 				&& $value === $args['defaults'][$args['field']] )
 					$value = $args['default'];

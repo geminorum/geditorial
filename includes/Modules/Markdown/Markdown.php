@@ -594,7 +594,11 @@ class Markdown extends gEditorial\Module
 		if ( ! current_user_can( 'unfiltered_html' ) )
 			$data['post_content'] = wp_kses_post( $data['post_content'] );
 
-		$data['meta_input'][$this->constant( 'metakey_is_markdown' )] = TRUE;
+		WordPress\PostMeta::store(
+			$this->constant( 'metakey_is_markdown' ),
+			TRUE,
+			$postarr['ID'] ?? FALSE,
+		);
 
 		return $data;
 	}

@@ -2386,7 +2386,7 @@ class Terms extends gEditorial\Module
 
 		$node_id = $this->classs();
 
-		if ( is_tax() || is_tag() || is_category() ) {
+		if ( WordPress\IsIt::term() ) {
 
 			if ( ! $term = get_queried_object() )
 				return;

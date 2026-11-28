@@ -45,7 +45,7 @@ class StaticCovers extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'Reference Meta-key for %s', 'Setting Title', 'geditorial-static-covers' ),
-					Core\HTML::tag( 'i', $posttype_label )
+					Core\HTML::tag( 'i', $posttype_label ),
 				),
 				'description' => _x( 'Defines reference meta-key for the post-type.', 'Setting Description', 'geditorial-static-covers' ),
 				'field_class' => [ 'regular-text', 'code-text' ],
@@ -60,12 +60,12 @@ class StaticCovers extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'URL Template for %s', 'Setting Title', 'geditorial-static-covers' ),
-					Core\HTML::tag( 'i', $posttype_label )
+					Core\HTML::tag( 'i', $posttype_label ),
 				),
 				'description'  => sprintf(
 					/* translators: `%s`: supported object tokens */
 					_x( 'Defines default URL template for the post-type. Available tokens are %s.', 'Setting Description', 'geditorial-static-covers' ),
-					$posttype_tokens
+					$posttype_tokens,
 				),
 				'field_class' => [ 'semi-large-text', 'code-text' ],
 			];
@@ -76,12 +76,12 @@ class StaticCovers extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'Path Template for %s', 'Setting Title', 'geditorial-static-covers' ),
-					Core\HTML::tag( 'i', $posttype_label )
+					Core\HTML::tag( 'i', $posttype_label ),
 				),
 				'description'  => sprintf(
 					/* translators: `%s`: supported object tokens */
 					_x( 'Defines default path template for the post-type. Available tokens are %s.', 'Setting Description', 'geditorial-static-covers' ),
-					$posttype_tokens
+					$posttype_tokens,
 				),
 				'field_class' => [ 'semi-large-text', 'code-text' ],
 				'after'       => gEditorial\Settings::fieldAfterText( Core\File::normalize( ABSPATH ), 'code' ),
@@ -92,7 +92,7 @@ class StaticCovers extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'Support Counter for %s', 'Setting Title', 'geditorial-static-covers' ),
-					Core\HTML::tag( 'i', $posttype_label )
+					Core\HTML::tag( 'i', $posttype_label ),
 				),
 				'description' => _x( 'Supports number counter token for the post-type.', 'Setting Description', 'geditorial-static-covers' ),
 			];
@@ -103,7 +103,7 @@ class StaticCovers extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'Max Counter for %s', 'Setting Title', 'geditorial-static-covers' ),
-					Core\HTML::tag( 'i', $posttype_label )
+					Core\HTML::tag( 'i', $posttype_label ),
 				),
 				'description' => _x( 'Defines maximum number of the counter for the post-type.', 'Setting Description', 'geditorial-static-covers' ),
 				'default'     => '10',
@@ -122,7 +122,7 @@ class StaticCovers extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'Reference Meta-key for %s', 'Setting Title', 'geditorial-static-covers' ),
-					Core\HTML::tag( 'i', $taxonomy_label )
+					Core\HTML::tag( 'i', $taxonomy_label ),
 				),
 				'description' => _x( 'Defines reference meta-key for the taxonomy.', 'Setting Description', 'geditorial-static-covers' ),
 				'field_class' => [ 'regular-text', 'code-text' ],
@@ -137,12 +137,12 @@ class StaticCovers extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'URL Template for %s', 'Setting Title', 'geditorial-static-covers' ),
-					Core\HTML::tag( 'i', $taxonomy_label )
+					Core\HTML::tag( 'i', $taxonomy_label ),
 				),
 				'description' => sprintf(
 					/* translators: `%s`: supported object tokens */
 					_x( 'Defines default URL template for the taxonomy. Available tokens are %s.', 'Setting Description', 'geditorial-static-covers' ),
-					$taxonomy_tokens
+					$taxonomy_tokens,
 				),
 				'field_class' => [ 'semi-large-text', 'code-text' ],
 			];
@@ -153,12 +153,12 @@ class StaticCovers extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'Path Template for %s', 'Setting Title', 'geditorial-static-covers' ),
-					Core\HTML::tag( 'i', $taxonomy_label )
+					Core\HTML::tag( 'i', $taxonomy_label ),
 				),
 				'description' => sprintf(
 					/* translators: `%s`: supported object tokens */
 					_x( 'Defines default path template for the taxonomy. Available tokens are %s.', 'Setting Description', 'geditorial-static-covers' ),
-					$taxonomy_tokens
+					$taxonomy_tokens,
 				),
 				'field_class' => [ 'semi-large-text', 'code-text' ],
 				'after'       => gEditorial\Settings::fieldAfterText( Core\File::normalize( ABSPATH ), 'code' ),
@@ -169,7 +169,7 @@ class StaticCovers extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'Support Counter for %s', 'Setting Title', 'geditorial-static-covers' ),
-					Core\HTML::tag( 'i', $taxonomy_label )
+					Core\HTML::tag( 'i', $taxonomy_label ),
 				),
 				'description' => _x( 'Supports number counter token for the taxonomy.', 'Setting Description', 'geditorial-static-covers' ),
 			];
@@ -180,7 +180,7 @@ class StaticCovers extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'Max Counter for %s', 'Setting Title', 'geditorial-static-covers' ),
-					Core\HTML::tag( 'i', $taxonomy_label )
+					Core\HTML::tag( 'i', $taxonomy_label ),
 				),
 				'description' => _x( 'Defines maximum number of the counter for the taxonomy.', 'Setting Description', 'geditorial-static-covers' ),
 				'default'     => '10',
@@ -265,7 +265,7 @@ class StaticCovers extends gEditorial\Module
 		$this->register_shortcode( 'post_cover_shortcode' );
 		$this->register_shortcode( 'term_cover_shortcode' );
 
-		// 'GNETWORK_USER_IDENTITY_NUMBER' => 'identity_number',
+		// `'GNETWORK_USER_IDENTITY_NUMBER' => 'identity_number',`
 		// get_avatar( $user_id );
 		// $this->filter( 'user_profile_picture_description', 2, 99 );
 		// public function user_profile_picture_description ( $description, $profile_user ) {}
@@ -491,14 +491,19 @@ class StaticCovers extends gEditorial\Module
 		return Core\Number::zeroise( $start, $this->get_setting( 'counter_threshold', 2 ) );
 	}
 
-	private function _get_html_image( string $src, ?string $title = NULL, string|array $class = '' ): string
+	private function _get_html_image( string $src, ?string $title = NULL, string|array $class = '', ?string $style = NULL ): string
 	{
 		return Core\HTML::tag( 'a', [
 			'href'   => $src,
 			'title'  => $title ?: FALSE,
 			'class'  => 'thickbox',
 			'target' => '_blank',
-		], Core\HTML::img( $src, $class ) );
+		], Core\HTML::tag( 'img', [
+			'src'   => $src,
+			'class' => $class,
+			'style' => $style ?: FALSE,
+			'alt' => '',
+		], NULL ) );
 	}
 
 	// NOTE: counter starts from `0`
@@ -957,7 +962,7 @@ class StaticCovers extends gEditorial\Module
 	public function term_cover_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
 	{
 		$args = WordPress\ShortCode::attributes( [
-			'id' => ( is_tax() || is_tag() || is_category() ) ? get_queried_object_id() : NULL,
+			'id' => WordPress\IsIt::term() ? get_queried_object_id() : NULL,
 
 			'check'     => NULL,     // cap check, `NULL` for default, `FALSE` to disable
 			'link'      => NULL,     // `parent`/`image`/`FALSE`
@@ -1027,7 +1032,7 @@ class StaticCovers extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'term_cover_shortcode' ),
-			$args
+			$args,
 		);
 	}
 

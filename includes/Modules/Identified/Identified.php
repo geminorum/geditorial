@@ -454,13 +454,13 @@ class Identified extends gEditorial\Module
 			Core\HTML::desc( sprintf(
 				/* translators: `%s`: supported object label */
 				_x( 'Warning: Already an entry identified: %s', 'Message', 'geditorial-identified' ),
-				WordPress\Post::fullTitle( $already, 'edit' )
+				WordPress\Post::fullTitle( $already, 'edit' ),
 			), TRUE, '-already alert alert-warning' );
 
 		echo '</div>';
 	}
 
-	public function pairedrest_prepped_post( $prepped, object $post, $parent )
+	public function pairedrest_prepped_post( array $prepped, object $post, $parent ): array
 	{
 		if ( ! $this->posttype_supported( $post->post_type ) )
 			return $prepped;
@@ -510,11 +510,11 @@ class Identified extends gEditorial\Module
 		return $this->filters( 'get_posttype_identifier',
 			get_post_meta( $post->ID, $metakey, TRUE ),
 			$post,
-			$metakey
+			$metakey,
 		);
 	}
 
-	public function get_identifier_link( $data, $type = 'code', $extra = [] )
+	public function get_identifier_link( string $data, string $type = 'code', array $extra = [] ): string
 	{
 		return get_option( 'permalink_structure' )
 			? add_query_arg( $extra, sprintf( '%s/%s/%s', Core\URL::untrail( get_bloginfo( 'url' ) ), $type, $data ) )

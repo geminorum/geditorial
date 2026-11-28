@@ -119,6 +119,7 @@ class Modified extends gEditorial\Module
 	protected function get_module_blocktypes(): array
 	{
 		return [
+			// @block: `geditorial-modified/entry`
 			'entry' => [
 				'category' => 'widgets',
 				'icon'     => 'clock',
@@ -201,8 +202,9 @@ class Modified extends gEditorial\Module
 		if ( $this->check_hidden_metabox( $box ) )
 			return;
 
-		$type = $this->posttypes();
-		$args = [
+		$query = new \WP_Query();
+		$type  = $this->posttypes();
+		$args  = [
 			'orderby'     => 'modified',
 			'post_type'   => $type,
 			'post_status' => WordPress\Status::acceptable( $type ),
@@ -217,9 +219,9 @@ class Modified extends gEditorial\Module
 			'lazy_load_term_meta'    => FALSE,
 		];
 
-		$query = new \WP_Query();
-
-		$columns = [ 'title' => Services\Tablelist::columnPostTitleSummary() ];
+		$columns = [
+			'title' => Services\Tablelist::columnPostTitleSummary(),
+		];
 
 		if ( $this->get_setting( 'dashboard_statuses', FALSE ) )
 			$columns['status'] = Services\Tablelist::columnPostStatusSummary();
@@ -297,8 +299,12 @@ class Modified extends gEditorial\Module
 		$this->wrap_content_insert( $html, $extra );
 	}
 
-	public function blocktype_entry_render_callback( array $attributes, string $content ): string
-	{
+	public function blocktype_entry_render_callback(
+		array   $attributes = [],
+		string  $content    = '',
+		?object $block      = NULL,
+	): string {
+
 		$supported = $this->posttypes();
 
 		if ( is_singular( $supported ) )
@@ -398,7 +404,7 @@ class Modified extends gEditorial\Module
 			Core\Date::htmlDateTime(
 				$post->post_modified,
 				$format ?? gEditorial\Datetime::dateFormats( $this->get_setting( 'insert_format', 'dateonly' ) ),
-				gEditorial\Datetime::dateFormat( $post->post_modified, 'fulltime' )
+				gEditorial\Datetime::dateFormat( $post->post_modified, 'fulltime' ),
 			)
 		);
 	}
@@ -462,7 +468,7 @@ class Modified extends gEditorial\Module
 			$args['link'] ? Core\Link::get( $html, $args['link'] ) : $html,
 			$this->constant( 'site_modified_shortcode' ),
 			$args,
-			FALSE
+			FALSE,
 		);
 	}
 
@@ -523,7 +529,7 @@ class Modified extends gEditorial\Module
 
 		return Core\Date::get(
 			$format ?? gEditorial\Datetime::dateFormats( 'daydate' ),
-			$results[0]->{$date}
+			$results[0]->{$date},
 		);
 	}
 
@@ -616,6 +622,11 @@ class Modified extends gEditorial\Module
 				'class' => 'text-bg-dark', // `text-bg-danger`
 			];
 
-		return $this->filters( 'data_summary', $data, $post, $context, $format );
+		return $this->filters( 'data_summary',
+			$data,
+			$post,
+			$context,
+			$format,
+		);
 	}
 }

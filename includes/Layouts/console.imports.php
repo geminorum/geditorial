@@ -34,6 +34,7 @@ $files = [
 	// 'Test_IBAN',
 	// 'Test_ISBN',
 	// 'Test_LatLng',
+	// 'Test_LatLng_2',
 	// 'Test_GeoHash',
 	// 'Test_Gpx',
 	// 'Test_Mime',

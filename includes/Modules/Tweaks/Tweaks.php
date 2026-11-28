@@ -206,7 +206,6 @@ class Tweaks extends gEditorial\Module
 				'order_column_title'    => _x( 'Order', 'Column Title', 'geditorial-tweaks' ),
 				'user_column_title'     => _x( 'User', 'Column Title', 'geditorial-tweaks' ),
 				'contacts_column_title' => _x( 'Contacts', 'Column Title', 'geditorial-tweaks' ),
-				'id_column_title'       => _x( 'ID', 'Column Title', 'geditorial-tweaks' ),
 			],
 			'js' => [
 				'editpost' => [
@@ -234,11 +233,11 @@ class Tweaks extends gEditorial\Module
 				'age_group'      ,   // `WasBorn` Module
 				'year_of_birth'  ,   // `WasBorn` Module
 				'checklist_item' ,   // has it's own overview
-			] + $extra, $this->keep_taxonomies )
+			] + $extra, $this->keep_taxonomies ),
 		);
 	}
 
-	private function _get_posttypes_support_feature( $feature, $extra_excludes = [] )
+	private function _get_posttypes_support_feature( string $feature, array $extra_excludes = [] ): array
 	{
 		$posttypes = [];
 		$supported = get_post_types_by_support( $feature );
@@ -252,7 +251,7 @@ class Tweaks extends gEditorial\Module
 	}
 
 	// internal helper
-	private function _get_posttypes_support_exclude( $extra = [] )
+	private function _get_posttypes_support_exclude( array $extra = [] ): array
 	{
 		$supported = WordPress\PostType::get( 0, [ 'show_ui' => TRUE ] );
 		$excluded  = Core\Arraay::prepString( $this->posttypes_excluded( $extra ) );
@@ -355,8 +354,8 @@ class Tweaks extends gEditorial\Module
 		add_filter( 'manage_edit-'.$posttype.'_sortable_columns', [ $this, 'sortable_columns' ] );
 		add_action( 'manage_'.$posttype.'_posts_custom_column', [ $this, 'posts_custom_column' ], 10, 2 );
 
-		// add_filter( 'manage_'.$posttype.'_posts_columns', [ $this, 'manage_posts_columns_late' ], 999, 1 );
-		// add_filter( 'list_table_primary_column', [ $this, 'list_table_primary_column' ], 10, 2 );
+		// `add_filter( 'manage_'.$posttype.'_posts_columns', [ $this, 'manage_posts_columns_late' ], 999, 1 );`
+		// `add_filter( 'list_table_primary_column', [ $this, 'list_table_primary_column' ], 10, 2 );`
 
 		if ( ! WordPress\IsIt::ajax() && $this->in_setting( $posttype, 'column_thumb' ) )
 			gEditorial\Scripts::enqueueThickBox();
@@ -368,7 +367,7 @@ class Tweaks extends gEditorial\Module
 		if ( $this->in_setting( $posttype, 'author_attribute' ) && $this->is_posttype_support( $posttype, 'author' ) )
 			add_action( $this->hook( 'column_attr', $posttype ), [ $this, 'column_attr_author' ], 1, 3 );
 
-		if ( $this->in_setting( $posttype, 'post_status' ) && ! self::req( 'post_status' ) ) // if the view is NOT set
+		if ( $this->in_setting( $posttype, 'post_status' ) && ! self::req( 'post_status' ) ) // Only if the view is NOT set!
 			add_action( $this->hook( 'column_attr', $posttype ), [ $this, 'column_attr_status' ], 2, 3 );
 
 		if ( $this->in_setting( $posttype, 'group_attributes' ) && $this->is_posttype_support( $posttype, 'date' ) )
@@ -401,7 +400,7 @@ class Tweaks extends gEditorial\Module
 	}
 
 	// Using this hook to early control `current_screen` on other modules
-	public function add_meta_boxes( $posttype, $post )
+	public function add_meta_boxes( ?string $posttype, ?object $object ): void
 	{
 		$screen = get_current_screen();
 
@@ -413,34 +412,34 @@ class Tweaks extends gEditorial\Module
 		if ( $this->in_setting( $posttype, 'post_mainbox' ) ) {
 
 			remove_meta_box( 'pageparentdiv', $screen, 'side' );
-			// remove_meta_box( 'trackbacksdiv', $screen, 'normal' );
+			// `remove_meta_box( 'trackbacksdiv', $screen, 'normal' );`
 			remove_meta_box( 'commentstatusdiv', $screen, 'normal' );
 			remove_meta_box( 'authordiv', $screen, 'normal' );
 			remove_meta_box( 'slugdiv', $screen, 'normal' );
 
-			// $this->filter_false_module( 'module', 'metabox_parent' ); // for all modules
+			// `$this->filter_false_module( 'module', 'metabox_parent' );` // for all modules
 
 			add_meta_box( $this->classs( 'mainbox' ),
 				$object->labels->attributes,
 				[ $this, 'do_metabox_mainbox' ],
 				$screen,
 				'side',
-				'low'
+				'low',
 			);
 		}
 
 		if ( $this->in_setting( $posttype, 'post_excerpt' )
 			&& $this->is_posttype_support( $posttype, 'excerpt' ) ) {
 
-			// remove_meta_box( 'postexcerpt', $screen, 'normal' );
+			// `remove_meta_box( 'postexcerpt', $screen, 'normal' );`
 
 			gEditorial\MetaBox::classEditorBox( $screen );
 
 			add_meta_box( 'postexcerpt',
-				empty( $object->labels->excerpt_label ) ? __( 'Excerpt' ) : $object->labels->excerpt_label,
+				$object->labels->excerpt_label ?? __( 'Excerpt' ),
 				[ $this, 'do_metabox_excerpt' ],
 				$screen,
-				$this->get_setting( 'after_title_excerpt' ) ? 'after_title' : 'normal'
+				$this->get_setting( 'after_title_excerpt' ) ? 'after_title' : 'normal',
 			);
 		}
 	}
@@ -448,23 +447,23 @@ class Tweaks extends gEditorial\Module
 	// TODO: move to Services
 	// @REF: https://adambalee.com/search-wordpress-by-custom-fields-without-a-plugin/
 	// join posts and post-meta tables
-	public function posts_join( $join, $wp_query )
+	public function posts_join( string $join, object $wp_query ): string
 	{
+		global $wpdb;
+
 		if ( ! $wp_query->is_search() )
 			return $join;
-
-		global $wpdb;
 
 		return $join." LEFT JOIN {$wpdb->postmeta} AS searchmeta ON {$wpdb->posts}.ID = searchmeta.post_id ";
 	}
 
 	// Modifies the search query with posts_where
-	public function posts_where( $where, $wp_query )
+	public function posts_where( string $where, object $wp_query ): string
 	{
+		global $wpdb;
+
 		if ( ! $wp_query->is_search() )
 			return $where;
-
-		global $wpdb;
 
 		return preg_replace(
 			"/\(\s*".$wpdb->posts.".post_title\s+LIKE\s*(\'[^\']+\')\s*\)/",
@@ -473,12 +472,12 @@ class Tweaks extends gEditorial\Module
 	}
 
 	// prevent duplicates
-	public function posts_distinct( $distinct, $wp_query )
+	public function posts_distinct( string $distinct, object $wp_query ): string
 	{
-		return $wp_query->is_search() ? "DISTINCT" : $distinct;
+		return $wp_query->is_search() ? 'DISTINCT' : $distinct;
 	}
 
-	public function manage_posts_columns( $columns, $posttype )
+	public function manage_posts_columns( array $columns, string $posttype ): array
 	{
 		$new  = [];
 		$rows = has_action( $this->hook( 'column_row', $posttype ) ) ? $this->get_column_title( 'rows', $posttype ) : FALSE;
@@ -554,7 +553,7 @@ class Tweaks extends gEditorial\Module
 		return $new;
 	}
 
-	public function manage_posts_columns_late( $columns )
+	public function manage_posts_columns_late( array $columns ): array
 	{
 		$new = [];
 
@@ -641,7 +640,7 @@ class Tweaks extends gEditorial\Module
 				echo $this->filters( 'column_thumb',
 					WordPress\PostType::htmlFeaturedImage( $post_id, $size ),
 					$post_id,
-					$size
+					$size,
 				);
 
 				break;
@@ -799,9 +798,12 @@ class Tweaks extends gEditorial\Module
 
 			// FIXME: make core helper
 			printf( '<a href="%s">%s</a>',
-				esc_url( add_query_arg( 'user_id', $comment->user_id,
-					admin_url( 'edit-comments.php' ) ) ),
-				Core\HTML::escape( $user->display_name )
+				esc_url( add_query_arg(
+					'user_id',
+					$comment->user_id,
+					admin_url( 'edit-comments.php' )
+				) ),
+				Core\HTML::escape( $user->display_name ),
 			);
 		}
 	}
@@ -829,7 +831,7 @@ class Tweaks extends gEditorial\Module
 				$post,
 				$object,
 				sprintf( $before, '-taxonomy-'.$taxonomy ).$this->get_column_icon( $edit, $icon, $title ),
-				$after
+				$after,
 			);
 		}
 	}
@@ -885,7 +887,7 @@ class Tweaks extends gEditorial\Module
 			printf(
 				/* translators: `%s`: status */
 				_x( 'Comments are %s', 'Comment Status', 'geditorial-tweaks' ),
-				$status
+				$status,
 			);
 
 		echo $after;

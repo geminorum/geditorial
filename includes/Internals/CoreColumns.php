@@ -71,9 +71,9 @@ trait CoreColumns
 	}
 
 	public function get_column_title_icon(
-		string $column,
+		string  $column,
 		?string $constant = NULL,
-		mixed $fallback = NULL,
+		mixed   $fallback = NULL,
 	): string {
 
 		$title = $this->get_column_title( $column, $constant, $fallback );

@@ -192,7 +192,7 @@ trait QuickPosts
 				if ( $recents ) {
 					echo '<div class="-recents">';
 
-						// FIXME: move `recents` to pre-configured action
+						// FIXME: move `recents` to a preconfigured action
 						// FIXME: correct the selectors
 
 						gEditorial\Template::renderRecentByPosttype( $object, '#', NULL, sprintf(
@@ -272,7 +272,7 @@ trait QuickPosts
 			// NOTE: WTF: thick-box bug: does not process the argument after `TB_inline`!
 			$link = '#TB_inline?dummy=dummy&width='.$width.'&inlineId='.$this->classs( 'thickbox', $context ).( $extra ? '&'.http_build_query( $extra ) : '' ); // &modal=true
 		else
-			// NOTE: WTF: thick-box bug: does not pass the args after `TB_iframe`!
+			// NOTE: WTF: thick-box bug: does not pass the argument after `TB_iframe`!
 			$link = $this->get_adminpage_url( TRUE, array_merge( [
 				'type'     => $posttype,
 				'linked'   => $post->ID,

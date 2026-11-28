@@ -26,8 +26,12 @@ class ClassicEditor extends gEditorial\Service
 
 	public static function setup(): void
 	{
+		// add_filter( 'tiny_mce_before_init', [ __CLASS__, 'tiny_mce_before_init' ], 12, 2 );
+
 		if ( is_admin() ) {
 
+			// add_action( 'admin_init', [ __CLASS__, 'admin_init_allow_on_tags' ], 12 );
+			// add_action( 'after_setup_theme', [ __CLASS__, 'admin_init_allow_on_tags' ], 12 );
 			add_action( 'current_screen', [ __CLASS__, 'hook_buttons' ], 999 );
 
 		} else {
@@ -129,5 +133,51 @@ class ClassicEditor extends gEditorial\Service
 		echo '</div>';
 
 		return TRUE;
+	}
+
+	/**
+	 * Filters the `TinyMCE` configuration before init.
+	 *
+	 * @param array $mce_init
+	 * @param string $editor_id
+	 * @return array
+	 */
+	public static function tiny_mce_before_init( array $mce_init, string $editor_id ): array
+	{
+		// Allow a `contenteditable` attribute on `divs` with `TinyMCE`. Other wise it will strip them out.
+		// @source https://gist.github.com/danielbachhuber/4458573
+		if ( ! isset( $mce_init['extended_valid_elements'] ) )
+			$mce_init['extended_valid_elements'] = '';
+
+		$mce_init['extended_valid_elements'].= 'div[contenteditable]';
+
+
+		// https://gist.github.com/mjangda/5826826
+		// Update `kses` and `TinyMCE` to allow select `data-*` attributes in WordPress.
+		// `$mce_init['extended_valid_elements'] .= ',a[data-foo|data-bar|class|id|style|href]';`
+
+		return $mce_init;
+	}
+
+	// https://gist.github.com/danielbachhuber/4458485
+	// https://gist.github.com/mjangda/3578355
+	public static function admin_init_allow_on_tags(): void
+	{
+		global $allowedposttags;
+
+		$tags = [
+			'div'     => [ 'contenteditable' => [] ],
+			'section' => [ 'id'              => [] ],
+			'article' => [ 'id'              => [] ],
+			// `'a'       => [ 'data-foo' => [], 'data-bar' => [] ],`
+		];
+
+		foreach ( $tags as $tag => $attributes )
+			if ( isset( $allowedposttags[$tag] )
+				&& is_array( $allowedposttags[$tag] ) )
+				$allowedposttags[$tag] = array_merge(
+					$allowedposttags[$tag],
+					$attributes,
+				);
 	}
 }

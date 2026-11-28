@@ -241,7 +241,7 @@ trait ModuleLinks
 			// 	`return $this->paired_do_get_to_posts( $constants[0], $constants[1], $post, $single, $published );`
 
 			// NOTE: `published` status is the only available on non-admin
-			if ( $linked = $this->paired_all_connected_from( $post, NULL ) )
+			if ( $linked = $this->paired_all_connected_from( $post, NULL, 'ids' ) )
 				return $single ? reset( $linked ) : $linked;
 		}
 

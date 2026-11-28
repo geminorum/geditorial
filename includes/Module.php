@@ -193,7 +193,7 @@ class Module extends WordPress\Module
 
 		$locale ??= apply_filters( 'plugin_locale',
 			Core\L10n::locale(),
-			$this->base
+			$this->base,
 		);
 
 		$path = sprintf( '%slanguages/%s',
@@ -483,46 +483,6 @@ class Module extends WordPress\Module
 
 	protected function get_module_templates(): array { return []; }
 	protected function get_module_blocktypes(): array { return []; }
-
-	// NOTE: do not use `thick-box` anymore!
-	// NOTE: must `add_thickbox()` on load
-	public function do_render_thickbox_mainbutton(
-		object $post,
-		string $context = 'framepage',
-		array  $extra   = [],
-		bool   $inline  = FALSE,
-		string $width   = '800',
-	): void {
-
-		// NOTE: for inline only: modal id must be: `{$base}-{$module}-thickbox-{$context}`
-		if ( $inline && $context && method_exists( $this, self::und( 'admin_footer', $context ) ) )
-			$this->action( 'admin_footer', 0, 20, $context );
-
-		$name  = Services\CustomPostType::getLabel( $post->post_type, 'singular_name' );
-		$title = $this->get_string( 'mainbutton_title', $context ?: $post->post_type, 'metabox', NULL );
-		$text  = $this->get_string( 'mainbutton_text', $context ?: $post->post_type, 'metabox', $name );
-
-		if ( $inline )
-			// WTF: thick-box bug: does not process the query arguments after `TB_inline`!
-			$link = '#TB_inline?dummy=dummy&width='.$width.'&inlineId='.$this->classs( 'thickbox', $context ).( $extra ? '&'.http_build_query( $extra ) : '' ); // &modal=true
-
-		else
-			// WTF: thick-box bug: does not pass the query arguments after `TB_iframe`!
-			$link = $this->get_adminpage_url( TRUE, array_merge( [
-				'linked'   => $post->ID,
-				'noheader' => 1,
-				'width'    => $width,
-			], $extra, [ 'TB_iframe' => 'true' ] ), $context );
-
-		$html = Core\HTML::tag( 'a', [
-			'href'  => $link,
-			'id'    => $this->classs( 'mainbutton', $context ),
-			'class' => Core\Link::buttonClass( FALSE, [ '-button-full', '-button-icon', '-mainbutton', 'thickbox' ] ),
-			'title' => $title ? sprintf( $title, WordPress\Post::title( $post, $name ), $name ) : FALSE,
-		], sprintf( $text, Services\Icons::get( $this->module->icon ), $name ) );
-
-		echo Core\HTML::wrap( $html, 'field-wrap -buttons' );
-	}
 
 	/**
 	 * Checks if this module loaded as remote

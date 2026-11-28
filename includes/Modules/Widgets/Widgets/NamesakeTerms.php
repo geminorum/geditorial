@@ -23,7 +23,8 @@ class NamesakeTerms extends gEditorial\Widget
 
 	public function widget( $args, $instance ): void
 	{
-		if ( ! ( is_tax() || is_tag() || is_category() ) || ( ! empty( $instance['hide_on_paged'] ) && is_paged() ) )
+		if ( ! WordPress\IsIt::term()
+			|| ( ! empty( $instance['hide_on_paged'] ) && is_paged() ) )
 			return;
 
 		if ( ! $term = get_queried_object() )

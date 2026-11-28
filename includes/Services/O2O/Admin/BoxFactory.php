@@ -32,9 +32,9 @@ class BoxFactory extends O2O\Factory
 		] );
 	}
 
-	public function add_meta_boxes( $post_type )
+	public function add_meta_boxes( string $posttype ): void
 	{
-		$this->filter( 'post', $post_type );
+		$this->filter( 'post', $posttype );
 	}
 
 	public function add_item( $directed, $object_type, $post_type, $title )

@@ -10,11 +10,11 @@ use geminorum\gEditorial\WordPress;
 trait Strings
 {
 	public function get_string(
-		string $string,
+		string            $string,
 		null|false|string $subgroup = 'post',
-		null|false|string $group = 'titles', // WTF?!
+		null|false|string $group    = 'titles',   // WTF?!
 		null|false|string $fallback = FALSE,
-		bool $moveup = TRUE,
+		bool              $moveup   = TRUE,
 	): null|false|string {
 
 		if ( $subgroup && isset( $this->strings[$group][$subgroup][$string] ) )
@@ -34,10 +34,10 @@ trait Strings
 
 	// NOTE: merge numeric keys will rearrange them!
 	public function get_strings(
-		false|string $subgroup,
-		string $group = 'titles',
-		null|false|array $fallback = [],  // NOTE: fallback will merge if is an array
-		bool $moveup = FALSE,             // NOTE: `moveup` is FALSE by default
+		false|string     $subgroup,
+		string           $group    = 'titles',
+		null|false|array $fallback = [],         // NOTE: fallback will merge if is an array
+		bool             $moveup   = FALSE,      // NOTE: `moveup` is FALSE by default
 	): null|false|array {
 
 		if ( $subgroup && isset( $this->strings[$group][$subgroup] ) )
@@ -113,11 +113,15 @@ trait Strings
 			}
 		}
 
-		$template = $this->get_string( self::und( $context, $prop ), $posttype_or_constant, 'metabox', $default );
-		$singular = Services\CustomPostType::getLabel( $this->constant( $posttype_or_constant, $posttype_or_constant ), 'singular_name' );
-		$title    = WordPress\Post::title( $post, $singular );
+		$html = sprintf(
+			$this->get_string( self::und( $context, $prop ), $posttype_or_constant, 'metabox', $default ),
+			WordPress\Post::title( $post ) ?: gEditorial\Plugin::untitled( FALSE ),
+			Services\CustomPostType::getLabel( $this->constant( $posttype_or_constant, $posttype_or_constant ), 'singular_name' ),
+		);
 
-		return sprintf( $template, $title, $singular );
+		return WordPress\IsIt::blockEditor()
+			? Core\Coding::entityDecode( $html )
+			: $html;
 	}
 
 	protected function strings_metabox_title_via_posttype(
@@ -179,20 +183,24 @@ trait Strings
 			}
 		}
 
-		$template = $this->get_string( self::und( $context, $prop ), $posttype_or_constant, $group, $default );
-		$singular = Services\CustomPostType::getLabel( $this->constant( $posttype_or_constant, $posttype_or_constant ), 'singular_name' );
-		$title    = WordPress\Post::title( $post );
+		$html = sprintf(
+			$this->get_string( self::und( $context, $prop ), $posttype_or_constant, $group, $default ),
+			WordPress\Post::title( $post ) ?: gEditorial\Plugin::untitled( FALSE ),
+			Services\CustomPostType::getLabel( $this->constant( $posttype_or_constant, $posttype_or_constant ), 'singular_name' ),
+		);
 
-		return sprintf( $template, $title ?: gEditorial\Plugin::untitled( FALSE ), $singular );
+		return WordPress\IsIt::blockEditor()
+			? Core\Coding::entityDecode( $html )
+			: $html;
 	}
 
 	protected function strings_metabox_title_via_taxonomy(
-		string $taxonomy,
-		?string $context = 'default',
-		?string $default = NULL,
-		mixed $term = NULL,
-		false|string $prop = 'title',
-		false|string $group = 'metabox',
+		string       $taxonomy_or_constant,
+		?string      $context = 'default',
+		?string      $default = NULL,
+		mixed        $term    = NULL,
+		false|string $prop    = 'title',
+		false|string $group   = 'metabox',
 	): string {
 
 		if ( is_null( $default ) ) {
@@ -213,18 +221,22 @@ trait Strings
 			}
 		}
 
-		$template = $this->get_string( self::und( $context, $prop ), $taxonomy, $group, $default );
-		$singular = Services\CustomTaxonomy::getLabel( $taxonomy, 'singular_name' );
-		$title    = WordPress\Term::title( $term, $singular );
+		$html = sprintf(
+			$this->get_string( self::und( $context, $prop ), $taxonomy_or_constant, $group, $default ),
+			WordPress\Term::title( $term ) ?: gEditorial\Plugin::untitled( FALSE ),
+			Services\CustomTaxonomy::getLabel( $this->constant( $taxonomy_or_constant, $taxonomy_or_constant ), 'singular_name' ),
+		);
 
-		return sprintf( $template, $title, $singular );
+		return WordPress\IsIt::blockEditor()
+			? Core\Coding::entityDecode( $html )
+			: $html;
 	}
 
 	protected function strings_admin_widget_title(
-		?string $context = 'default',
-		?string $default = NULL,
-		false|string $prop = 'widget_title',
-		false|string $group = 'dashboard',
+		?string      $context = 'default',
+		?string      $default = NULL,
+		false|string $prop    = 'widget_title',
+		false|string $group   = 'dashboard',
 	): string {
 
 		$string = $this->get_string(
@@ -243,9 +255,9 @@ trait Strings
 
 	// OLD: `subcontent_get_empty_notice()`
 	protected function get_notice_for_empty(
-		?string $context = 'display',
-		?string $string_key = NULL,
-		bool $check_thrift = TRUE,
+		?string $context      = 'display',
+		?string $string_key   = NULL,
+		bool    $check_thrift = TRUE,
 	): string {
 
 		if ( $check_thrift && $this->is_thrift_mode() )
@@ -258,9 +270,9 @@ trait Strings
 
 	// OLD: `subcontent_get_noaccess_notice()`
 	protected function get_notice_for_noaccess(
-		?string $context = 'display',
-		?string $string_key = NULL,
-		bool $check_thrift = TRUE,
+		?string $context      = 'display',
+		?string $string_key   = NULL,
+		bool    $check_thrift = TRUE,
 	): string {
 
 		$default = _x( 'You do not have the necessary permission to manage the information.', 'Internal: Strings: No-Access Notice', 'geditorial' );

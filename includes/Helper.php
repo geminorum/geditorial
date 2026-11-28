@@ -319,7 +319,7 @@ class Helper extends WordPress\Main
 		mixed     $empty = NULL,
 	): string {
 
-		if ( is_array( $count ) )
+		if ( is_countable( $count ) )
 			$count = count( $count );
 
 		return $count

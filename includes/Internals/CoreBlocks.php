@@ -21,26 +21,58 @@ trait CoreBlocks
 	}
 
 	// https://core.trac.wordpress.org/ticket/64639
+	// https://css-tricks.com/wordpress-php-block-registration/
 	// https://getbutterfly.com/php-only-block-registration-in-wordpress/
 	// https://make.wordpress.org/core/2026/03/03/php-only-block-registration/
 	// https://developer.wordpress.org/block-editor/how-to-guides/block-tutorial/creating-dynamic-blocks/
 	// https://wordpress.github.io/block-development-examples/
 	protected function coreblocks__register_blocktype( string $name, array $arguments = [] ): false|object
 	{
-		$hook      = Core\Text::sanitizeHook( $name );
+		$hook = Core\Text::sanitizeHook( $name );
+
+		// `{namespace}/{block-name}` :`{$this->base}-{$this->key}/{$name}`
 		$blocktype = sprintf( '%s-%s/%s',
 			$this->base,
 			$this->key,
 			Core\Text::sanitizeBase( $name ),
 		);
 
+		// @SEE https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/
 		$args = self::recursiveParseArgs( $arguments, [
-			'apiVersion'  => 3,
+			'api_version' => 3,
+			'version'     => GEDITORIAL_VERSION,
 			'title'       => $this->coreblocks__get_title( $name ),
 			'description' => $this->coreblocks__get_description( $name ),
-			'supports'    => [
-				'autoRegister' => TRUE,
+			'textdomain'  => $this->get_textdomain(),
+			'keywords'    => [
+				$this->base,
+				$this->module->name,
+				$this->module->title,
+				gEditorial\Plugin::system(),
 			],
+
+			// @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-supports/
+			'supports' => [
+				'autoRegister' => TRUE,    // Automatically appears in the editor without requiring JavaScript registration.
+				'inserter'     => TRUE,    // Hides from the `inserter`.
+				'multiple'     => FALSE,   // Avoids multiple instances on the same post.
+
+				// 'align' => TRUE, // All alignments
+				// 'align' => [ 'left', 'center', 'right', 'wide', 'full' ], // Selective alignments
+				// 'color' => [
+				// 	'background' => TRUE,
+				// 	'text'       => TRUE,
+				// ],
+			],
+
+			// https://wordpress.stackexchange.com/questions/401518/gutenberg-and-fse-how-to-exclude-a-block-from-full-site-editing
+			/*** ```
+			'usesContext': [
+				'postId',
+				'postType',
+				'queryId',
+			],
+			``` */
 
 			// TODO: if `icon` is null then set the module icon
 			// 'icon' => 'clock', // omit `dashicons-` prefix!
@@ -67,11 +99,13 @@ trait CoreBlocks
 				$args['render_callback'] = [ $this, self::und( 'blocktype', $hook, 'render_callback' ) ];
 
 			else
-				$args['render_callback'] = function ( $attributes, $content ) use ( $name ) {
+				$args['render_callback'] = function ( $attributes, $content, $block ) use ( $name ) {
 					return $this->coreblocks__default_render_callback(
 						$name,
 						(array) $attributes ?: [],
-						(string )$content ?: '',
+						(string) $content ?: '',
+						$block ?: NULL,
+						get_the_ID() ?: $attributes['postId'] ?? NULL,
 					);
 				};
 		}
@@ -79,10 +113,13 @@ trait CoreBlocks
 		return register_block_type( $blocktype, $args );
 	}
 
+	// @SEE: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-context/
 	protected function coreblocks__default_render_callback(
 		string $name,
-		array  $attributes = [],
-		string $content    = '',
+		array   $attributes = [],
+		string  $content    = '',
+		?object $block      = NULL,
+		?int    $post_id    = NULL,
 	): string {
 
 		return $this->coreblocks__wrap_rendered(
@@ -112,11 +149,29 @@ trait CoreBlocks
 				'default' => '',
 			],
 
-			// 'align' => [
-			// 	'type' => 'string',
-			// 	'enum' => [ 'left', 'center', 'right', 'wide', 'full' ],
-			// ],
+			'postId' => [
+				'type'    => 'integer',
+				'default' => Core\Number::notNegative( self::req( 'post', 0 ) ),
+				'role'    => 'local',
+			],
 		];
+	}
+
+	// https://css-tricks.com/wordpress-php-block-registration/
+	// This saves the slug to the block markup:
+	// `<!-- wp:css-tricks/related-posts {"selected_category":"news"} -->`
+	// `'selected_category' => $this->coreblocks__define_attribute_for_taxonomy( 'category' ),`
+	protected function coreblocks__define_attribute_for_taxonomy( mixed $taxonomy, array $extra = [] ): false|array
+	{
+		if ( ! $object = WordPress\Taxonomy::object( $taxonomy ) )
+			return FALSE;
+
+		return array_merge( [
+			'type'    => 'string',
+			'label'   => Services\CustomTaxonomy::getLabel( $object, 'name' ),
+			'default' => WordPress\Term::prop( WordPress\Taxonomy::getDefaultTermID( $object ), 'slug', '' ),
+			'enum'    => Core\Arraay::pluck( WordPress\Taxonomy::listTerms( $object->name, 'all' ), 'slug' ),
+		], $extra );
 	}
 
 	protected function coreblocks__get_title( string $name ): string

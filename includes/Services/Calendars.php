@@ -38,7 +38,7 @@ class Calendars extends gEditorial\Service
 		add_rewrite_endpoint(
 			static::REWRITE_ENDPOINT_NAME,
 			EP_PERMALINK | EP_PAGES | EP_CATEGORIES | EP_TAGS,
-			static::REWRITE_ENDPOINT_QUERY
+			static::REWRITE_ENDPOINT_QUERY,
 		);
 	}
 
@@ -47,7 +47,7 @@ class Calendars extends gEditorial\Service
 	{
 		add_feed(
 			static::REWRITE_ENDPOINT_NAME,
-			[ __CLASS__, 'render_feed_content' ]
+			[ __CLASS__, 'render_feed_content' ],
 		);
 
 		add_filter( 'feed_content_type',
@@ -113,7 +113,7 @@ class Calendars extends gEditorial\Service
 			$filename = apply_filters( self::und( static::BASE, 'calendars', 'post', 'filename' ),
 				Core\File::prepName( $post->post_name, $context, FALSE ),
 				$post,
-				$context
+				$context,
 			);
 
 			self::exitICS( $events, $filename, $context );
@@ -139,12 +139,12 @@ class Calendars extends gEditorial\Service
 			$filename = apply_filters( self::und( static::BASE, 'calendars', 'posttype', 'filename' ),
 				Core\File::prepName( $posttype->name, $context, FALSE ),
 				$posttype->name,
-				$context
+				$context,
 			);
 
 			self::exitICS( $events, $filename, $context );
 
-		} else if ( is_tax() || is_tag() || is_category() ) {
+		} else if ( WordPress\IsIt::term() ) {
 
 			if ( ! $term = WordPress\Term::get() )
 				return FALSE;
@@ -168,7 +168,7 @@ class Calendars extends gEditorial\Service
 			$filename = apply_filters( self::und( static::BASE, 'calendars', 'term', 'filename' ),
 				Core\File::prepName( $term->slug, $context, FALSE ),
 				$term,
-				$context
+				$context,
 			);
 
 			self::exitICS( $events, $filename, $context );
@@ -204,11 +204,13 @@ class Calendars extends gEditorial\Service
 
 		// NOTE: WORKING BUT: generates unnecessary data!
 		// @SEE: https://ical.poerschke.nrw/docs/component-timezone
-		// $calendar->addTimeZone(
-		// 	\Eluceo\iCal\Domain\Entity\TimeZone::createFromPhpDateTimeZone(
-		// 		new \DateTimeZone( Core\Date::currentTimeZone() )
-		// 	)
-		// );
+		/*** ```
+		$calendar->addTimeZone(
+			\Eluceo\iCal\Domain\Entity\TimeZone::createFromPhpDateTimeZone(
+				new \DateTimeZone( Core\Date::currentTimeZone() )
+			)
+		);
+		``` */
 
 		Core\HTTP::headers( [
 			'Content-Type'        => static::ICAL_CONTENT_TYPE,
@@ -216,6 +218,7 @@ class Calendars extends gEditorial\Service
 		] );
 
 		echo $factory->createCalendar( $calendar );
+
 		exit;
 	}
 
@@ -294,11 +297,11 @@ class Calendars extends gEditorial\Service
 	 * @return false|object
 	 */
 	public static function getPostEvent(
-		mixed $post = NULL,
-		?string $context = NULL,
-		mixed $the_date = NULL,
-		mixed $the_summary = NULL,
-		mixed $the_location = NULL,
+		mixed   $post         = NULL,
+		?string $context      = NULL,
+		mixed   $the_date     = NULL,
+		mixed   $the_summary  = NULL,
+		mixed   $the_location = NULL,
 	): false|object {
 
 		if ( ! $post = WordPress\Post::get( $post ) )
@@ -319,13 +322,13 @@ class Calendars extends gEditorial\Service
 		 * @docs https://ical.poerschke.nrw/docs
 		 */
 		$event = new \Eluceo\iCal\Domain\Entity\Event(
-			new \Eluceo\iCal\Domain\ValueObject\UniqueIdentifier( $uid )
+			new \Eluceo\iCal\Domain\ValueObject\UniqueIdentifier( $uid ),
 		);
 
 		$event->touch(
 			new \Eluceo\iCal\Domain\ValueObject\Timestamp(
-				Core\Date::getObject( $post->post_modified )
-			)
+				Core\Date::getObject( $post->post_modified ),
+			),
 		);
 
 		// NOTE: firstly check for the date for early bailing!
@@ -337,8 +340,8 @@ class Calendars extends gEditorial\Service
 
 				$event->setOccurrence(
 					new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-						new \Eluceo\iCal\Domain\ValueObject\Date( $the_date )
-					)
+						new \Eluceo\iCal\Domain\ValueObject\Date( $the_date ),
+					),
 				);
 
 			} else if ( is_callable( $the_date ) && ( $called = call_user_func_array( $the_date, [ $post, $context ] ) ) ) {
@@ -348,7 +351,7 @@ class Calendars extends gEditorial\Service
 					$final = $called[0];
 
 					$event->setOccurrence(
-						new \Eluceo\iCal\Domain\ValueObject\TimeSpan( $called[0], $called[1] )
+						new \Eluceo\iCal\Domain\ValueObject\TimeSpan( $called[0], $called[1] ),
 					);
 
 				} else {
@@ -357,8 +360,8 @@ class Calendars extends gEditorial\Service
 
 					$event->setOccurrence(
 						new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-							new \Eluceo\iCal\Domain\ValueObject\Date( $called )
-						)
+							new \Eluceo\iCal\Domain\ValueObject\Date( $called ),
+						),
 					);
 				}
 
@@ -368,8 +371,8 @@ class Calendars extends gEditorial\Service
 
 				$event->setOccurrence(
 					new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-						new \Eluceo\iCal\Domain\ValueObject\Date( $final )
-					)
+						new \Eluceo\iCal\Domain\ValueObject\Date( $final ),
+					),
 				);
 			}
 
@@ -379,7 +382,7 @@ class Calendars extends gEditorial\Service
 			$final = $datestart;
 
 			$event->setOccurrence(
-				new \Eluceo\iCal\Domain\ValueObject\TimeSpan( $datestart, $dateend )
+				new \Eluceo\iCal\Domain\ValueObject\TimeSpan( $datestart, $dateend ),
 			);
 
 		} else if ( $datetime = PostTypeFields::getFieldDate( 'datetime', $post->ID ) ) {
@@ -388,8 +391,8 @@ class Calendars extends gEditorial\Service
 
 			$event->setOccurrence(
 				new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-					new \Eluceo\iCal\Domain\ValueObject\Date( $datetime )
-				)
+					new \Eluceo\iCal\Domain\ValueObject\Date( $datetime ),
+				),
 			);
 
 		} else if ( $date = PostTypeFields::getFieldDate( 'date', $post->ID ) ) {
@@ -398,8 +401,8 @@ class Calendars extends gEditorial\Service
 
 			$event->setOccurrence(
 				new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-					new \Eluceo\iCal\Domain\ValueObject\Date( $date )
-				)
+					new \Eluceo\iCal\Domain\ValueObject\Date( $date ),
+				),
 			);
 
 		} else if ( $published = PostTypeFields::getFieldRaw( 'published', $post->ID, 'meta', TRUE ) ) {
@@ -408,8 +411,8 @@ class Calendars extends gEditorial\Service
 
 				$event->setOccurrence(
 					new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-						new \Eluceo\iCal\Domain\ValueObject\Date( $final )
-					)
+						new \Eluceo\iCal\Domain\ValueObject\Date( $final ),
+					),
 				);
 
 			} else {
@@ -418,8 +421,8 @@ class Calendars extends gEditorial\Service
 
 				$event->setOccurrence(
 					new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-						new \Eluceo\iCal\Domain\ValueObject\Date( $final )
-					)
+						new \Eluceo\iCal\Domain\ValueObject\Date( $final ),
+					),
 				);
 			}
 
@@ -430,8 +433,8 @@ class Calendars extends gEditorial\Service
 
 			$event->setOccurrence(
 				new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-					new \Eluceo\iCal\Domain\ValueObject\Date( $final )
-				)
+					new \Eluceo\iCal\Domain\ValueObject\Date( $final ),
+				),
 			);
 		}
 
@@ -460,7 +463,7 @@ class Calendars extends gEditorial\Service
 			$summary,
 			$post,
 			$context,
-			$final
+			$final,
 		) )
 			$event->setSummary( Core\Text::prepDescForICAL( $summary ) );
 
@@ -469,7 +472,7 @@ class Calendars extends gEditorial\Service
 			WordPress\Post::shortlink( $post ),
 			$post,
 			$context,
-			$final
+			$final,
 		) )
 			$event->setUrl( new \Eluceo\iCal\Domain\ValueObject\Uri( $link ) );
 
@@ -478,14 +481,15 @@ class Calendars extends gEditorial\Service
 			WordPress\Strings::prepDescription( $post->post_excerpt, TRUE, FALSE ),
 			$post,
 			$context,
-			$final
+			$final,
 		) )
 			$event->setDescription( Core\Text::prepDescForICAL( $desc ) );
 
 		if ( $email = PostTypeFields::getFieldRaw( 'email_address', $post->ID, 'meta', TRUE ) ) {
 
 			$organizer = new \Eluceo\iCal\Domain\ValueObject\Organizer(
-				new \Eluceo\iCal\Domain\ValueObject\EmailAddress( $email ) );
+				new \Eluceo\iCal\Domain\ValueObject\EmailAddress( $email ),
+			);
 
 			$event->setOrganizer( $organizer );
 		}
@@ -498,11 +502,18 @@ class Calendars extends gEditorial\Service
 
 			if ( is_array( $the_location ) && is_callable( $the_location ) ) {
 
-				$venue = call_user_func_array( $the_location, [ $post, $context, $final ] );
+				$venue = call_user_func_array( $the_location, [
+					$post,
+					$context,
+					$final,
+				] );
 
 			} else if ( Core\Text::has( $the_location, '{{' ) ) {
 
-				$venue = Core\Text::replaceTokens( $the_location, WordPress\Post::summary( $post, $context ) );
+				$venue = Core\Text::replaceTokens(
+					$the_location,
+					WordPress\Post::summary( $post, $context ),
+				);
 
 			} else if ( ! is_array( $the_location ) ) {
 
@@ -549,11 +560,11 @@ class Calendars extends gEditorial\Service
 	 * @return false|object
 	 */
 	public static function getTermEvent(
-		mixed $term,
-		?string $context = NULL,
-		mixed $the_date = NULL,
-		mixed $the_summary = NULL,
-		mixed $the_location = NULL,
+		mixed   $term,
+		?string $context      = NULL,
+		mixed   $the_date     = NULL,
+		mixed   $the_summary  = NULL,
+		mixed   $the_location = NULL,
 	): false|object {
 
 		if ( ! $term = WordPress\Term::get( $term ) )
@@ -575,7 +586,7 @@ class Calendars extends gEditorial\Service
 		 * @docs https://ical.poerschke.nrw/docs
 		 */
 		$event = new \Eluceo\iCal\Domain\Entity\Event(
-			new \Eluceo\iCal\Domain\ValueObject\UniqueIdentifier( $uid )
+			new \Eluceo\iCal\Domain\ValueObject\UniqueIdentifier( $uid ),
 		);
 
 		// NOTE: firstly check for the date for early bailing!
@@ -587,8 +598,8 @@ class Calendars extends gEditorial\Service
 
 				$event->setOccurrence(
 					new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-						new \Eluceo\iCal\Domain\ValueObject\Date( $the_date )
-					)
+						new \Eluceo\iCal\Domain\ValueObject\Date( $the_date ),
+					),
 				);
 
 			} else if ( is_callable( $the_date ) && ( $called = call_user_func_array( $the_date, [ $term, $context ] ) ) ) {
@@ -598,7 +609,7 @@ class Calendars extends gEditorial\Service
 					$final = $called[0];
 
 					$event->setOccurrence(
-						new \Eluceo\iCal\Domain\ValueObject\TimeSpan( $called[0], $called[1] )
+						new \Eluceo\iCal\Domain\ValueObject\TimeSpan( $called[0], $called[1] ),
 					);
 
 				} else {
@@ -607,8 +618,8 @@ class Calendars extends gEditorial\Service
 
 					$event->setOccurrence(
 						new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-							new \Eluceo\iCal\Domain\ValueObject\Date( $called )
-						)
+							new \Eluceo\iCal\Domain\ValueObject\Date( $called ),
+						),
 					);
 				}
 
@@ -618,8 +629,8 @@ class Calendars extends gEditorial\Service
 
 				$event->setOccurrence(
 					new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-						new \Eluceo\iCal\Domain\ValueObject\Date( $final )
-					)
+						new \Eluceo\iCal\Domain\ValueObject\Date( $final ),
+					),
 				);
 			}
 
@@ -629,7 +640,7 @@ class Calendars extends gEditorial\Service
 			$final = $datestart;
 
 			$event->setOccurrence(
-				new \Eluceo\iCal\Domain\ValueObject\TimeSpan( $datestart, $dateend )
+				new \Eluceo\iCal\Domain\ValueObject\TimeSpan( $datestart, $dateend ),
 			);
 
 		} else if ( $datetime = TaxonomyFields::getFieldDate( 'datetime', $term->term_id ) ) {
@@ -638,8 +649,8 @@ class Calendars extends gEditorial\Service
 
 			$event->setOccurrence(
 				new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-					new \Eluceo\iCal\Domain\ValueObject\Date( $datetime )
-				)
+					new \Eluceo\iCal\Domain\ValueObject\Date( $datetime ),
+				),
 			);
 
 		} else if ( $date = TaxonomyFields::getFieldDate( 'date', $term->term_id ) ) {
@@ -648,7 +659,7 @@ class Calendars extends gEditorial\Service
 
 			$event->setOccurrence(
 				new \Eluceo\iCal\Domain\ValueObject\SingleDay(
-					new \Eluceo\iCal\Domain\ValueObject\Date( $date )
+					new \Eluceo\iCal\Domain\ValueObject\Date( $date ),
 				)
 			);
 
@@ -667,7 +678,7 @@ class Calendars extends gEditorial\Service
 
 				$summary = Core\Text::replaceTokens(
 					$the_summary,
-					WordPress\Term::summary( $term, $context )
+					WordPress\Term::summary( $term, $context ),
 				);
 
 			} else {
@@ -710,7 +721,8 @@ class Calendars extends gEditorial\Service
 		if ( $email = TaxonomyFields::getFieldRaw( 'email', $term->term_id, 'terms', TRUE ) ) {
 
 			$organizer = new \Eluceo\iCal\Domain\ValueObject\Organizer(
-				new \Eluceo\iCal\Domain\ValueObject\EmailAddress( $email ) );
+				new \Eluceo\iCal\Domain\ValueObject\EmailAddress( $email ),
+			);
 
 			$event->setOrganizer( $organizer );
 		}
@@ -921,13 +933,13 @@ class Calendars extends gEditorial\Service
 		return apply_filters( self::und( static::BASE, 'sanitize_calendar' ),
 			$sanitized,
 			$default,
-			$calendar
+			$calendar,
 		);
 	}
 
 	// @REF: https://developers.google.com/google-apps/calendar/
 	// @SOURCE: https://wordpress.org/plugins/gcal-events-list/
-	public static function getGoogleCalendarEvents( $arguments )
+	public static function getGoogleCalendarEvents( string|array $arguments ): false|object
 	{
 		$args = self::parsed( [
 			'calendar_id' => FALSE,
