@@ -257,6 +257,7 @@ class StaticCovers extends gEditorial\Module
 
 		$this->filter( 'rest_thumbnail_data', 4, 99, FALSE, 'gnetwork' );
 		$this->filter( 'pairedrest_prepped_post', 3, 99, FALSE, $this->base );
+		$this->filter( 'tablelist_thumbnail_post', 3, 20, FALSE, $this->base );
 		$this->filter( 'post_image_pre_src', 5, 12, FALSE, 'nucleus' );
 		$this->filter( 'searchselect_result_image_for_post', 3, 12, FALSE, $this->base );
 		$this->filter_module( 'tabloid', 'view_data_for_post', 3, 20 );
@@ -436,6 +437,7 @@ class StaticCovers extends gEditorial\Module
 	}
 
 	// TODO: link to `framepage`
+	// Caution: used more than once!
 	public function tweaks_column_thumb( string $html, int $post_id, mixed $size ): string
 	{
 		if ( $html )
@@ -448,6 +450,11 @@ class StaticCovers extends gEditorial\Module
 			return $this->_get_html_image( $src, WordPress\Post::title( $post_id ), '-attachment-image' );
 
 		return $html;
+	}
+
+	public function tablelist_thumbnail_post( string $html, mixed $post, mixed $size ): string
+	{
+		return $post ? $this->tweaks_column_thumb( $html, $post->ID ?? NULL, $size ) : $html;
 	}
 
 	protected function _render_supportedbox_content( ?object $object, false|array $box, ?string $context = NULL, ?object $screen = NULL ): void

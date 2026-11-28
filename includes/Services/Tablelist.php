@@ -418,6 +418,39 @@ class Tablelist extends gEditorial\Service
 		];
 	}
 
+	public static function columnPostThumbnail( ?string $column_title = NULL, bool $enqueue_thickbox = TRUE, bool $icon_title = TRUE ): array
+	{
+		if ( $enqueue_thickbox )
+			gEditorial\Scripts::enqueueThickBox();
+
+		$column_title ??= _x( 'Featured', 'Service: Tablelist: Column: Post Thumbnail', 'geditorial' );
+
+		if ( $icon_title )
+			// @SEE `get_column_title_icon()`
+			$column_title = sprintf(
+				'<span class="-column-icon %3$s" title="%2$s">%1$s</span>',
+				$column_title,
+				esc_attr( $column_title ),
+				'-thumbnail',
+			);
+
+		return [
+			'title'    => $column_title,
+			'class'    => [ '-thumbnail', '-thumbnail-for-post' ],
+			'callback' => static function ( mixed $value, mixed $row, string|array $column, int|string $index, int|string $key, array $args ) {
+
+				$size = NULL; // !WTF
+
+				// @hook `geditorial_tablelist_thumbnail_post`
+				echo apply_filters( self::und( static::BASE, 'tablelist', 'thumbnail', 'post' ),
+					WordPress\PostType::htmlFeaturedImage( $row->ID, $size ),
+					$row,
+					$size,
+				);
+			},
+		];
+	}
+
 	public static function columnPostExcerpt( ?string $column_title = NULL ): array
 	{
 		return [
