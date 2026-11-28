@@ -45,29 +45,18 @@ trait PairedMetaBoxMega
 
 			$term = $this->paired_get_to_term( $object->ID, $constants[0], $constants[1] );
 
-			// if ( method_exists( $this, '_get_supported_paired_fields' ) )
-			// 	$fields = $this->_get_supported_paired_fields( $context, $object->post_type );
+			if ( method_exists( $this, '_get_supported_paired_fields' ) )
+				$fields = $this->_get_supported_paired_fields( $context, $object->post_type );
 
-			if ( ! empty( $fields ) )
-				$this->_render_paired_megabox_list(
-					$object,
-					$term,
-					$fields,
-					$box,
-					$context,
-					$screen,
-					$this->strings_metabox_noitems_via_posttype( $constants[0], $context ),
-				);
-
-			// FIXME: new list with custom callback for each item
-			else if ( $list = gEditorial\MetaBox::getTermPosts( $this->constant( $constants[1] ), $term, $this->posttypes() ) )
-				echo $list;
-
-			else
-				echo Core\HTML::wrap(
-					$this->strings_metabox_noitems_via_posttype( $constants[0], $context ),
-					'field-wrap -empty',
-				);
+			$this->_render_paired_megabox_list(
+				$object,
+				$term,
+				$fields ?? [],
+				$box,
+				$context,
+				$screen,
+				$this->strings_metabox_noitems_via_posttype( $constants[0], $context ),
+			);
 
 			$this->_render_paired_megabox_extra(
 				$object,
@@ -82,9 +71,7 @@ trait PairedMetaBoxMega
 			$this->nonce_field( $context );
 		};
 
-		$metabox = $this->classs( $context );
-
-		add_meta_box( $metabox,
+		add_meta_box( $metabox = $this->classs( $context ),
 			$this->strings_metabox_title_via_posttype( $constants[0], $context ),
 			$callback,
 			$screen,
@@ -95,10 +82,12 @@ trait PairedMetaBoxMega
 		add_filter( self::und( 'postbox', 'classes', $screen->id, $metabox ),
 			function ( $classes ) use ( $context, $extra ) {
 				return Core\Arraay::prepString( $classes, [
-					$this->base.'-wrap',
+					self::dsh( $this->base, 'wrap' ),
 					'-admin-postbox',
-					'-'.$this->key,
-					'-'.$this->key.'-'.$context,
+					self::pdsh( $this->key ),
+					self::pdsh( $this->key, $context ),
+					self::pdsh( $context ),
+					'-metabox-has-base-table',  // `gNetwork` CSS Class
 				], $extra );
 			} );
 
@@ -119,8 +108,62 @@ trait PairedMetaBoxMega
 	): void {
 
 		$context ??= 'megabox';
+		// `$paired    = $this->paired_get_constants();`
+		$meta      = WordPress\Term::getMeta( $paired_term );
+		$posttypes = $this->posttypes();
 
-		// WTF?!
+		$args = [
+			'posts_per_page' => -1,
+			'orderby'        => [ 'menu_order', 'date' ],
+			'order'          => 'ASC',
+			'post_type'      => $posttypes,
+			'post_status'    => WordPress\Status::acceptable( $posttypes ),
+			'tax_query'      => [ [
+				'taxonomy' => $paired_term->taxonomy,
+				'field'    => 'term_id',
+				'terms'    => [ $paired_term->term_id ],
+
+				'include_children' => FALSE, // @REF: https://docs.wpvip.com/code-quality/term-queries-should-consider-include_children-false/
+			] ],
+		];
+
+		$posts = get_posts( $args );
+
+		if ( empty( $posts ) ) {
+			echo Core\HTML::wrap( $noitems ?? gEditorial\Plugin::noinfo( FALSE ), 'field-wrap -empty' );
+			return;
+		}
+
+		foreach ( $posts as &$item )
+			foreach ( $fields as $field => $args )
+				$item->{$field} = $meta[Services\TermRelations::getMetakey( $field, $item->ID )] ?? $args['default'] ?? '';
+
+		$columns = [
+			// `'_cb' => 'ID',` // !WTF?!
+		];
+
+		if ( WordPress\PostType::features( $posttypes, 'thumbnail' ) )
+			$columns['thumb'] = Services\Tablelist::columnPostThumbnail();
+
+		$columns['title'] = Services\Tablelist::columnPostTitle();
+
+		foreach ( $fields as $field => $args )
+			$columns[$field] = $args['title'];
+
+		if ( 1 !== count( $posttypes ) )
+			$columns['type'] = Services\Tablelist::columnPostType();
+
+		Core\HTML::tableList(
+			apply_filters( $this->hook_base( 'pairedmetabox', 'tablelist', 'columns' ),
+				$columns,
+				$posttypes,
+				$context,
+				$paired_post,
+				$paired_term,
+				$fields,
+			),
+			$posts,
+		);
 	}
 
 	// DEFAULT METHOD
