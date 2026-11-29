@@ -115,9 +115,6 @@ trait PairedRest
 		$parent    = WordPress\Post::get( (int) $request['parent'] );
 		$posts_ids = Core\Arraay::pluck( $raw, 'id' );
 
-		// TODO: use `TermRelations` API
-		// $metas = Core\Arraay::pluck( $raw, 'meta', 'post_id' );
-
 		WordPress\Taxonomy::disableTermCounting();
 		Services\LateChores::termCountCollect();
 
@@ -131,6 +128,17 @@ trait PairedRest
 
 		if ( FALSE === $result )
 			return Services\RestAPI::getErrorSomethingIsWrong();
+
+		// @hook `geditorial_pairedrest_post_connected`
+		do_action( $this->hook_base( 'pairedrest', 'post', 'connected' ),
+			$posts_ids,
+			Core\Arraay::pluck( $raw, 'meta', 'id' ),
+			$parent,
+			$constants,
+			$this->constant( $constants[0] ),
+			$this->constant( $constants[1] ),
+			(bool) $this->get_setting( 'multiple_instances' ),
+		);
 
 		// NOTE: must return the endpoint as `get`
 		return $this->pairedrest_get_posts( $request );
@@ -158,6 +166,17 @@ trait PairedRest
 
 		if ( FALSE === $result )
 			return Services\RestAPI::getErrorSomethingIsWrong();
+
+		// @hook `geditorial_pairedrest_post_disconnected`
+		do_action( $this->hook_base( 'pairedrest', 'post', 'disconnected' ),
+			$posts_ids,
+			Core\Arraay::pluck( $raw, 'meta', 'id' ),
+			$parent,
+			$constants,
+			$this->constant( $constants[0] ),
+			$this->constant( $constants[1] ),
+			(bool) $this->get_setting( 'multiple_instances' ),
+		);
 
 		// NOTE: must return the endpoint as `get`
 		return $this->pairedrest_get_posts( $request );
