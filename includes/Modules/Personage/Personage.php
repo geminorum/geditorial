@@ -966,23 +966,40 @@ class Personage extends gEditorial\Module
 		if ( ! $this->constant_in( 'main_posttype', $posttypes ) )
 			return $discovered;
 
-		$key = 'title'; // NOTE: only support titles
-
-		if ( ! array_key_exists( $key, $row ) )
-			return $discovered;
-
 		$type   = $this->constant( 'main_posttype' );
-		$search = WordPress\Post::getByTitle(
-			Core\Text::trim( $row[$key] ),   // FIXME: sanitize!
-			$type,
-			'ids',
-			WordPress\Status::acceptable( $type, 'search' ),
-		);
+		$status = WordPress\Status::acceptable( $type, 'search' );
 
-		if ( count( $search ) )
-			return reset( $search );
+		$this->cache['possible_keys'] ??= Core\Arraay::prepString( [
+			'post_title',
+			'title',
+			gEditorial\Info::getPosttypePropTitle( 'post_title', $type, 'linediscovery' ),
+			Services\CustomPostType::getLabel( $type, 'name' ),
+			Services\CustomPostType::getLabel( $type, 'singular_name' ),
+			Services\CustomPostType::getLabel( $type, 'menu_name' ),
+			// TODO: maybe `fullname` as post title!
+		] );
 
-		return $discovered;
+		foreach ( $this->cache['possible_keys'] as $key ) {
+
+			if ( ! array_key_exists( $key, $row ) )
+				continue;
+
+			if ( ! $title = Core\Text::trim( $row[$key] ) )
+				continue;
+
+			// NOTE: only support titles
+			$search = WordPress\Post::getByTitle(
+				$title,
+				$type,
+				'ids',
+				$status,
+			);
+
+			if ( count( $search ) )
+				return reset( $search );
+		}
+
+		return NULL;
 	}
 
 	public function paired_all_connected_to_args_status( array $args, object $post, array $posttypes, ?string $context ): array
