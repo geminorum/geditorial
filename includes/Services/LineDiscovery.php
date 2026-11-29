@@ -15,6 +15,9 @@ class LineDiscovery extends gEditorial\Service
 	public static function setup(): void
 	{
 		add_action( 'rest_api_init', [ __CLASS__, 'rest_api_init' ] );
+
+		add_filter( self::BASE.'_linediscovery_data_for_post',
+			[ __CLASS__, 'data_for_post' ], 9999, 4 );
 	}
 
 	public static function namespace(): string
@@ -145,5 +148,48 @@ class LineDiscovery extends gEditorial\Service
 		}
 
 		return $data;
+	}
+
+	// NOTE: late hook to process `ID` like fields!
+	// @hook `geditorial_linediscovery_data_for_post`
+	public static function data_for_post(
+		mixed $discovered,
+		array $row,
+		array $posttypes,
+		bool $insert,
+	): mixed {
+
+		if ( ! is_null( $discovered ) )
+			return $discovered;
+
+		$keys = [ 'id' ];
+
+		foreach ( $posttypes as $posttype )
+			$keys[] = Core\Text::strToLower(
+				gEditorial\Info::getPosttypePropTitle(
+					'ID',
+					$posttype,
+					'linediscovery',
+				),
+			);
+
+		foreach ( Core\Arraay::prepString( $keys ) as $key ) {
+
+			if ( ! array_key_exists( $key, $row ) )
+				continue;
+
+			if ( ! $id = (int) Core\Text::trim( $row[$key] ) )
+				continue;
+
+			if ( ! $post = WordPress\Post::get( $id ) )
+				continue;
+
+			if ( ! in_array( $post->post_type, $posttypes, TRUE ) )
+				continue;
+
+			return $post->ID;
+		}
+
+		return NULL;
 	}
 }
