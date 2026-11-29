@@ -22,7 +22,7 @@ class LineDiscovery extends gEditorial\Service
 		return sprintf( '%s-%s/%s',
 			static::BASE,
 			static::REST_ENDPOINT_SUFFIX,
-			static::REST_ENDPOINT_VERSION
+			static::REST_ENDPOINT_VERSION,
 		);
 	}
 
@@ -89,10 +89,11 @@ class LineDiscovery extends gEditorial\Service
 
 		foreach ( $queried['raw'] as $row ) {
 
+			// @hook: `geditorial_linediscovery_data_for_post`
 			$discovered = apply_filters( self::und( static::BASE, 'linediscovery', 'data_for_post' ),
 				NULL,
 				(array) $row,
-				$queried['posttype'],
+				(array) $queried['posttype'],
 				(bool) $queried['insert'],
 				// (array) $queried['raw'],
 			);

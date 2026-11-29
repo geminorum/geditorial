@@ -240,10 +240,12 @@ class ModuleSettings extends gEditorial\Settings
 			return self::processingAllDone();
 
 		$query = [
-			'meta_query' => [ [
-				'key'     => $metakey,
-				'compare' => 'EXISTS',
-			] ],
+			'meta_query' => [
+				[
+					'key'     => $metakey,
+					'compare' => 'EXISTS',
+				],
+			],
 		];
 
 		list( $posts, $pagination ) = Services\Tablelist::getPosts( $query, [], $posttype, $limit );
@@ -481,10 +483,12 @@ class ModuleSettings extends gEditorial\Settings
 			return self::processingAllDone();
 
 		$query = [
-			'meta_query' => [ [
-				'key'     => $metakey,
-				'compare' => 'EXISTS',
-			] ],
+			'meta_query' => [
+				[
+					'key'     => $metakey,
+					'compare' => 'EXISTS',
+				],
+			],
 		];
 
 		if ( 'avoid' === self::req( 'mode', 'avoid' ) )

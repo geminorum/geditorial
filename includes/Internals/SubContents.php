@@ -1189,7 +1189,7 @@ trait SubContents
 
 					return array_merge(
 						Services\Tablelist::getPostRowActions( $post->ID, NULL ),
-						$custom
+						$custom,
 					);
 				},
 			],

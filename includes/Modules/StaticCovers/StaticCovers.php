@@ -782,7 +782,7 @@ class StaticCovers extends gEditorial\Module
 		return $this->_prep_attachment_data( $url, $post_id );
 	}
 
-	public function pairedrest_prepped_post( $prepped, $post, $parent )
+	public function pairedrest_prepped_post( array $prepped, object $post, object $parent ): array
 	{
 		if ( ! $this->posttype_supported( $post->post_type ) )
 			return $prepped;

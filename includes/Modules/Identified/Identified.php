@@ -221,7 +221,7 @@ class Identified extends gEditorial\Module
 			$this->filter( 'posts_search_append_meta_frontend', 3, 8, FALSE, $this->base );
 
 		$this->action( 'template_newpost_beforetitle', 6, 8, FALSE, $this->base );
-		$this->filter( 'pairedrest_prepped_post', 3, 99, FALSE, $this->base );
+		$this->filter( 'pairedrest_prepped_post', 3, 9, FALSE, $this->base );
 		$this->filter( 'pairedimports_fields', 6, 22, FALSE, $this->base );
 		$this->filter( 'pairedmetabox_tablelist_columns', 6, 12, FALSE, $this->base );
 		$this->filter( 'subcontent_provide_summary', 4, 8, FALSE, $this->base );
@@ -461,7 +461,7 @@ class Identified extends gEditorial\Module
 		echo '</div>';
 	}
 
-	public function pairedrest_prepped_post( array $prepped, object $post, $parent ): array
+	public function pairedrest_prepped_post( array $prepped, object $post, object $parent ): array
 	{
 		if ( ! $this->posttype_supported( $post->post_type ) )
 			return $prepped;
@@ -480,10 +480,7 @@ class Identified extends gEditorial\Module
 		?string $context,
 	): array {
 
-		if ( ! $post = WordPress\Post::get( $post ) )
-			return $fields;
-
-		if ( ! $this->posttype_supported( $post->post_type ) )
+		if ( ! Core\Arraay::exists( $this->posttypes(), $posttypes ) )
 			return $fields;
 
 		// NOTE: prepends!
@@ -563,7 +560,7 @@ class Identified extends gEditorial\Module
 
 		$list = $this->filters( 'possible_keys_for_identifier',
 			array_merge( $keys, $extra ),
-			$posttype
+			$posttype,
 		);
 
 		return array_change_key_case( $list, CASE_LOWER );
@@ -635,21 +632,21 @@ class Identified extends gEditorial\Module
 			return $discovered;
 
 		$supported  = $this->posttypes();
-		$metakey    = [];
-		$identifier = FALSE;
+		$identifier = $metakey = FALSE;
 
-		if ( ! Core\Arraay::exists( $supported, (array) $posttypes ) )
+		if ( ! Core\Arraay::exists( $supported, $posttypes ) )
 			return $discovered;
 
-		foreach ( (array) $posttypes as $posttype ) {
+		foreach ( $posttypes as $posttype ) {
 
 			if ( ! in_array( $posttype, $supported, TRUE ) )
 				continue;
 
 			$metakey = $this->_get_posttype_identifier_metakey( $posttype );
-			$keys    = $this->_get_posttype_identifier_possible_keys( $posttype );
 
-			foreach ( $keys as $key => $key_type ) {
+			$this->cache['possible_keys'][$posttype] ??= $this->_get_posttype_identifier_possible_keys( $posttype );
+
+			foreach ( $this->cache['possible_keys'][$posttype] as $key => $key_type ) {
 
 				if ( ! array_key_exists( $key, $row ) )
 					continue;
@@ -659,7 +656,7 @@ class Identified extends gEditorial\Module
 			}
 		}
 
-		if ( ! $identifier || ! count( $metakey ) )
+		if ( ! $identifier )
 			return NULL;
 
 		if ( $matches = WordPress\PostMeta::getID( $metakey, $identifier, FALSE ) )
@@ -678,7 +675,7 @@ class Identified extends gEditorial\Module
 			: TRUE;
 	}
 
-	private function _insert_post_by_identifier( $posttype, $identifier, $metakey, $raw = [] )
+	private function _insert_post_by_identifier( string $posttype, string $identifier, string $metakey, array $raw = [] ): int|object
 	{
 		$title = empty( $raw['post_title'] )
 			? sprintf( '[%s]', $identifier )

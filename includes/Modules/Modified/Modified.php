@@ -378,14 +378,14 @@ class Modified extends gEditorial\Module
 		$html = Core\Date::htmlDateTime(
 			$post->post_modified,
 			$args['format'] ?? gEditorial\Datetime::dateFormats( $args['format_context'] ?? 'daydate' ),
-			$title
+			$title,
 		);
 
 		return gEditorial\ShortCode::wrap(
 			$args['link'] ? Core\Link::get( $html, $args['link'] ) : $html,
 			$this->constant( 'post_modified_shortcode' ),
 			$args,
-			FALSE
+			FALSE,
 		);
 	}
 
@@ -461,7 +461,7 @@ class Modified extends gEditorial\Module
 		$html = Core\Date::htmlDateTime(
 			$site[0],
 			$args['format'] ?? gEditorial\Datetime::dateFormats( $args['format_context'] ?? 'daydate' ),
-			$title
+			$title,
 		);
 
 		return gEditorial\ShortCode::wrap(

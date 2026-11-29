@@ -143,7 +143,6 @@ class TermRelations extends gEditorial\Service
 
 					if ( FALSE === $results || is_wp_error( $results ) )
 						continue; // TODO: log the error/failure
-
 				}
 
 				// MAYBE: delete all meta related!

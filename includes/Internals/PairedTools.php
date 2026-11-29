@@ -439,12 +439,11 @@ trait PairedTools
 
 		$pagination['before'][] = Services\Tablelist::filterSearch();
 
-		if ( is_null( $title ) )
-			$title = sprintf(
-				/* translators: `%s`: post-type label */
-				_x( 'Overview of %s', 'Header', 'geditorial-admin' ),
-				$this->get_posttype_label( $constants[0], 'extended_label', 'name' )
-			);
+		$title ??= sprintf(
+			/* translators: `%s`: post-type label */
+			_x( 'Overview of %s', 'Header', 'geditorial-admin' ),
+			$this->get_posttype_label( $constants[0], 'extended_label', 'name' ),
+		);
 
 		$args = [
 			'navigation' => 'before',

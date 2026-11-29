@@ -145,7 +145,24 @@ trait PairedMetaBoxMega
 		if ( WordPress\PostType::features( $posttypes, 'thumbnail' ) )
 			$columns['thumb'] = Services\Tablelist::columnPostThumbnail();
 
-		$columns['title'] = Services\Tablelist::columnPostTitle();
+		$columns['title'] = Services\Tablelist::columnPostTitle(
+			NULL, // default actions: `[ 'edit', 'view' ]`
+			FALSE,
+			// @hook: `geditorial_pairedmetabox_tablelist_actions`
+			apply_filters( $this->hook_base( 'pairedmetabox', 'tablelist', 'actions' ),
+				[
+					// TODO: one click detach of the paired item!
+					// TODO: script: single/bulk action, handle via paired-rest
+				],
+				$posttypes,
+				$context,
+				$paired_post,
+				$paired_term,
+				$fields,
+			),
+		);
+
+		// TODO: status column using `STATUS_TAX_PROP` for each post-type.
 
 		foreach ( $fields as $field => $args )
 			$columns[$field] = $args['title'];

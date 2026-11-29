@@ -1493,10 +1493,12 @@ class ShortCode extends WordPress\Main
 		}
 
 		if ( $args['cover'] )
-			$query_args['meta_query'] = [ [
-				'key'     => '_thumbnail_id',
-				'compare' => 'EXISTS',
-			] ];
+			$query_args['meta_query'] = [
+				[
+					'key'     => '_thumbnail_id',
+					'compare' => 'EXISTS',
+				],
+			];
 
 		$query = new \WP_Query();
 		$items = $query->query( $query_args );
@@ -1785,10 +1787,12 @@ class ShortCode extends WordPress\Main
 		if ( $args['item_image_tile']
 			&& FALSE === $args['item_image_empty'] ) {
 
-			$query['meta_query'] = [ [
-				'key'     => $args['item_image_metakey'], // 'image',
-				'compare' => 'EXISTS',
-			] ];
+			$query['meta_query'] = [
+				[
+					'key'     => $args['item_image_metakey'], // 'image',
+					'compare' => 'EXISTS',
+				],
+			];
 		}
 
 		$query['order']   ??= $args['order'];

@@ -1183,7 +1183,7 @@ class CommonSettings extends gEditorial\Service
 			'field'       => 'add_audit_attribute',
 			'title'       => _x( 'Add Audit Attribute', 'Setting Title', 'geditorial-admin' ),
 			'description' => $description ?? _x( 'Appends an audit attribute to each item.', 'Setting Description', 'geditorial-admin' ),
-			'disabled'    => ! gEditorial()->enabled( $module ),
+			'disabled'    => ! self::factory()->enabled( $module ),
 		];
 	}
 

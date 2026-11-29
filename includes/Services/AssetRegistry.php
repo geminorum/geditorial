@@ -209,7 +209,7 @@ class AssetRegistry extends gEditorial\Service
 				// 'parent' => 'top-secondary',
 				'id'     => static::BASE,
 				'title'  => Icons::adminBarMarkup(),
-				// `'title'  => gEditorial()->module( 'config' )->_get_icon(),` // WTF??!
+				// `'title'  => self::factory()->module( 'config' )->_get_icon(),` // WTF??!
 				'href'   => $link,
 				'meta'   => [
 					'title' => gEditorial\Plugin::system() ?: _x( 'Editorial', 'Adminbar Node', 'geditorial' ),

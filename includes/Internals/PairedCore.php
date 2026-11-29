@@ -973,8 +973,16 @@ trait PairedCore
 	 * @param bool $forced
 	 * @return false|int|array
 	 */
-	protected function paired_do_connection( string $action, int|array $post_ids, int|array $paired_ids, string $posttype_constant, string $paired_constant, bool $keep_olds = FALSE, ?bool $forced = NULL ): false|int|array
-	{
+	protected function paired_do_connection(
+		string $action,
+		int|array $post_ids,
+		int|array $paired_ids,
+		string $posttype_constant,
+		string $paired_constant,
+		bool  $keep_olds = FALSE,
+		?bool $forced    = NULL,
+	): false|int|array {
+
 		if ( ! in_array( $action, [ 'store', 'remove' ], TRUE ) )
 			return FALSE;
 

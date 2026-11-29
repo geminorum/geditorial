@@ -362,7 +362,7 @@ class Cartable extends gEditorial\Module
 
 				$this->class_metabox( $screen, 'mainbox' );
 				add_meta_box( $this->classs( 'mainbox' ),
-					// $this->get_meta_box_title( 'users', $this->get_adminpage_url( TRUE, [], 'adminmenu' ), TRUE ),
+					// `$this->get_meta_box_title( 'users', $this->get_adminpage_url( TRUE, [], 'adminmenu' ), TRUE ),`
 					$this->get_string( self::und( 'mainbox', 'title' ), FALSE, 'metabox', $this->module->title ),
 					[ $this, 'render_mainbox_metabox' ],
 					$screen,
@@ -408,7 +408,7 @@ class Cartable extends gEditorial\Module
 				_x( 'My Cartables', 'Menu Title', 'geditorial-cartable' ),
 				'read',
 				$this->get_adminpage_url( FALSE ),
-				[ $this, 'admin_cartable_page' ]
+				[ $this, 'admin_cartable_page' ],
 			);
 		}
 	}
@@ -600,7 +600,7 @@ class Cartable extends gEditorial\Module
 					'context' => 'user',
 					'slug'    => get_user_by( 'id', $user_id )->user_login,
 				],
-				[ $this, 'render_widget_summary' ]
+				[ $this, 'render_widget_summary' ],
 			);
 		}
 
@@ -611,7 +611,7 @@ class Cartable extends gEditorial\Module
 				$title = sprintf(
 					/* translators: `%s`: term name placeholder */
 					_x( 'Cartable: %s', 'Dashboard Widget Title', 'geditorial-cartable' ),
-					$term->name
+					$term->name,
 				);
 
 				$title.= WordPress\MetaBox::markupTitleAction( [
@@ -632,7 +632,7 @@ class Cartable extends gEditorial\Module
 						'context' => 'group',
 						'slug'    => $term->slug,
 					],
-					[ $this, 'render_widget_summary' ]
+					[ $this, 'render_widget_summary' ],
 				);
 			}
 		}
@@ -644,7 +644,7 @@ class Cartable extends gEditorial\Module
 				$title = sprintf(
 					/* translators: `%s`: term name placeholder */
 					_x( 'Cartable: %s', 'Dashboard Widget Title', 'geditorial-cartable' ),
-					$term->name
+					$term->name,
 				);
 
 				$title.= WordPress\MetaBox::markupTitleAction( [
@@ -665,7 +665,7 @@ class Cartable extends gEditorial\Module
 						'context' => 'type',
 						'slug'    => $term->slug,
 					],
-					[ $this, 'render_widget_summary' ]
+					[ $this, 'render_widget_summary' ],
 				);
 			}
 		}
@@ -681,7 +681,7 @@ class Cartable extends gEditorial\Module
 	{
 		$this->register_button(
 			'sync_terms',
-			_x( 'Sync Users & Groups', 'Button', 'geditorial-cartable' )
+			_x( 'Sync Users & Groups', 'Button', 'geditorial-cartable' ),
 		);
 	}
 
@@ -729,7 +729,7 @@ class Cartable extends gEditorial\Module
 		return $data;
 	}
 
-	public function edited_term( $term_id, $tt_id )
+	public function edited_term( int $term_id, int $tt_id ): void
 	{
 		if ( ! isset( $this->before_terms[$term_id] ) )
 			return;
@@ -744,7 +744,7 @@ class Cartable extends gEditorial\Module
 			] );
 	}
 
-	public function created_term( $term_id, $tt_id )
+	public function created_term( int $term_id, int $tt_id ): void
 	{
 		if ( $term = get_term_by( 'id', $term_id, $this->constant( 'group_ref' ) ) )
 			wp_insert_term( $term->name, $this->constant( 'group_taxonomy' ), [
@@ -925,7 +925,7 @@ class Cartable extends gEditorial\Module
 			$title = sprintf(
 				/* translators: `%s`: term name placeholder */
 				_x( 'Cartable: %s', 'Menu Title', 'geditorial-cartable' ),
-				$term->name
+				$term->name,
 			);
 
 		Core\HTML::h3( $title );
@@ -973,8 +973,8 @@ class Cartable extends gEditorial\Module
 
 	private function tableCartableSummary( object $term, string $cart_context = 'user' ): bool
 	{
-		$args = [
-
+		$query = new \WP_Query();
+		$args  = [
 			'tax_query' => [ [
 				'taxonomy' => $this->constant( $cart_context.'_taxonomy' ),
 				'field'    => 'term_id',
@@ -995,9 +995,9 @@ class Cartable extends gEditorial\Module
 			'lazy_load_term_meta'    => FALSE,
 		];
 
-		$query = new \WP_Query();
-
-		$columns = [ 'title' => Services\Tablelist::columnPostTitleSummary() ];
+		$columns = [
+			'title' => Services\Tablelist::columnPostTitleSummary(),
+		];
 
 		if ( $this->get_setting( 'dashboard_statuses', FALSE ) )
 			$columns['status'] = Services\Tablelist::columnPostStatusSummary();

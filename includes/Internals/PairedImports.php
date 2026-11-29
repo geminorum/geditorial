@@ -79,7 +79,7 @@ trait PairedImports
 		$label ??= sprintf(
 			/* translators: `%s`: icon markup */
 			_x( '%s Upload', 'Internal: PairedImports: Button Label', 'geditorial' ),
-			Services\Icons::get( 'upload' )
+			Services\Icons::get( 'upload' ),
 		);
 
 		return Core\HTML::tag( 'a', [
@@ -230,7 +230,7 @@ trait PairedImports
 			$title = sprintf(
 				/* translators: `%s`: post title */
 				_x( 'Import Items for %s', 'Internal: PairedImports: Page Title', 'geditorial' ),
-				WordPress\Post::title( $post )
+				WordPress\Post::title( $post ),
 			);
 
 			gEditorial\Settings::wrapOpen( $this->key, $context, $title );

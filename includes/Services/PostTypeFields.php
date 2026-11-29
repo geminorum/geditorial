@@ -8,12 +8,28 @@ use geminorum\gEditorial\WordPress;
 
 class PostTypeFields extends gEditorial\Service
 {
+	const SUPPORTED_MODULES = [
+		'meta',
+		'units',
+		// 'seo',
+		// 'geo',
+	];
+
 	public static function setup(): void
 	{
 		if ( 'fa_IR' === Core\L10n::locale( TRUE ) ) {
 			add_filter( self::und( static::BASE, 'posts_search_append_meta_frontend' ), [ __CLASS__, 'posts_search_append_meta' ], 12, 3 );
 			add_filter( self::und( static::BASE, 'posts_search_append_meta_backend' ),  [ __CLASS__, 'posts_search_append_meta' ], 12, 3 );
 		}
+	}
+
+	public static function available()
+	{
+		foreach ( static::SUPPORTED_MODULES as $module )
+			if ( self::factory()->enabled( $module ) )
+				return TRUE;
+
+		return FALSE;
 	}
 
 	// TODO: move to `Meta` Module
@@ -43,10 +59,10 @@ class PostTypeFields extends gEditorial\Service
 
 	public static function getDefaultCalendar( string $module = 'meta', bool $check = TRUE ): string
 	{
-		if ( $check && ! gEditorial()->enabled( $module ) )
+		if ( $check && ! self::factory()->enabled( $module ) )
 			return Core\L10n::calendar();
 
-		return gEditorial()->module( $module )->default_calendar();
+		return self::factory()->module( $module )->default_calendar();
 	}
 
 	/**
@@ -63,10 +79,10 @@ class PostTypeFields extends gEditorial\Service
 		if ( ! $field_key )
 			return FALSE;
 
-		if ( $check && ! gEditorial()->enabled( $module ) )
+		if ( $check && ! self::factory()->enabled( $module ) )
 			return FALSE;
 
-		return gEditorial()->module( $module )->get_postmeta_key( $field_key );
+		return self::factory()->module( $module )->get_postmeta_key( $field_key );
 	}
 
 	/**
@@ -83,10 +99,10 @@ class PostTypeFields extends gEditorial\Service
 		if ( ! $posttype || ! $field_key )
 			return FALSE;
 
-		if ( ! gEditorial()->enabled( $module ) )
+		if ( ! self::factory()->enabled( $module ) )
 			return FALSE;
 
-		return gEditorial()->module( $module )->get_posttype_field_args( $field_key, $posttype );
+		return self::factory()->module( $module )->get_posttype_field_args( $field_key, $posttype );
 	}
 
 	/**
@@ -102,10 +118,10 @@ class PostTypeFields extends gEditorial\Service
 		if ( ! $posttype )
 			return $field_key;
 
-		if ( ! gEditorial()->enabled( $module ) )
+		if ( ! self::factory()->enabled( $module ) )
 			return $field_key;
 
-		return gEditorial()->module( $module )->get_posttype_field_export_title( $field_key, $posttype );
+		return self::factory()->module( $module )->get_posttype_field_export_title( $field_key, $posttype );
 	}
 
 	/**
@@ -121,10 +137,10 @@ class PostTypeFields extends gEditorial\Service
 		if ( ! $field_key )
 			return [];
 
-		if ( ! gEditorial()->enabled( $module ) )
+		if ( ! self::factory()->enabled( $module ) )
 			return [];
 
-		return gEditorial()->module( $module )->get_posttype_field_supported( $field_key );
+		return self::factory()->module( $module )->get_posttype_field_supported( $field_key );
 	}
 
 	/**
@@ -141,10 +157,10 @@ class PostTypeFields extends gEditorial\Service
 		if ( ! $posttype )
 			return [];
 
-		if ( ! gEditorial()->enabled( $module ) )
+		if ( ! self::factory()->enabled( $module ) )
 			return [];
 
-		return gEditorial()->module( $module )->get_posttype_fields( $posttype, $filter, $operator );
+		return self::factory()->module( $module )->get_posttype_fields( $posttype, $filter, $operator );
 	}
 
 	/**
@@ -164,18 +180,18 @@ class PostTypeFields extends gEditorial\Service
 		if ( ! $field_key || ! $value || ! $posttype )
 			return FALSE;
 
-		if ( ! gEditorial()->enabled( $module ) )
+		if ( ! self::factory()->enabled( $module ) )
 			return FALSE;
 
-		$metakey = gEditorial()->module( $module )->get_postmeta_key( $field_key );
+		$metakey = self::factory()->module( $module )->get_postmeta_key( $field_key );
 
 		if ( $sanitize ) {
 
-			if ( ! $field = gEditorial()->module( $module )->get_posttype_field_args( $field_key, $posttype ) )
+			if ( ! $field = self::factory()->module( $module )->get_posttype_field_args( $field_key, $posttype ) )
 				$value = Core\Number::translate( trim( $value ) );
 
 			else
-				$value = gEditorial()->module( $module )->sanitize_posttype_field( $value, $field );
+				$value = self::factory()->module( $module )->sanitize_posttype_field( $value, $field );
 
 			if ( ! $value )
 				return FALSE;
@@ -290,7 +306,7 @@ class PostTypeFields extends gEditorial\Service
 
 	public static function getPostDateMetaKeys( array $extra = [], string $module = 'meta', bool $check = TRUE ): array
 	{
-		if ( $check && ! gEditorial()->enabled( $module ) )
+		if ( $check && ! self::factory()->enabled( $module ) )
 			return [];
 
 		$list   = [];
@@ -330,7 +346,7 @@ class PostTypeFields extends gEditorial\Service
 		if ( empty( $field_key ) )
 			return $args['default'];
 
-		if ( $check && ! gEditorial()->enabled( $module ) )
+		if ( $check && ! self::factory()->enabled( $module ) )
 			return $args['default'];
 
 		if ( ! $post = WordPress\Post::get( $args['id'] ) )
@@ -351,7 +367,7 @@ class PostTypeFields extends gEditorial\Service
 			return self::getField( $args['fallback'], array_merge( $atts, [ 'fallback' => FALSE ] ), FALSE );
 
 		if ( empty( $field ) )
-			$field = gEditorial()->module( $module )->get_posttype_field_args( $field_key, $post->post_type );
+			$field = self::factory()->module( $module )->get_posttype_field_args( $field_key, $post->post_type );
 
 		// NOTE: field may be disabled or overridden
 		if ( FALSE === $field )
@@ -375,7 +391,7 @@ class PostTypeFields extends gEditorial\Service
 
 		if ( FALSE !== $args['context'] ) {
 
-			$access = gEditorial()->module( $module )->access_posttype_field( $field, $post, $args['context'] );
+			$access = self::factory()->module( $module )->access_posttype_field( $field, $post, $args['context'] );
 
 			if ( ! $access )
 				return $args['noaccess'] ?? $args['default'];
@@ -426,7 +442,7 @@ class PostTypeFields extends gEditorial\Service
 	{
 		if ( $check ) {
 
-			if ( ! gEditorial()->enabled( $module ) )
+			if ( ! self::factory()->enabled( $module ) )
 				return $default;
 
 			if ( ! $post = WordPress\Post::get( $post_id ) )
@@ -436,7 +452,7 @@ class PostTypeFields extends gEditorial\Service
 		}
 
 		$meta = $module
-			? gEditorial()->{$module}->get_postmeta_field( $post_id, $field_key, $default )
+			? self::factory()->{$module}->get_postmeta_field( $post_id, $field_key, $default )
 			: $default;
 
 		// @hook: `geditorial_get_meta_field`
@@ -729,9 +745,12 @@ class PostTypeFields extends gEditorial\Service
 
 	public static function toTermRelation( string $name, array $data, ?string $fallback_type = NULL ): array
 	{
+		$label = WordPress\Strings::makeLabel( $name );
+
 		return [
 			'name'    => $name,
-			'title'   => $data['title'] ?? WordPress\Strings::makeLabel( $name ),
+			'column'  => $data['column'] ?? $data['title'] ?? $label,
+			'title'   => $data['title'] ?? $label,
 			'desc'    => $data['description'] ?? '',
 			'default' => $data['default'] ?: '',
 			'type'    => $data['data_cast'] ?? $fallback_type ?? 'string',

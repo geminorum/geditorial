@@ -134,7 +134,7 @@ class Locations extends gEditorial\Service
 
 	public static function getTermLocation( mixed $term = NULL, ?string $context = NULL ): false|array
 	{
-		if ( ! gEditorial()->enabled( 'terms' ) )
+		if ( ! self::factory()->enabled( 'terms' ) )
 			return FALSE;
 
 		if ( ! $term = WordPress\Term::get( $term ) )
@@ -154,15 +154,15 @@ class Locations extends gEditorial\Service
 
 	public static function getPostLocation( mixed $post = NULL, ?string $context = NULL ): false|array
 	{
-		if ( ! gEditorial()->enabled( 'meta' ) )
+		if ( ! self::factory()->enabled( 'meta' ) )
 			return FALSE;
 
 		if ( ! $post = WordPress\Post::get( $post ) )
 			return FALSE;
 
-		if ( gEditorial()->enabled( 'venue' ) ) {
+		if ( self::factory()->enabled( 'venue' ) ) {
 
-			if ( $items = gEditorial()->module( 'venue' )->paired_all_connected_from( $post, $context ) ) {
+			if ( $items = self::factory()->module( 'venue' )->paired_all_connected_from( $post, $context ) ) {
 				foreach ( $items as $item )
 					return [
 						'title'   => WordPress\Post::fullTitle( $item ),

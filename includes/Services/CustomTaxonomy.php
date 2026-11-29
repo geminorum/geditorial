@@ -142,13 +142,13 @@ class CustomTaxonomy extends gEditorial\Service
 
 	// NOTE: OLD: `Helper::getTaxonomyLabel()`
 	public static function getLabel(
-		string|object $term_or_taxonomy,
-		string        $label,
-		?string       $fallback_key = NULL,
-		mixed         $fallback     = '',
+		mixed   $data,
+		string  $label,
+		?string $fallback_key = NULL,
+		mixed   $fallback     = '',
 	): mixed {
 
-		if ( ! $object = WordPress\Taxonomy::object( $term_or_taxonomy ) )
+		if ( ! $object = WordPress\Taxonomy::object( $data ) )
 			return $fallback ?? gEditorial\Plugin::na();
 
 		if ( ! empty( $object->labels->{$label} ) )

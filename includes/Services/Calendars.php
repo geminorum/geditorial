@@ -235,10 +235,10 @@ class Calendars extends gEditorial\Service
 		if ( empty( $object->{$prop} ) )
 			return FALSE;
 
-		if ( ! gEditorial()->enabled( $object->{$prop} ) )
+		if ( ! self::factory()->enabled( $object->{$prop} ) )
 			return FALSE;
 
-		if ( ! $items = gEditorial()->module( $object->{$prop} )->paired_all_connected_to( $post, $context ) )
+		if ( ! $items = self::factory()->module( $object->{$prop} )->paired_all_connected_to( $post, $context ) )
 			return [];
 
 		$events = [];

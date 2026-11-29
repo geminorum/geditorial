@@ -53,10 +53,10 @@ class TaxonomyFields extends gEditorial\Service
 
 	public static function getDefaultCalendar( string $module = 'terms', bool $check = TRUE ): string
 	{
-		if ( $check && ! gEditorial()->enabled( $module ) )
+		if ( $check && ! self::factory()->enabled( $module ) )
 			return Core\L10n::calendar();
 
-		return gEditorial()->module( $module )->default_calendar();
+		return self::factory()->module( $module )->default_calendar();
 	}
 
 	/**
@@ -78,10 +78,10 @@ class TaxonomyFields extends gEditorial\Service
 			&& in_array( $taxonomy, WordPress\WooCommerce::PRODUCT_TAXONOMIES, TRUE ) )
 			return WordPress\WooCommerce::TERM_IMAGE_METAKEY;
 
-		if ( $check && ! gEditorial()->enabled( $module ) )
+		if ( $check && ! self::factory()->enabled( $module ) )
 			return FALSE;
 
-		return gEditorial()->module( $module )->get_supported_metakey( $field_key, $taxonomy );
+		return self::factory()->module( $module )->get_supported_metakey( $field_key, $taxonomy );
 	}
 
 	public static function getField( mixed $field_key, array $arguments = [], bool $check = TRUE, string $module = 'terms' ): mixed
@@ -106,7 +106,7 @@ class TaxonomyFields extends gEditorial\Service
 		if ( empty( $field_key ) )
 			return $args['default'];
 
-		if ( $check && ! gEditorial()->enabled( $module ) )
+		if ( $check && ! self::factory()->enabled( $module ) )
 			return $args['default'];
 
 		if ( ! $term = WordPress\Term::get( $args['id'] ) )
@@ -126,7 +126,7 @@ class TaxonomyFields extends gEditorial\Service
 		if ( FALSE === $meta && $args['fallback'] )
 			return self::getField( $args['fallback'], array_merge( $arguments, [ 'fallback' => FALSE ] ), FALSE );
 
-		// `if ( empty( $field ) ) $field = gEditorial()->module( $module )->get_taxonomy_field_args( $field_key, $post->post_type );`
+		// `if ( empty( $field ) ) $field = self::factory()->module( $module )->get_taxonomy_field_args( $field_key, $post->post_type );`
 		$field = FALSE; // TODO
 
 		// NOTE: field may be disabled or overridden
@@ -141,7 +141,7 @@ class TaxonomyFields extends gEditorial\Service
 
 		if ( FALSE !== $args['context'] ) {
 
-			// `$access = gEditorial()->module( $module )->access_taxonomy_field( $field, $term, $args['context'] );`
+			// `$access = self::factory()->module( $module )->access_taxonomy_field( $field, $term, $args['context'] );`
 			$access = TRUE; // TODO
 
 			if ( ! $access )
@@ -170,7 +170,7 @@ class TaxonomyFields extends gEditorial\Service
 	{
 		if ( $check ) {
 
-			if ( ! gEditorial()->enabled( $module ) )
+			if ( ! self::factory()->enabled( $module ) )
 				return $default;
 
 			if ( ! $term = WordPress\Term::get( $term_id ) )

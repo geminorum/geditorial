@@ -690,7 +690,7 @@ class Phonebook extends gEditorial\Module
 
 		$supported = $this->posttypes();
 
-		if ( ! Core\Arraay::exists( $supported, (array) $posttypes ) )
+		if ( ! Core\Arraay::exists( $supported, $posttypes ) )
 			return $discovered;
 
 		$phone  = FALSE;
@@ -701,7 +701,7 @@ class Phonebook extends gEditorial\Module
 			'phone_secondary',
 		];
 
-		foreach ( (array) $posttypes as $posttype ) {
+		foreach ( $posttypes as $posttype ) {
 
 			if ( ! in_array( $posttype, $supported, TRUE ) )
 				continue;

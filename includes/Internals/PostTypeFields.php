@@ -9,7 +9,6 @@ use geminorum\gEditorial\WordPress;
 
 trait PostTypeFields
 {
-
 	/**
 	 * Retrieves a registered field for a post-type.
 	 *
@@ -337,6 +336,9 @@ trait PostTypeFields
 
 				'ortho'     => NULL,   // FIXME: implement this!
 				'validator' => NULL,   // FIXME: implement this!
+
+				// `'column' => NULL,` // FIXME: implement this!
+				// `'emoji'  => NULL,` // FIXME: implement this!
 
 				'import'         => TRUE,    // FALSE to hide on imports
 				'import_ignored' => FALSE,   // TRUE to make duplicate one that will be ignored on import
@@ -1567,7 +1569,7 @@ trait PostTypeFields
 		}
 	}
 
-	public function pairedrest_prepped_post_posttypefields( $prepped, $post, $parent ): array
+	public function pairedrest_prepped_post_posttypefields( array $prepped, object $post, object $parent ): array
 	{
 		if ( ! $this->posttype_supported( $post->post_type ) )
 			return $prepped;

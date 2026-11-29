@@ -7,19 +7,23 @@ use geminorum\gEditorial\Core;
 use geminorum\gEditorial\Services;
 use geminorum\gEditorial\WordPress;
 
-// TODO: endpoints for adding paired by identifier
-
 trait PairedRest
 {
 	protected function pairedrest_register_rest_route( mixed $object ): bool
 	{
-		if ( empty( $object ) || empty( $object->show_in_rest ) )
+		if ( empty( $object->show_in_rest ) )
 			return FALSE;
 
 		return add_action( 'rest_api_init',
 			function () use ( $object ) {
+
+				// TODO: endpoints for adding paired by identifier
+
 				register_rest_route( $object->rest_namespace,
-					'/'.$object->rest_base.'/(?P<parent>[\d]+)/'.Services\Paired::PAIRED_REST_FROM,
+					sprintf( '/%s/(?P<parent>[\d]+)/%s',
+						$object->rest_base,
+						Services\Paired::PAIRED_REST_FROM,
+					),
 					[
 						'args' => [
 							'parent' => Services\RestAPI::defineArgument_postid( _x( 'The ID for the parent of the paired.', 'Internal: PairedRest', 'geditorial' ) ),
@@ -28,22 +32,22 @@ trait PairedRest
 							'methods'             => \WP_REST_Server::READABLE,
 							'callback'            => [ $this, 'pairedrest_get_posts' ],
 							'permission_callback' => [ $this, 'pairedrest_get_posts_permissions_check' ],
-							// 'args'                => $this->pairedrest_get_collection_params(), // TODO
+							// `'args'                => $this->pairedrest_get_collection_params(), // TODO`
 						],
 						[
 							'methods'             => \WP_REST_Server::CREATABLE,
 							'callback'            => [ $this, 'pairedrest_connect_post' ],
 							'permission_callback' => [ $this, 'pairedrest_connect_post_permissions_check' ],
-							// 'args'                => $this->pairedrest_get_endpoint_args_for_item_schema( WP_REST_Server::CREATABLE ),
+							// `'args'                => $this->pairedrest_get_endpoint_args_for_item_schema( WP_REST_Server::CREATABLE ),`
 						],
 						[
 							'methods'             => \WP_REST_Server::DELETABLE,
 							'callback'            => [ $this, 'pairedrest_disconnect_post' ],
 							'permission_callback' => [ $this, 'pairedrest_disconnect_post_permissions_check' ],
-							// 'args'                => $this->pairedrest_get_endpoint_args_for_item_schema( WP_REST_Server::DELETABLE ),
+							// `'args'                => $this->pairedrest_get_endpoint_args_for_item_schema( WP_REST_Server::DELETABLE ),`
 						],
-						// 'schema' => [ $this, 'pairedrest_get_public_item_schema' ], // TODO
-					]
+						// `'schema' => [ $this, 'pairedrest_get_public_item_schema' ], // TODO`
+					],
 				);
 			}, 999 );
 	}
@@ -99,7 +103,14 @@ trait PairedRest
 				'link'  => WordPress\Post::link( $post ),
 			];
 
-			if ( $filtered = apply_filters( $this->hook_base( 'pairedrest', 'prepped_post' ), $prepped, $post, $parent ) )
+			// @hook `geditorial_pairedrest_prepped_post`
+			$filtered = apply_filters( $this->hook_base( 'pairedrest', 'prepped_post' ),
+				$prepped,
+				$post,
+				$parent,
+			);
+
+			if ( $filtered )
 				$data[] = (object) $filtered;
 		}
 
@@ -123,7 +134,7 @@ trait PairedRest
 			$parent->ID,
 			$constants[0],
 			$constants[1],
-			$this->get_setting( 'multiple_instances' )
+			(bool) $this->get_setting( 'multiple_instances' ),
 		);
 
 		if ( FALSE === $result )
@@ -161,7 +172,7 @@ trait PairedRest
 			$parent->ID,
 			$constants[0],
 			$constants[1],
-			$this->get_setting( 'multiple_instances' )
+			$this->get_setting( 'multiple_instances' ),
 		);
 
 		if ( FALSE === $result )

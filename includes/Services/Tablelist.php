@@ -413,7 +413,10 @@ class Tablelist extends gEditorial\Service
 			'actions' => static function ( mixed $value, mixed $row, string|array $column, int|string $index, int|string $key, array $args )
 				use ( $actions, $custom ) {
 
-				return array_merge( self::getPostRowActions( $row->ID, $actions ), $custom );
+				return array_merge(
+					self::getPostRowActions( $row->ID, $actions ),
+					$custom,
+				);
 			},
 		];
 	}
@@ -483,7 +486,7 @@ class Tablelist extends gEditorial\Service
 			'callback' => static function ( mixed $value, mixed $row, string|array $column, int|string $index, int|string $key, array $args ) {
 
 				if ( ! $row->post_status )
-					return gEditorial()->na();
+					return gEditorial\Plugin::na();
 
 				if ( isset( $column['args']['statuses'][$row->post_status] ) )
 					return $column['args']['statuses'][$row->post_status];

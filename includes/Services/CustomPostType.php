@@ -148,13 +148,13 @@ class CustomPostType extends gEditorial\Service
 
 	// NOTE: OLD: `Helper::getPostTypeLabel()`
 	public static function getLabel(
-		string|object $post_or_posttype,
-		string $label,
+		mixed   $data,
+		string  $label,
 		?string $fallback_key = NULL,
-		mixed $fallback = '',
+		mixed   $fallback     = '',
 	): mixed {
 
-		if ( ! $object = WordPress\PostType::object( $post_or_posttype ) )
+		if ( ! $object = WordPress\PostType::object( $data ) )
 			return $fallback ?? gEditorial\Plugin::na();
 
 		if ( ! empty( $object->labels->{$label} ) )

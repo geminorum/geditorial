@@ -516,7 +516,7 @@ class Importer extends gEditorial\Module
 				[
 					'key'     => $args['metakey'],
 					'compare' => 'EXISTS',
-				]
+				],
 			],
 		];
 
@@ -626,7 +626,7 @@ class Importer extends gEditorial\Module
 				/* translators: `%1$s`: count placeholder, `%2$s`: attachment title */
 				_x( '%1$s Records Found for &ldquo;%2$s&rdquo;', 'Header', 'geditorial-importer' ),
 				Core\Number::format( $rawdata['total'] ),
-				WordPress\Attachment::title( $id )
+				WordPress\Attachment::title( $id ),
 			) ),
 			'callback' => [ $this, 'form_posts_table_callback' ],
 			'row_prep' => [ $this, 'form_posts_table_row_prep' ],

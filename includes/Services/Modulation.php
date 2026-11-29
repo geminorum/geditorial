@@ -491,39 +491,39 @@ class Modulation extends gEditorial\Service
 
 	public static function enqueueVirastar(): false|string
 	{
-		if ( ! gEditorial()->enabled( 'ortho' ) )
+		if ( ! self::factory()->enabled( 'ortho' ) )
 			return FALSE;
 
-		return gEditorial()->module( 'ortho' )->enqueueVirastar();
+		return self::factory()->module( 'ortho' )->enqueueVirastar();
 	}
 
 	public static function hasByline( mixed $post, $context = NULL ): bool
 	{
-		if ( ! gEditorial()->enabled( 'byline' ) )
+		if ( ! self::factory()->enabled( 'byline' ) )
 			return FALSE;
 
-		return (bool) gEditorial()->module( 'byline' )->has_content_for_post( $post, $context );
+		return (bool) self::factory()->module( 'byline' )->has_content_for_post( $post, $context );
 	}
 
 	public static function isTaxonomyGenre( string $taxonomy, string $fallback = 'genre' ): bool
 	{
-		return $taxonomy === gEditorial()->constant( 'genres', 'main_taxonomy', $fallback );
+		return $taxonomy === self::factory()->constant( 'genres', 'main_taxonomy', $fallback );
 	}
 
 	public static function isTaxonomyAudit( string $taxonomy, string $fallback = 'audit_attribute' ): bool
 	{
-		return $taxonomy === gEditorial()->constant( 'audit', 'main_taxonomy', $fallback );
+		return $taxonomy === self::factory()->constant( 'audit', 'main_taxonomy', $fallback );
 	}
 
 	public static function setTaxonomyAudit( mixed $post, int|string|array $term_ids, bool $append = TRUE, string $fallback = 'audit_attribute' ): false|array
 	{
-		if ( ! gEditorial()->enabled( 'audit' ) )
+		if ( ! self::factory()->enabled( 'audit' ) )
 			return FALSE;
 
 		if ( ! $post = WordPress\Post::get( $post ) )
 			return FALSE;
 
-		if ( ! gEditorial()->module( 'audit' )->posttype_supported( $post->post_type ) )
+		if ( ! self::factory()->module( 'audit' )->posttype_supported( $post->post_type ) )
 			return FALSE;
 
 		if ( $append && empty( $term_ids ) )
@@ -538,7 +538,7 @@ class Modulation extends gEditorial\Service
 		else
 			$terms = Core\Arraay::prepNumeral( $term_ids );
 
-		$taxonomy = gEditorial()->constant( 'audit', 'main_taxonomy', $fallback );
+		$taxonomy = self::factory()->constant( 'audit', 'main_taxonomy', $fallback );
 		$result   = wp_set_object_terms( $post->ID, $terms, $taxonomy, $append );
 
 		if ( is_wp_error( $result ) )
