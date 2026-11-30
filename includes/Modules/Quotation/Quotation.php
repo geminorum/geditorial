@@ -10,9 +10,9 @@ use geminorum\gEditorial\WordPress;
 
 class Quotation extends gEditorial\Module
 {
+	use Internals\ChildrenMetaBox;
 	use Internals\CoreDashboard;
 	use Internals\CoreRestrictPosts;
-	use Internals\MetaBoxList;
 
 	protected $supports = [
 		'main_posttype' => [
@@ -251,7 +251,7 @@ class Quotation extends gEditorial\Module
 
 				if ( Services\PostTypeFields::isAvailable( 'parent_post_id', $this->constant( 'main_posttype' ) ) ) {
 					$this->filter( 'the_title', 2, 9 );
-					$this->_hook_children_listbox( $screen, $this->constant( 'main_posttype' ) );
+					$this->childrenmetabox__hook_listbox( $screen, $this->constant( 'main_posttype' ) );
 				}
 
 			} else if ( 'edit' === $screen->base ) {

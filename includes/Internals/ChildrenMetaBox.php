@@ -7,9 +7,9 @@ use geminorum\gEditorial\Core;
 use geminorum\gEditorial\Services;
 use geminorum\gEditorial\WordPress;
 
-trait MetaBoxList
+trait ChildrenMetaBox
 {
-	protected function _hook_children_listbox(
+	protected function childrenmetabox__hook_listbox(
 		object            $screen,
 		null|string|array $posttypes       = NULL,
 		?string           $context         = NULL,
@@ -48,7 +48,12 @@ trait MetaBoxList
 						'field-wrap -empty',
 					);
 
-				$this->_render_children_listbox_extra( $post, $box, $context, $screen );
+				$this->childrenmetabox__render_listbox_extra(
+					$post,
+					$box,
+					$context,
+					$screen,
+				);
 
 				// @HOOK: `geditorial_metabox_listbox_{current_posttype}`
 				do_action( $this->hook_base( 'metabox', $context, $post->post_type ),
@@ -85,15 +90,15 @@ trait MetaBoxList
 	}
 
 	// DEFAULT METHOD
-	protected function _render_children_listbox_extra(
-		object $object,
+	protected function childrenmetabox__render_listbox_extra(
+		object      $object,
 		false|array $box,
-		?string $context = NULL,
-		?object $screen  = NULL,
+		?string     $context = NULL,
+		?object     $screen  = NULL,
 	): void {
 
 		$context ??= 'listbox';
 
-		// WTF?!
+		// TODO: export button for children list
 	}
 }

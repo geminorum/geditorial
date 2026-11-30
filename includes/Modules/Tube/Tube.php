@@ -10,9 +10,9 @@ use geminorum\gEditorial\WordPress;
 
 class Tube extends gEditorial\Module
 {
+	use Internals\ChildrenMetaBox;
 	use Internals\CoreDashboard;
 	use Internals\CoreRestrictPosts;
-	use Internals\MetaBoxList;
 	use Internals\O2OMetaBox;
 	use Internals\PostMeta;
 
@@ -352,7 +352,7 @@ class Tube extends gEditorial\Module
 				$this->_hook_post_updated_messages( 'secondary_posttype' );
 
 				if ( Services\PostTypeFields::isAvailable( 'parent_post_id', $this->constant( 'primary_posttype' ) ) )
-					$this->_hook_children_listbox( $screen, $this->constant( 'primary_posttype' ) );
+					$this->childrenmetabox__hook_listbox( $screen, $this->constant( 'primary_posttype' ) );
 
 			} else if ( 'edit' === $screen->base ) {
 

@@ -11,10 +11,10 @@ use geminorum\gEditorial\WordPress;
 class Placard extends gEditorial\Module
 {
 	use Internals\AssetsPostTypes;
+	use Internals\ChildrenMetaBox;
 	use Internals\CoreDashboard;
 	use Internals\CoreMenuPage;
 	use Internals\CoreRestrictPosts;
-	use Internals\MetaBoxList;
 	use Internals\PostMeta;
 	use Internals\TemplateTaxonomy;
 	use Internals\ViewEngines;
@@ -388,7 +388,7 @@ class Placard extends gEditorial\Module
 			if ( 'post' === $screen->base ) {
 
 				if ( Services\PostTypeFields::isAvailable( 'parent_post_id', $this->constant( 'main_posttype' ) ) ) {
-					$this->_hook_children_listbox( $screen, $this->constant( 'main_posttype' ) );
+					$this->childrenmetabox__hook_listbox( $screen, $this->constant( 'main_posttype' ) );
 				}
 
 			} else if ( 'edit' === $screen->base ) {
