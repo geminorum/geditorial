@@ -343,20 +343,20 @@ class Execution extends gEditorial\Module
 		return $this->_override_module_cuc_by_taxonomy( 'main_taxonomy', $context, $fallback_capability );
 	}
 
-	public function load_submenu_adminpage(): void
+	public function load_overview_adminpage(): void
 	{
 		$this->_load_submenu_adminpage( 'overview' );
 		$this->subcontent_do_enqueue_app();
 	}
 
-	public function render_submenu_adminpage(): bool
+	public function render_overview_adminpage(): bool
 	{
 		return $this->subcontent_do_render_iframe_content(
 			'overview',
 			/* translators: `%s`: post title */
 			_x( 'Executives Grid for %s', 'Page Title', 'geditorial-execution' ),
 			/* translators: `%s`: post title */
-			_x( 'Executives Overview for %s', 'Page Title', 'geditorial-execution' )
+			_x( 'Executives Overview for %s', 'Page Title', 'geditorial-execution' ),
 		);
 	}
 

@@ -332,20 +332,20 @@ class NextOfKin extends gEditorial\Module
 		$this->_hook_menu_taxonomy( 'main_taxonomy', 'users.php' );
 	}
 
-	public function load_submenu_adminpage(): void
+	public function load_overview_adminpage(): void
 	{
 		$this->_load_submenu_adminpage( 'overview' );
 		$this->subcontent_do_enqueue_app();
 	}
 
-	public function render_submenu_adminpage(): bool
+	public function render_overview_adminpage(): bool
 	{
 		return $this->subcontent_do_render_iframe_content(
 			'overview',
 			/* translators: `%s`: post title */
 			_x( 'Family Grid for %s', 'Page Title', 'geditorial-next-of-kin' ),
 			/* translators: `%s`: post title */
-			_x( 'Family Overview for %s', 'Page Title', 'geditorial-next-of-kin' )
+			_x( 'Family Overview for %s', 'Page Title', 'geditorial-next-of-kin' ),
 		);
 	}
 

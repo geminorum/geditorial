@@ -321,7 +321,7 @@ class NationalLibrary extends gEditorial\Module
 			: $fallback;
 	}
 
-	private function _hook_savedpost_hints( $screen )
+	private function _hook_savedpost_hints( ?object $screen ): void
 	{
 		add_filter( 'enter_title_here',
 			function ( $title, $post ) {

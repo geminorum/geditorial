@@ -20,8 +20,10 @@ trait PairedAssignment
 		$this->filter( 'termrelations_supported', 4, 9, 'paired_assignment', $this->base );
 	}
 
-	protected function paired_assignment__load_submenu_adminpage( ?string $context ): void
+	protected function paired_assignment__load_submenu_adminpage( ?string $context = NULL ): void
 	{
+		$context ??= 'assignment';
+
 		$target = self::req( 'target', 'mainapp' );
 
 		if ( 'mainapp' === $target )
@@ -145,6 +147,8 @@ trait PairedAssignment
 		?string $custom_app       = NULL,
 	): bool {
 
+		$context ??= 'assignment';
+
 		if ( ! $post = self::req( 'linked' ) )
 			return gEditorial\Info::renderNoPostsAvailable();
 
@@ -173,6 +177,7 @@ trait PairedAssignment
 			gEditorial\Settings::wrapOpen( $this->key, $context, sprintf( $reports_template ?? '%s', WordPress\Post::title( $post ) ) );
 
 				// TODO
+				echo 'WTF?!';
 
 			gEditorial\Settings::wrapClose( FALSE, $context );
 
@@ -279,6 +284,8 @@ trait PairedAssignment
 		?string     $context = NULL,
 		?object     $screen  = NULL,
 	): bool {
+
+		$context ??= 'assignment';
 
 		if ( ! $paired = $this->paired_get_constants() )
 			return FALSE;

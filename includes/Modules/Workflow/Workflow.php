@@ -228,12 +228,14 @@ class Workflow extends gEditorial\Module
 
 			if ( 'post' === $screen->base ) {
 
-				$edit = WordPress\Taxonomy::edit( $this->constant( 'main_taxonomy' ), [ 'post_type' => $screen->post_type ] );
+				// $edit = WordPress\Taxonomy::edit( $this->constant( 'main_taxonomy' ), [ 'post_type' => $screen->post_type ] );
 				remove_meta_box( 'submitdiv', $screen, 'side' );
 
 				$this->class_metabox( $screen, 'mainbox' );
 				add_meta_box( $this->classs( 'mainbox' ),
-					$this->get_meta_box_title( $screen->post_type, $edit ),
+					// $this->get_meta_box_title( $screen->post_type, $edit ),
+					$this->get_string( 'metabox_title', $screen->post_type, 'metabox', NULL ),
+					// $this->strings_metabox_title_via_posttype( $screen->post_type, 'mainbox' ),
 					[ $this, 'render_mainbox_metabox' ],
 					$screen,
 					'side',

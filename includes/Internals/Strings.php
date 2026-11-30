@@ -66,7 +66,8 @@ trait Strings
 
 		$noop = [
 			// `'context' => ucwords( $module->name ).' Internal: Strings: Noop',` // no need
-			'domain'  => 'geditorial',
+			// `'domain'  => 'geditorial',`
+			'domain'  => $this->base,
 		];
 
 		if ( ! empty( $this->strings['labels'][$constant]['name'] ) )
@@ -156,7 +157,8 @@ trait Strings
 					$default = _x( 'The %2$s', 'Internal: Strings: MetaBox via Posttype: `mainbox_title`', 'geditorial-admin' );
 					break;
 
-				case 'overviewbox':
+				case 'overviewbox': // DEPRECATED
+				case 'informedbox':
 				case 'pairedbox':
 
 					/* translators: `%1$s`: current post title, `%2$s`: post-type singular name */
@@ -293,7 +295,7 @@ trait Strings
 				$posttype  = $this->constant( $constant, $constant );
 				$generated = Services\CustomPostType::generateMessages(
 					Services\CustomPostType::getLabel( $posttype, 'noop' ),
-					$posttype
+					$posttype,
 				);
 
 				return array_merge( $messages, [
@@ -312,7 +314,7 @@ trait Strings
 				$generated = Services\CustomPostType::generateBulkMessages(
 					Services\CustomPostType::getLabel( $posttype, 'noop' ),
 					$counts,
-					$posttype
+					$posttype,
 				);
 
 				return array_merge( $messages, [

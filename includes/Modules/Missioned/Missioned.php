@@ -463,13 +463,13 @@ class Missioned extends gEditorial\Module
 			} else if ( 'post' === $screen->base ) {
 
 				$this->_metabox_remove_subterm( $screen, $subterms );
-				$this->_hook_paired_overviewbox( $screen );
+				$this->pairedmetabox__hook_informedbox( $screen );
 
 			} else if ( 'edit' === $screen->base ) {
 
 				$this->_hook_paired_store_metabox( $screen->post_type );
-				// $this->paired__hook_tweaks_column( $screen->post_type, 8 );
-				// $this->paired__hook_screen_restrictposts();
+				// `$this->paired__hook_tweaks_column( $screen->post_type, 8 );`
+				// `$this->paired__hook_screen_restrictposts();`
 			}
 		}
 

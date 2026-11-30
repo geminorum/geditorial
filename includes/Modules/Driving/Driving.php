@@ -280,20 +280,20 @@ class Driving extends gEditorial\Module
 			$this->_hook_submenu_adminpage( 'overview', 'exist' );
 	}
 
-	public function load_submenu_adminpage(): void
+	public function load_overview_adminpage(): void
 	{
 		$this->_load_submenu_adminpage( 'overview' );
 		$this->subcontent_do_enqueue_app();
 	}
 
-	public function render_submenu_adminpage(): bool
+	public function render_overview_adminpage(): bool
 	{
 		return $this->subcontent_do_render_iframe_content(
 			'overview',
 			/* translators: `%s`: post title */
 			_x( 'Vehicle Grid for %s', 'Page Title', 'geditorial-driving' ),
 			/* translators: `%s`: post title */
-			_x( 'Vehicle Overview for %s', 'Page Title', 'geditorial-driving' )
+			_x( 'Vehicle Overview for %s', 'Page Title', 'geditorial-driving' ),
 		);
 	}
 

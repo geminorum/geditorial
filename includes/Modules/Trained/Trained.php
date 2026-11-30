@@ -485,7 +485,7 @@ class Trained extends gEditorial\Module
 			} else if ( 'post' === $screen->base ) {
 
 				$this->_metabox_remove_subterm( $screen, $subterms );
-				$this->_hook_paired_overviewbox( $screen );
+				$this->pairedmetabox__hook_informedbox( $screen );
 
 			} else if ( 'edit' === $screen->base ) {
 

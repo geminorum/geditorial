@@ -115,7 +115,7 @@ class DeadDrops extends gEditorial\Module
 			$this->_hook_submenu_adminpage( 'signal', 'exist' );
 	}
 
-	public function render_submenu_adminpage(): bool
+	public function render_signal_adminpage(): bool
 	{
 		return $this->render_default_mainpage( 'signal', 'update' );
 	}

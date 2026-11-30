@@ -178,10 +178,11 @@ trait AdminPage
 	protected function _hook_submenu_adminpage( ?string $context = NULL, ?string $capability = NULL, string $parent_slug = '' ): string
 	{
 		$context ??= 'subpage';
-		$slug    = $this->get_adminpage_url( FALSE, [], $context );
-		$cap     = $capability ?? $this->role_can( $context ) ? 'exist' : 'do_not_allow';
-		$cb      = [ $this, 'render_submenu_adminpage' ];
-		$load    = [ $this, 'load_submenu_adminpage' ];
+
+		$slug = $this->get_adminpage_url( FALSE, [], $context );
+		$cap  = $capability ?? $this->role_can( $context ) ? 'exist' : 'do_not_allow';
+		$cb   = [ $this, 'render_submenu_adminpage' ];
+		$load = [ $this, 'load_submenu_adminpage' ];
 
 		if ( $context && method_exists( $this, 'render_'.$context.'_adminpage' ) )
 			$cb = [ $this, 'render_'.$context.'_adminpage' ];
@@ -230,7 +231,10 @@ trait AdminPage
 
 	public function render_submenu_adminpage(): bool
 	{
-		return $this->render_default_mainpage( 'subpage', 'update' );
+		$context ??= 'subpage';
+		$action  ??= 'update';
+
+		return $this->render_default_mainpage( $context, $action );
 	}
 
 	// Allows for filtering the page title

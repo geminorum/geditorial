@@ -393,7 +393,7 @@ class Byline extends gEditorial\Module
 		], $args['asset'] );
 	}
 
-	public function render_submenu_adminpage(): bool
+	public function render_overview_adminpage(): bool
 	{
 		if ( ! $post = self::req( 'linked' ) )
 			return gEditorial\Info::renderNoPostsAvailable();

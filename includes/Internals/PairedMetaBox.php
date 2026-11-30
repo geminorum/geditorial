@@ -510,7 +510,8 @@ trait PairedMetaBox
 	}
 
 	// NOTE: alternative to `pairedbox`
-	protected function _hook_paired_overviewbox(
+	// @OLD: `overviewbox`
+	protected function pairedmetabox__hook_informedbox(
 		object       $screen,
 		bool         $menuorder = FALSE,
 		?string      $context   = NULL,
@@ -523,7 +524,7 @@ trait PairedMetaBox
 		if ( ! $constants = $this->paired_get_constants() )
 			return FALSE;
 
-		$context  ??= 'overviewbox';
+		$context  ??= 'informedbox';
 		$metabox  = $this->classs( $context );
 		$action   = self::und( 'render', $context, 'metabox' );
 		$callback = function ( $post, $box )

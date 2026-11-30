@@ -464,17 +464,17 @@ class Meeted extends gEditorial\Module
 			} else if ( 'post' === $screen->base ) {
 
 				$this->_metabox_remove_subterm( $screen, $subterms );
-				$this->_hook_paired_overviewbox( $screen );
+				$this->pairedmetabox__hook_informedbox( $screen );
 
 			} else if ( 'edit' === $screen->base ) {
 
 				$this->_hook_paired_store_metabox( $screen->post_type );
-				// $this->paired__hook_tweaks_column( $screen->post_type, 8 );
-				// $this->paired__hook_screen_restrictposts();
+				// `$this->paired__hook_tweaks_column( $screen->post_type, 8 );`
+				// `$this->paired__hook_screen_restrictposts();`
 			}
 		}
 
-		// only for supported posttypes
+		// only for supported post-types
 		$this->remove_taxonomy_submenu( $subterms );
 
 		$this->modulelinks__hook_calendar_linked_post( $screen );

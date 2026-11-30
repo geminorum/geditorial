@@ -65,7 +65,7 @@ class Tabloid extends gEditorial\Module
 		$this->_make_linked_viewable();
 	}
 
-	public function render_submenu_adminpage(): bool
+	public function render_overview_adminpage(): bool
 	{
 		return $this->render_default_mainpage( 'overview', 'update' );
 	}
