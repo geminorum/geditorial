@@ -22,7 +22,7 @@ class Programmed extends gEditorial\Module
 	use Internals\PairedFront;
 	use Internals\PairedImports;
 	use Internals\PairedMetaBox;
-	use Internals\PairedMetaBoxMega;
+	use Internals\PairedMetaBoxTable;
 	use Internals\PairedRest;
 	use Internals\PairedRowActions;
 	use Internals\PairedTools;
@@ -424,7 +424,7 @@ class Programmed extends gEditorial\Module
 				$this->comments__handle_default_status( $screen->post_type );
 				$this->_hook_post_updated_messages( 'primary_posttype' );
 				$this->_hook_paired_mainbox( $screen );
-				$this->pairedmetabox__hook_megabox( $screen );
+				$this->pairedmetabox__hook_tablebox( $screen );
 				$this->pairedcore__hook_sync_paired();
 
 			} else if ( 'edit' === $screen->base ) {

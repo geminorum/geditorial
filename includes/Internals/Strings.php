@@ -163,7 +163,8 @@ trait Strings
 					$default = _x( 'Connected &ldquo;%2$s&rdquo;', 'Internal: Strings: MetaBox via Posttype: `pairedbox_title`', 'geditorial-admin' );
 					break;
 
-				case 'megabox':
+				case 'megabox': // DEPRECATED
+				case 'tablebox':
 				case 'listbox':
 
 					/* translators: `%1$s`: current post title, `%2$s`: post-type singular name */

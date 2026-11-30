@@ -24,7 +24,7 @@ class Venue extends gEditorial\Module
 	use Internals\PairedCore;
 	use Internals\PairedFront;
 	use Internals\PairedMetaBox;
-	use Internals\PairedMetaBoxMega;
+	use Internals\PairedMetaBoxTable;
 	use Internals\PairedRowActions;
 	use Internals\PairedTools;
 	use Internals\PostMeta;
@@ -328,7 +328,7 @@ class Venue extends gEditorial\Module
 				$this->posttypes__media_register_headerbutton( 'primary_posttype' );
 				$this->_hook_post_updated_messages( 'primary_posttype' );
 				$this->_hook_paired_mainbox( $screen );
-				$this->pairedmetabox__hook_megabox( $screen );
+				$this->pairedmetabox__hook_tablebox( $screen );
 				$this->pairedcore__hook_sync_paired();
 
 			} else if ( 'edit' === $screen->base ) {

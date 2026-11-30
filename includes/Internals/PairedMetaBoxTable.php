@@ -7,10 +7,10 @@ use geminorum\gEditorial\Core;
 use geminorum\gEditorial\Services;
 use geminorum\gEditorial\WordPress;
 
-trait PairedMetaBoxMega
+trait PairedMetaBoxTable
 {
 	// NOTE: alternative to `listbox` for `multipaired`
-	protected function pairedmetabox__hook_megabox(
+	protected function pairedmetabox__hook_tablebox(
 		object       $screen,
 		?string      $context         = NULL,
 		?string      $metabox_context = NULL,
@@ -23,7 +23,7 @@ trait PairedMetaBoxMega
 		if ( ! $constants = $this->paired_get_constants() )
 			return FALSE;
 
-		$context ??= 'megabox';
+		$context ??= 'tablebox';
 
 		$callback = function ( $object, $box )
 			use ( $constants, $context, $screen ) {
@@ -48,7 +48,7 @@ trait PairedMetaBoxMega
 			if ( method_exists( $this, '_get_supported_paired_fields' ) )
 				$fields = $this->_get_supported_paired_fields( $context, $object->post_type );
 
-			$this->_render_paired_megabox_list(
+			$this->pairedmetabox__render_tablebox_list(
 				$object,
 				$term,
 				$fields ?? [],
@@ -58,7 +58,7 @@ trait PairedMetaBoxMega
 				$this->strings_metabox_noitems_via_posttype( $constants[0], $context ),
 			);
 
-			$this->_render_paired_megabox_extra(
+			$this->pairedmetabox__render_tablebox_extra(
 				$object,
 				$term,
 				$box,
@@ -97,7 +97,7 @@ trait PairedMetaBoxMega
 		return $metabox;
 	}
 
-	protected function _render_paired_megabox_list(
+	protected function pairedmetabox__render_tablebox_list(
 		object $paired_post,
 		object $paired_term,
 		array $fields,
@@ -107,7 +107,7 @@ trait PairedMetaBoxMega
 		?string $noitems = NULL,
 	): void {
 
-		$context ??= 'megabox';
+		$context ??= 'tablebox';
 		// `$paired    = $this->paired_get_constants();`
 		$meta      = WordPress\Term::getMeta( $paired_term );
 		$posttypes = $this->posttypes();
@@ -185,9 +185,7 @@ trait PairedMetaBoxMega
 	}
 
 	// DEFAULT METHOD
-	// https://codepen.io/geminorum/pen/yLQqYVX
-	// NOTE: alternative to `listbox`
-	protected function _render_paired_megabox_extra(
+	protected function pairedmetabox__render_tablebox_extra(
 		object $post,
 		object $term,
 		false|array $box = FALSE,
@@ -195,10 +193,10 @@ trait PairedMetaBoxMega
 		?object $screen  = NULL,
 	): void {
 
-		$context ??= 'megabox';
+		$context ??= 'tablebox';
 
-		if ( method_exists( $this, '_render_paired_listbox_extra' ) )
-			$this->_render_paired_listbox_extra(
+		if ( method_exists( $this, 'pairedmetabox__render_metabox_extra' ) )
+			$this->pairedmetabox__render_metabox_extra(
 				$post,
 				$term,
 				$box,

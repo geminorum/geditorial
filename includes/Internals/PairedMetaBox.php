@@ -259,7 +259,7 @@ trait PairedMetaBox
 			else
 				echo Core\HTML::wrap( $this->strings_metabox_noitems_via_posttype( $screen->post_type, $context ), 'field-wrap -empty' );
 
-			$this->_render_paired_listbox_extra(
+			$this->pairedmetabox__render_metabox_extra(
 				$object,
 				$term,
 				$box,
@@ -299,7 +299,7 @@ trait PairedMetaBox
 	// DEFAULT METHOD
 	// TODO: support for `post_actions` on Actions module
 	// TODO: support for empty paired items with JS button confirmation
-	protected function _render_paired_listbox_extra(
+	protected function pairedmetabox__render_metabox_extra(
 		object $post,
 		object $term,
 		false|array $box     = FALSE,
