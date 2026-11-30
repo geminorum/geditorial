@@ -1718,13 +1718,13 @@ class Today extends gEditorial\Module
 				$parsed['today'],
 				$supported, // always sort all supported
 				$this->default_calendar(),
-				$constants
+				$constants,
 			);
 
 			set_transient(
 				$key,
 				$sorted ?: '0',   // avoid double queries
-				12 * HOUR_IN_SECONDS
+				GEDITORIAL_CACHE_TTL,
 			);
 		}
 

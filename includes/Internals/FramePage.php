@@ -9,7 +9,6 @@ use geminorum\gEditorial\WordPress;
 
 trait FramePage
 {
-
 	/**
 	 * Retrieves the main-link URL for the context.
 	 *
@@ -94,7 +93,7 @@ trait FramePage
 				'max-width'     => $args['maxwidth'],
 				'max-height'    => $args['maxheight'],
 			], $args['data'] ),
-		], sprintf( $text, Services\Icons::get( $args['icon'] ?? $this->module->icon ), $name ) ).$args['after'];
+		], sprintf( $text, Services\Icons::get( $args['icon'] ?? $this->module->icon ?? FALSE, ''  ), $name ) ).$args['after'];
 	}
 
 	protected function framepage_get_mainlink_for_term( mixed $term, array $atts = [] ): false|string
@@ -158,6 +157,6 @@ trait FramePage
 				'max-width'     => $args['maxwidth'],
 				'max-height'    => $args['maxheight'],
 			], $args['data'] ),
-		], sprintf( $text, Services\Icons::get( $args['icon'] ?? $this->module->icon ), $name ) ).$args['after'];
+		], sprintf( $text, Services\Icons::get( $args['icon'] ?? $this->module->icon ?? FALSE, '' ), $name ) ).$args['after'];
 	}
 }

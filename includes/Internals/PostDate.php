@@ -14,9 +14,9 @@ trait PostDate
 	protected function postdate__render_before_override_dates(
 		string|array $supported,
 		string|array $metakeys,
-		?string $uri = '',
-		?string $sub = NULL,
-		?string $context = 'tools',
+		?string      $uri     = '',
+		?string      $sub     = NULL,
+		?string      $context = 'tools',
 	): bool {
 
 		if ( self::do( self::$postdate__action_override_dates )
@@ -32,7 +32,7 @@ trait PostDate
 	public function postdate__do_override_dates(
 		string|array $supported,
 		string|array $metakeys,
-		?int $limit = 25,
+		?int         $limit = 25,
 	): bool {
 
 		if ( ! $posttype = self::req( 'type' ) )
@@ -80,9 +80,9 @@ trait PostDate
 	}
 
 	public function postdate__post_override_date(
-		mixed $post,
+		mixed        $post,
 		string|array $metakeys,
-		bool $verbose = FALSE,
+		bool         $verbose = FALSE,
 	): bool {
 
 		if ( TRUE === ( $data = $this->postdate__get_post_data_for_latechores( $post, $metakeys, $verbose ) ) )
@@ -117,10 +117,10 @@ trait PostDate
 	}
 
 	public function postdate__render_card_override_dates(
-		?string $uri = '',
-		?string $sub = NULL,
+		?string           $uri            = '',
+		?string           $sub            = NULL,
 		null|string|array $supported_list = NULL,
-		?string $card_title = NULL,
+		?string           $card_title     = NULL,
 	): bool {
 
 		echo gEditorial\Settings::toolboxCardOpen( $card_title ?? _x( 'Post-date by Meta-fields', 'Internal: PostDate: Card Title', 'geditorial-admin' ) );
@@ -172,9 +172,9 @@ trait PostDate
 
 	// CAUTION: used in multiple callbacks
 	public function postdate__get_post_data_for_latechores(
-		mixed $post,
+		mixed        $post,
 		string|array $metakeys,
-		bool $verbose = FALSE,
+		bool         $verbose = FALSE,
 	): bool|array {
 
 		if ( ! $post = WordPress\Post::get( $post ) )

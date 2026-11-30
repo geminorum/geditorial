@@ -19,7 +19,7 @@ class ModuleTemplate extends gEditorial\Template
 		if ( ! array_key_exists( 'echo', $atts ) )
 			$atts['echo'] = TRUE;
 
-		$html = gEditorial()
+		$html = self::factory()
 			->module( static::MODULE )
 			->maindownload__get_filesize( $atts['id'], TRUE );
 

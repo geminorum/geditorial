@@ -41,7 +41,7 @@ trait PairedTools
 					sprintf(
 						/* translators: `%s`: post-type label */
 						_x( 'On %s', 'Button', 'geditorial-admin' ),
-						$label
+						$label,
 					),
 					'small'
 				);
@@ -79,7 +79,7 @@ trait PairedTools
 					echo Core\Link::button( sprintf(
 						/* translators: `%s`: post-type label */
 						_x( 'On %s', 'Button', 'geditorial-admin' ),
-						$label
+						$label,
 					), add_query_arg( [
 						'action' => 'force_assign_parents',
 						'type'   => $posttype,
@@ -136,7 +136,7 @@ trait PairedTools
 					$terms[$term_id],
 					$this->constant( $constants[1] ),
 					$this->constant( $constants[0] ),
-					gEditorial()->user( TRUE )
+					gEditorial()->user( TRUE ),
 				);
 			}
 
@@ -529,10 +529,12 @@ trait PairedTools
 			'orderby'     => 'none',
 			'post_status' => 'any',
 			'post_type'   => $this->constant( $posttype_key ),
-			'tax_query'   => [ [
-				'taxonomy' => $this->constant( $taxonomy_key ),
-				'operator' => 'NOT EXISTS',
-			] ],
+			'tax_query'   => [
+				[
+					'taxonomy' => $this->constant( $taxonomy_key ),
+					'operator' => 'NOT EXISTS',
+				],
+			],
 			'suppress_filters' => TRUE,
 			'posts_per_page'   => -1,
 		];
@@ -582,11 +584,13 @@ trait PairedTools
 		$this->raise_resources( $limit );
 
 		$query = [
-			'tax_query' => [ [
-				'taxonomy' => $taxonomy,
-				'field'    => 'term_id',
-				'terms'    => $movefrom,
-			] ],
+			'tax_query' => [
+				[
+					'taxonomy' => $taxonomy,
+					'field'    => 'term_id',
+					'terms'    => $movefrom,
+				],
+			],
 		];
 
 		list( $posts, $pagination ) = Services\Tablelist::getPosts( $query, [], $posttype, $limit );
@@ -623,9 +627,9 @@ trait PairedTools
 	protected function paired__do_post_move_from_to(
 		object $post,
 		string $taxonomy,
-		array $movefrom,
-		array $moveto,
-		bool $verbose = FALSE,
+		array  $movefrom,
+		array  $moveto,
+		bool   $verbose = FALSE,
 	): bool {
 
 		$currents = wp_get_object_terms( $post->ID, $taxonomy, [ 'fields' => 'ids' ] );

@@ -196,7 +196,7 @@ class Widget extends \WP_Widget
 		else
 			return ob_end_flush();
 
-		set_transient( $key, $cache, 12 * HOUR_IN_SECONDS );
+		set_transient( $key, $cache, GEDITORIAL_CACHE_TTL );
 	}
 
 	public function widget_html( array $args, array $instance ): bool

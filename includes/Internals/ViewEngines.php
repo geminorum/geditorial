@@ -94,7 +94,11 @@ trait ViewEngines
 			$html = '';
 		}
 
-		$filtered = $this->filters( 'render_view', $html, $part, $data );
+		$filtered = $this->filters( 'render_view',
+			$html,
+			$part,
+			$data,
+		);
 
 		if ( ! $verbose )
 			return $filtered;
@@ -160,8 +164,13 @@ trait ViewEngines
 		return new \Mustache\Engine( $args );
 	}
 
-	public function viewengine__view_by_template( string $template, string $context, string $default = 'default', ?string $path = NULL ): false|array
-	{
+	public function viewengine__view_by_template(
+		string  $template,
+		string  $context,
+		string  $default = 'default',
+		?string $path    = NULL,
+	): false|array {
+
 		$view     = FALSE;
 		$target   = self::dsh( $context, $template );
 		$fallback = self::dsh( $default, $template );
@@ -180,11 +189,23 @@ trait ViewEngines
 			}
 		}
 
-		return $this->filters( 'view_by_template', $view, $template, $context, $fallback, $roots, $target );
+		return $this->filters( 'view_by_template',
+			$view,
+			$template,
+			$context,
+			$fallback,
+			$roots,
+			$target,
+		);
 	}
 
-	public function viewengine__view_by_post( object $post, string $context, string $default = 'default', ?string $path = NULL ): false|array
-	{
+	public function viewengine__view_by_post(
+		object  $post,
+		string  $context,
+		string  $default = 'default',
+		?string $path    = NULL,
+	): false|array {
+
 		$target   = $view = FALSE;
 		$fallback = self::dsh( $context, 'type', $default );
 		$roots    = $this->viewengine__roots( $path );
@@ -208,8 +229,13 @@ trait ViewEngines
 		return $this->filters( 'view_by_post', $view, $post, $context, $fallback, $roots, $target );
 	}
 
-	public function viewengine__view_by_term( object $term, string $context, string $default = 'default', ?string $path = NULL ): false|array
-	{
+	public function viewengine__view_by_term(
+		object  $term,
+		string  $context,
+		string  $default = 'default',
+		?string $path    = NULL,
+	): false|array {
+
 		$target   = $view = FALSE;
 		$fallback = self::dsh( $context, 'tax', $default );
 		$roots    = $this->viewengine__roots( $path );
@@ -230,7 +256,14 @@ trait ViewEngines
 			}
 		}
 
-		return $this->filters( 'view_by_term', $view, $term, $context, $fallback, $roots, $target );
+		return $this->filters( 'view_by_term',
+			$view,
+			$term,
+			$context,
+			$fallback,
+			$roots,
+			$target,
+		);
 	}
 
 	#[\Deprecated()]

@@ -34,12 +34,12 @@ class Alphabet extends gEditorial\Module
 			'_constants'        => [
 				$this->settings_shortcode_constant(
 					'shortcode_posts',
-					_x( 'Posts', 'Setting: Short-code Title', 'geditorial-alphabet' )
+					_x( 'Posts', 'Setting: Short-code Title', 'geditorial-alphabet' ),
 				),
 
 				$this->settings_shortcode_constant(
 					'shortcode_terms',
-					_x( 'Terms', 'Setting: Short-code Title', 'geditorial-alphabet' )
+					_x( 'Terms', 'Setting: Short-code Title', 'geditorial-alphabet' ),
 				),
 			],
 		];
@@ -61,8 +61,12 @@ class Alphabet extends gEditorial\Module
 		$this->register_shortcode( 'shortcode_terms', TRUE );
 	}
 
-	public function shortcode_posts( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function shortcode_posts(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'locale'            => Core\L10n::locale( TRUE ),
 			'alternative'       => 'en_US',                     // FALSE to disable
@@ -231,7 +235,7 @@ class Alphabet extends gEditorial\Module
 			$html = gEditorial\ShortCode::wrap( $html, $this->constant( 'shortcode_posts' ), $args );
 			$html = Core\Text::minifyHTML( $html );
 
-			set_transient( $key, $html, 12 * HOUR_IN_SECONDS );
+			set_transient( $key, $html, GEDITORIAL_CACHE_TTL );
 		}
 
 		return $html;
@@ -395,13 +399,13 @@ class Alphabet extends gEditorial\Module
 			$html = gEditorial\ShortCode::wrap( $html, $this->constant( 'shortcode_terms' ), $args );
 			$html = Core\Text::minifyHTML( $html );
 
-			set_transient( $key, $html, 12 * HOUR_IN_SECONDS );
+			set_transient( $key, $html, GEDITORIAL_CACHE_TTL );
 		}
 
 		return $html;
 	}
 
-	private function get_alphabet_list_html( $alphabet, $actives = [], $tag = 'li' )
+	private function get_alphabet_list_html( array $alphabet, array $actives = [], string $tag = 'li' ): string
 	{
 		if ( empty( $alphabet ) )
 			return '';

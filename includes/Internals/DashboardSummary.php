@@ -33,7 +33,7 @@ trait DashboardSummary
 			if ( $summary = $this->get_dashboard_summary_content( $scope, NULL, NULL, 'li' ) ) {
 
 				$html = Core\Text::minifyHTML( $summary );
-				set_transient( $key, $html, 12 * HOUR_IN_SECONDS );
+				set_transient( $key, $html, GEDITORIAL_CACHE_TTL );
 
 			} else {
 
@@ -106,7 +106,7 @@ trait DashboardSummary
 			if ( $summary = $this->get_dashboard_term_summary( $constant, $posttypes, NULL, $scope ) ) {
 
 				$html = Core\Text::minifyHTML( $summary );
-				set_transient( $key, $html, 12 * HOUR_IN_SECONDS );
+				set_transient( $key, $html, GEDITORIAL_CACHE_TTL );
 
 			} else {
 

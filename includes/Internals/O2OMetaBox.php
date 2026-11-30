@@ -7,7 +7,7 @@ use geminorum\gEditorial\Core;
 use geminorum\gEditorial\Services;
 use geminorum\gEditorial\WordPress;
 
-// TODO: `_hook_o2o_listbox()` @SEE: `_hook_children_listbox()`
+// TODO: `_hook_o2o_listbox()` @SEE: `childrenmetabox__hook_listbox()`
 
 trait O2OMetaBox
 {

@@ -22,7 +22,7 @@ trait RawImports
 			? FALSE
 			: sprintf( '%sdata/%s',
 				$this->path,
-				$this->imports_datafiles[$key]
+				$this->imports_datafiles[$key],
 			);
 	}
 
@@ -127,7 +127,7 @@ trait RawImports
 			$this->classs(),
 			$this->get_string( 'title', 'wp_importer', 'misc', $this->module->title ),
 			$this->get_string( 'description', 'wp_importer', 'misc', '' ),
-			[ $this, '_callback_wp_register_importer' ]
+			[ $this, '_callback_wp_register_importer' ],
 		);
 
 		if ( self::isError( $error ) )

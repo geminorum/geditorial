@@ -79,9 +79,9 @@ trait TemplateTaxonomy
 	}
 
 	protected function templatetaxonomy__include(
-		string $template,
-		string|array $taxonomies,
-		null|false|callable $empty_callback = NULL,
+		string              $template,
+		string|array        $taxonomies,
+		null|false|callable $empty_callback   = NULL,
 		null|false|callable $archive_callback = NULL,
 	): string {
 
@@ -353,7 +353,10 @@ trait TemplateTaxonomy
 		if ( $add_new = $this->templatetaxonomy_get_add_new( $taxonomy, $title ) )
 			$html.= '<p class="-actions">'.$add_new.'</p>';
 
-		return Core\HTML::wrap( $html, $this->base.'-empty-content' );
+		return Core\HTML::wrap(
+			$html,
+			self::dsh( $this->base, 'empty', 'content' ),
+		);
 	}
 
 	// will hook to `the_content` filter on archive
@@ -361,7 +364,7 @@ trait TemplateTaxonomy
 	{
 		return Core\HTML::wrap(
 			$this->templatetaxonomy_get_archive_content( get_query_var( 'taxonomy' ) ),
-			$this->base.'-archive-content'
+			self::dsh( $this->base, 'archive', 'content' ),
 		);
 	}
 }

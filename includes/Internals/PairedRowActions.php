@@ -150,7 +150,12 @@ trait PairedRowActions
 				Services\LateChores::termCountCollect();
 
 				foreach ( $object_ids as $object_id )
-					wp_set_object_terms( $object_id, $cloned->term_id, $paired_taxonomy, FALSE ); // overrides!
+					wp_set_object_terms(
+						$object_id,
+						$cloned->term_id,
+						$paired_taxonomy,
+						FALSE,  // overrides!
+					);
 
 				break;
 
@@ -285,7 +290,7 @@ trait PairedRowActions
 					$this->classs( 'do_abandon' ) => sprintf(
 						/* translators: `%s`: post-type plural label  */
 						_x( 'Abandon All %s', 'Internal: PairedRowAction: Action', 'geditorial-admin' ),
-						$this->get_posttype_label( $constants[0] )
+						$this->get_posttype_label( $constants[0] ),
 					)
 				] );
 			} );
@@ -326,7 +331,7 @@ trait PairedRowActions
 				echo Core\HTML::success( sprintf(
 					/* translators: `%s`: count */
 					_x( '%s items(s) processed!', 'Message', 'geditorial-admin' ),
-					Core\Number::format( $count ) )
+					Core\Number::format( $count ) ),
 				);
 			} );
 

@@ -638,7 +638,7 @@ class Uncategorized extends gEditorial\Module
 			$query = new \WP_Query();
 			$count = count( $query->query( $args ) );
 
-			set_transient( $cache_key, $count, 12 * HOUR_IN_SECONDS );
+			set_transient( $cache_key, $count, GEDITORIAL_CACHE_TTL );
 		}
 
 		return $count;

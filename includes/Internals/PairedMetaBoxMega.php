@@ -171,6 +171,7 @@ trait PairedMetaBoxMega
 			$columns['type'] = Services\Tablelist::columnPostType();
 
 		Core\HTML::tableList(
+			// @hook: `geditorial_pairedmetabox_tablelist_columns`
 			apply_filters( $this->hook_base( 'pairedmetabox', 'tablelist', 'columns' ),
 				$columns,
 				$posttypes,

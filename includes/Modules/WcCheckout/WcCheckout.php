@@ -95,7 +95,7 @@ class WcCheckout extends gEditorial\Module
 	}
 
 	// @REF: https://gist.github.com/bekarice/474ab82ab37b8de8617d
-	public function wp_simplify()
+	public function wp_simplify(): void
 	{
 		// Bails if the cart needs payment, we don't want to do anything.
 		if ( WC()->cart && ( WC()->cart->needs_payment() || WC()->cart->needs_shipping() ) )
@@ -125,7 +125,7 @@ class WcCheckout extends gEditorial\Module
 	 * @param array $fields
 	 * @return array
 	 */
-	public function checkout_fields_simplify( $fields )
+	public function checkout_fields_simplify( array $fields ): array
 	{
 		$keys = $this->filters( 'simplify_checkout_fields', [
 			'billing_company',
@@ -144,7 +144,7 @@ class WcCheckout extends gEditorial\Module
 		] );
 	}
 
-	public function checkout_fields_late( $fields )
+	public function checkout_fields_late( array $fields ): array
 	{
 		if ( $this->get_setting( 'inside_labels' ) )
 			$fields = $this->_checkout_fields_inside_labels( $fields );
@@ -156,7 +156,7 @@ class WcCheckout extends gEditorial\Module
 	}
 
 	// @REF: https://www.businessbloomer.com/woocommerce-move-labels-inside-checkout-fields/
-	private function _checkout_fields_inside_labels( $fields )
+	private function _checkout_fields_inside_labels( array $fields ): array
 	{
 		foreach ( $fields as $section => $section_fields ) {
 
@@ -170,7 +170,7 @@ class WcCheckout extends gEditorial\Module
 		return $fields;
 	}
 
-	private function _checkout_fields_overwrite_order_notes( $fields )
+	private function _checkout_fields_overwrite_order_notes( array $fields ): array
 	{
 		// only overwrite if previously set
 		if ( ! empty( $fields['order']['order_comments']['label'] ) )

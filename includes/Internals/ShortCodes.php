@@ -10,10 +10,10 @@ use geminorum\gEditorial\WordPress;
 trait ShortCodes
 {
 	protected function register_shortcode(
-		string $constant,
-		bool $force = FALSE,
-		string|array $aliases = [],
-		?callable $callback = NULL,
+		string       $constant,
+		bool         $force    = FALSE,
+		string|array $aliases  = [],
+		?callable    $callback = NULL,
 	): false|string {
 
 		if ( ! $force && ! $this->get_setting( 'shortcode_support', FALSE ) )

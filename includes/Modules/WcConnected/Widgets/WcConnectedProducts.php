@@ -27,7 +27,7 @@ class WcConnectedProducts extends gEditorial\Widget
 			$this->widget_cache(
 				$args,
 				$instance,
-				sprintf( '_queried_%d', get_queried_object_id() )
+				sprintf( '_queried_%d', get_queried_object_id() ),
 			);
 	}
 

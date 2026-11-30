@@ -346,9 +346,9 @@ class Addendum extends gEditorial\Module
 			} else if ( 'edit' === $screen->base ) {
 
 				$this->_hook_paired_store_metabox( $screen->post_type );
-				// $this->paired__hook_tweaks_column( $screen->post_type, 8 );
-				// $this->paired__hook_screen_restrictposts();
-				// $this->postmeta__hook_meta_column_row( $screen->post_type, [] );
+				// `$this->paired__hook_tweaks_column( $screen->post_type, 8 );`
+				// `$this->paired__hook_screen_restrictposts();`
+				// `$this->postmeta__hook_meta_column_row( $screen->post_type, [] );`
 			}
 		}
 
@@ -389,10 +389,10 @@ class Addendum extends gEditorial\Module
 	}
 
 	protected function _render_mainbox_content(
-		object $object,
+		object      $object,
 		array|false $box,
-		?string $context = NULL,
-		?object $screen = NULL,
+		?string     $context = NULL,
+		?object     $screen  = NULL,
 	): void {
 
 		gEditorial\MetaBox::fieldPostMenuOrder( $object );
@@ -418,8 +418,12 @@ class Addendum extends gEditorial\Module
 
 	// TODO: must sort appendages by menu_order
 	// TODO: optional append child appendages
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'id'       => get_queried_object_id(),
 			'render'   => NULL,

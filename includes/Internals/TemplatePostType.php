@@ -322,7 +322,7 @@ trait TemplatePostType
 	{
 		return Core\HTML::wrap(
 			$this->templateposttype_get_archive_content( get_query_var( 'post_type' ) ),
-			$this->base.'-archive-content'
+			self::dsh( $this->base, 'archive', 'content' ),
 		);
 	}
 
@@ -332,9 +332,10 @@ trait TemplatePostType
 		if ( ! $post = WordPress\Post::get() )
 			return $content;
 
-		$html = $this->templateposttype_newpost_form( $post->post_type );
-
-		return Core\HTML::wrap( $html, $this->base.'-newpost-content' );
+		return Core\HTML::wrap(
+			$this->templateposttype_newpost_form( $post->post_type ),
+			self::dsh( $this->base, 'newpost', 'content' ),
+		);
 	}
 
 	protected function templateposttype_newpost_form( string $posttype ): string

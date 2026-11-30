@@ -10,7 +10,6 @@ use geminorum\gEditorial\WordPress;
 
 class Addressed extends gEditorial\Module
 {
-
 	protected $deafults = [
 		'customize_support' => TRUE,
 	];
@@ -245,7 +244,7 @@ class Addressed extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: address type title */
 					_x( 'Address: %s', 'Customizer: Section Title', 'geditorial-addressed' ),
-					$type['title']
+					$type['title'],
 				),
 				'description'        => $type['description'] ?? '',
 				'description_hidden' => FALSE,
@@ -283,7 +282,7 @@ class Addressed extends gEditorial\Module
 		}
 	}
 
-	private function _get_address_type_option( $type_hook )
+	private function _get_address_type_option( string $type_hook ): string
 	{
 		return $this->hook( 'type', Core\Text::sanitizeHook( $type_hook ) );
 	}
@@ -321,7 +320,7 @@ class Addressed extends gEditorial\Module
 	}
 
 	// @hook: `geditorial_locations_address_formats`
-	public function locations_address_formats( $data, $format = NULL )
+	public function locations_address_formats( array $data, ?string $format = NULL ): array
 	{
 		$data['default'] = $format ?? $this->get_setting( 'default_format' );
 
@@ -335,7 +334,7 @@ class Addressed extends gEditorial\Module
 	}
 
 	// @hook: `woocommerce_localisation_address_formats`
-	public function localisation_address_formats( $formats )
+	public function localisation_address_formats( array $formats ): array
 	{
 		return $this->locations_address_formats(
 			$formats,
@@ -344,13 +343,17 @@ class Addressed extends gEditorial\Module
 				// NOTE: WooCommerce uses single mustaches!
 				[ '{{{', '}}}', '{{', '}}' ],
 				[   '{', '}',    '{', '}'  ],
-				$this->get_setting( 'default_format' )
+				$this->get_setting( 'default_format' ),
 			)
 		);
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'type'      => NULL,
 			'format'    => NULL,
@@ -377,7 +380,7 @@ class Addressed extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'main_shortcode' ),
-			$args
+			$args,
 		);
 	}
 

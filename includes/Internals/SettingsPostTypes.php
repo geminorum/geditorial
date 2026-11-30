@@ -72,12 +72,13 @@ trait SettingsPostTypes
 	public function register_settings_posttypes_option( $title = NULL )
 	{
 		$title ??= $this->get_string( 'post_types_title', FALSE, 'settings',
-				_x( 'Supported Post-types', 'Internal: SettingsPostTypes: Field Title', 'geditorial-admin' ) );
+			_x( 'Supported Post-types', 'Internal: SettingsPostTypes: Field Title', 'geditorial-admin' ) );
 
 		$option = $this->hook_base( $this->module->name );
+		$id     = self::und( $option, 'posttypes' );
 
 		Services\Modulation::addSection( $option, [
-			'id'            => $option.'_posttypes',
+			'id'            => $id,
 			'title'         => _x( 'Post-types', 'Internal: SettingsPostTypes: Section Title', 'geditorial-admin' ),
 			'section_class' => 'posttypes_option_section',
 		] );
@@ -86,7 +87,7 @@ trait SettingsPostTypes
 			$title,
 			[ $this, 'settings_posttypes_option' ],
 			$option,
-			$option.'_posttypes'
+			$id,
 		);
 	}
 
@@ -208,7 +209,7 @@ trait SettingsPostTypes
 		return Core\Arraay::stripByKeys(
 			WordPress\PostType::get( 0, $args ?? [ 'show_ui' => TRUE ] ),
 			Core\Arraay::prepString(
-				$this->posttypes_excluded( $exclude_extra )
+				$this->posttypes_excluded( $exclude_extra ),
 			)
 		);
 	}
@@ -227,7 +228,7 @@ trait SettingsPostTypes
 		return $this->filters( 'posttypes_excluded',
 			gEditorial\Settings::posttypesExcluded(
 				$extra,
-				$this->keep_posttypes
+				$this->keep_posttypes,
 			)
 		);
 	}
@@ -243,7 +244,7 @@ trait SettingsPostTypes
 	{
 		return $this->filters( 'posttypes_for_target',
 			array_merge( array_keys( $this->all_posttypes() ), (array) $extra ),
-			$target
+			$target,
 		);
 	}
 
@@ -281,8 +282,13 @@ trait SettingsPostTypes
 	 * @param string|array $supports
 	 * @return array
 	 */
-	protected function get_settings_posttypes_for_target( string $target, string|array $extra = [], ?string $capability = NULL, null|string|array $supports = NULL ): array
-	{
+	protected function get_settings_posttypes_for_target(
+		string            $target,
+		string|array      $extra      = [],
+		?string           $capability = NULL,
+		null|string|array $supports   = NULL,
+	): array {
+
 		$list      = [];
 		$posttypes = WordPress\PostType::get( 0, [ 'show_ui' => TRUE ], $capability );
 

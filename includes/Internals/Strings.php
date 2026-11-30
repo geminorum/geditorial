@@ -88,7 +88,7 @@ trait Strings
 	{
 		return sprintf(
 			gEditorial\Helper::noopedCount( $count, $this->get_noop( $constant ) ),
-			Core\Number::format( $count )
+			Core\Number::format( $count ),
 		);
 	}
 
@@ -108,6 +108,7 @@ trait Strings
 				case 'listbox':
 				case 'default':
 				default:
+
 					/* translators: `%1$s`: current post title, `%2$s`: post-type singular name */
 					$default = _x( 'No items connected to &ldquo;%1$s&rdquo; %2$s!', 'Module: MetaBox Empty: `listbox_empty`', 'geditorial-admin' );
 			}

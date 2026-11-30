@@ -20,6 +20,7 @@ class Course extends gEditorial\Module
 	use Internals\PairedCore;
 	use Internals\PairedFront;
 	use Internals\PairedMetaBox;
+	use Internals\PairedMetaBoxMega;
 	use Internals\PairedRest;
 	use Internals\PairedRowActions;
 	use Internals\PairedThumbnail;
@@ -353,7 +354,7 @@ class Course extends gEditorial\Module
 				$this->posttypes__media_register_headerbutton( 'course_posttype' );
 				$this->_hook_post_updated_messages( 'course_posttype' );
 				$this->_hook_paired_mainbox( $screen );
-				$this->_hook_paired_listbox( $screen );
+				$this->pairedmetabox__hook_megabox( $screen );
 				$this->pairedcore__hook_sync_paired();
 
 			} else if ( 'edit' === $screen->base ) {

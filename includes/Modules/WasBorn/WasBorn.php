@@ -951,7 +951,7 @@ class WasBorn extends gEditorial\Module
 			$data    = Core\Arraay::prepNumeral( $list );
 			$average = empty( $data ) ? NULL : Core\Number::average( $data, $roundup, FALSE );
 
-			set_transient( $cachekey, $average, 12 * HOUR_IN_SECONDS );
+			set_transient( $cachekey, $average, GEDITORIAL_CACHE_TTL );
 		}
 
 		return $average;

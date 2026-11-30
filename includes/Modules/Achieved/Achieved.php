@@ -201,7 +201,7 @@ class Achieved extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$tag ?: $this->constant( 'main_shortcode' ),
-			$this->key
+			$this->key,
 		);
 	}
 

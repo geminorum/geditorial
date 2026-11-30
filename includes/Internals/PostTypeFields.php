@@ -85,12 +85,12 @@ trait PostTypeFields
 	/**
 	 * Retrieves the registered fields for a post-type.
 	 *
-	 * @param string $posttype
+	 * @param null|false|string $posttype
 	 * @param array $filter
 	 * @param string $operator
 	 * @return array
 	 */
-	public function get_posttype_fields( false|string $posttype, array $filter = [], string $operator = 'AND' ): array
+	public function get_posttype_fields( null|false|string $posttype, array $filter = [], string $operator = 'AND' ): array
 	{
 		global $gEditorialPostTypeFields;
 
@@ -1604,7 +1604,7 @@ trait PostTypeFields
 		return $this->get_posttype_fields_data(
 			(int) $params['id'],
 			FALSE,
-			$request['context'] ?? 'rest'
+			$request['context'] ?? 'rest',
 		);
 	}
 
@@ -1647,7 +1647,7 @@ trait PostTypeFields
 	}
 
 	// NOTE: used by other modules
-	public function get_posttype_fields_data( $post, $raw = FALSE, $context = 'view' )
+	public function get_posttype_fields_data( mixed $post, mixed $raw = FALSE, ?string $context = 'view' ): false|array
 	{
 		if ( ! $post = WordPress\Post::get( $post ) )
 			return FALSE;
@@ -1686,15 +1686,17 @@ trait PostTypeFields
 		return $list;
 	}
 
-	protected function posttypefields__hook_importer_init()
+	protected function posttypefields__hook_importer_init(): void
 	{
 		$this->filter_module( 'importer', 'posts_fields', 2, 10, 'posttypefields' );
 		$this->filter_module( 'importer', 'posts_prepare', 7, 10, 'posttypefields' );
 		$this->action_module( 'importer', 'posts_saved', 2, 10, 'posttypefields' );
 	}
 
-	protected function posttypefields_get_importer_fields( $posttype = NULL, $return_object = FALSE )
-	{
+	protected function posttypefields_get_importer_fields(
+		?string $posttype      = NULL,
+		bool    $return_object = FALSE,
+	): array {
 		$fields = [];
 
 		$template = $this->get_string( 'field_title', FALSE, 'importer',

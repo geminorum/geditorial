@@ -28,7 +28,7 @@ trait SettingsTaxonomies
 	 * @param string $description
 	 * @return array
 	 */
-	protected function settings_taxonomies_for_target( $target, $title = NULL, $description = NULL )
+	protected function settings_taxonomies_for_target( string $target, ?string $title = NULL, ?string $description = NULL ): array
 	{
 		return [
 			'type'        => 'checkboxes-panel-expanded',
@@ -69,11 +69,13 @@ trait SettingsTaxonomies
 	public function register_settings_taxonomies_option( ?string $title = NULL ): bool
 	{
 		$option = $this->hook_base( $this->module->name );
-		$title  ??= $this->get_string( 'taxonomies_title', FALSE, 'settings',
+		$id     = self::und( $option, 'taxonomies' );
+
+		$title ??= $this->get_string( 'taxonomies_title', FALSE, 'settings',
 			_x( 'Supported Taxonomies', 'Internal: SettingsTaxonomies: Field Title', 'geditorial-admin' ) );
 
 		Services\Modulation::addSection( $option, [
-			'id'            => self::und( $option, 'taxonomies' ),
+			'id'            => $id,
 			'title'         => _x( 'Taxonomies', 'Internal: SettingsTaxonomies: Section Title', 'geditorial-admin' ),
 			'section_class' => 'taxonomies_option_section',
 		] );
@@ -82,7 +84,7 @@ trait SettingsTaxonomies
 			$title,
 			[ $this, 'settings_taxonomies_option' ],
 			$option,
-			self::und( $option, 'taxonomies' )
+			$id,
 		);
 
 		return TRUE;
@@ -198,11 +200,11 @@ trait SettingsTaxonomies
 		return Core\Arraay::stripByKeys(
 			WordPress\Taxonomy::get( 0,
 				$args ?? [ 'show_ui' => TRUE ],
-				$this->restrict_taxonomies ?: FALSE
+				$this->restrict_taxonomies ?: FALSE,
 			),
 			Core\Arraay::prepString(
-				$this->taxonomies_excluded( $exclude_extra )
-			)
+				$this->taxonomies_excluded( $exclude_extra ),
+			),
 		);
 	}
 
@@ -211,7 +213,7 @@ trait SettingsTaxonomies
 		return $this->filters( 'taxonomies_excluded',
 			gEditorial\Settings::taxonomiesExcluded(
 				$extra,
-				$this->keep_taxonomies
+				$this->keep_taxonomies,
 			)
 		);
 	}
@@ -220,7 +222,7 @@ trait SettingsTaxonomies
 	{
 		return $this->filter_append(
 			$this->hook_base( $module ?? $this->module->name, 'taxonomies_excluded' ),
-			$this->constant( $constant )
+			$this->constant( $constant ),
 		);
 	}
 
@@ -229,7 +231,7 @@ trait SettingsTaxonomies
 	{
 		return $this->filters( 'taxonomies_for_target',
 			array_merge( array_keys( $this->all_taxonomies() ), (array) $extra ),
-			$target
+			$target,
 		);
 	}
 
@@ -268,7 +270,7 @@ trait SettingsTaxonomies
 		return sprintf(
 			/* translators: `%s`: taxonomy name */
 			_x( 'Tries to linkify the string of %s in the contents of supported post-types.', 'Setting Description', 'geditorial-admin' ),
-			Core\HTML::strong( $this->get_taxonomy_label( $constant ) )
+			Core\HTML::strong( $this->get_taxonomy_label( $constant ) ),
 		);
 	}
 
@@ -277,7 +279,7 @@ trait SettingsTaxonomies
 		return sprintf(
 			/* translators: `%s`: taxonomy name */
 			_x( 'Makes %s available for selection in navigation menus.', 'Setting Description', 'geditorial-admin' ),
-			Core\HTML::strong( $this->get_taxonomy_label( $constant ) )
+			Core\HTML::strong( $this->get_taxonomy_label( $constant ) ),
 		);
 	}
 
@@ -286,7 +288,7 @@ trait SettingsTaxonomies
 		return sprintf(
 			/* translators: `%s`: taxonomy name */
 			_x( 'Whether to show the %s in the quick/bulk edit panel.', 'Setting Description', 'geditorial-admin' ),
-			Core\HTML::strong( $this->get_taxonomy_label( $constant ) )
+			Core\HTML::strong( $this->get_taxonomy_label( $constant ) ),
 		);
 	}
 
@@ -295,7 +297,7 @@ trait SettingsTaxonomies
 		return sprintf(
 			/* translators: `%s`: taxonomy name */
 			_x( 'Prepends the parent terms of %s to views on supported post-types.', 'Setting Description', 'geditorial-admin' ),
-			Core\HTML::strong( $this->get_taxonomy_label( $constant ) )
+			Core\HTML::strong( $this->get_taxonomy_label( $constant ) ),
 		);
 	}
 }

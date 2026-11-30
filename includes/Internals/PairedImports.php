@@ -126,8 +126,9 @@ trait PairedImports
 		mixed   $post         = FALSE,
 		array   $posttypes    = [],
 		?string $context      = NULL,
-		?string $settings_key = NULL )
-	{
+		?string $settings_key = NULL,
+	): array {
+
 		$all      = $this->pairedimports_define_fields();
 		$required = [ 'title' ];
 		$enabled  = $this->get_setting( $settings_key ?? 'pairedimports_fields', array_keys( $all ) );

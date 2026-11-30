@@ -26,11 +26,11 @@ trait TaxonomyOverview
 	// TODO: display term meta-data
 	// TODO: link to support post-type: `coreadmin__hook_taxonomy_multiple_supported_column`
 	protected function taxonomy_overview_render_table(
-		string $constant,
-		?string $uri = NULL,
-		?string $sub = NULL,
+		string  $constant,
+		?string $uri     = NULL,
+		?string $sub     = NULL,
 		?string $context = NULL,
-		?string $title = NULL,
+		?string $title   = NULL,
 	): bool {
 
 		$context ??= 'reports';
@@ -86,7 +86,7 @@ trait TaxonomyOverview
 		$title ??= sprintf(
 			/* translators: `%s`: taxonomy label */
 			_x( 'Overview of %s', 'Internal: TaxonomyOverview: Header', 'geditorial-admin' ),
-			$this->get_taxonomy_label( $constant, 'extended_label', 'name' )
+			$this->get_taxonomy_label( $constant, 'extended_label', 'name' ),
 		);
 
 		return Core\HTML::tableList( $columns, $terms, [
@@ -117,6 +117,8 @@ trait TaxonomyOverview
 				$args['extra']['taxonomy'],
 				$args['extra']['context'],
 				'taxonomy'
-			), 'field-wrap -buttons' );
+			),
+			'field-wrap -buttons',
+		);
 	}
 }

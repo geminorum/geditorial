@@ -98,7 +98,7 @@ class WcDashboard extends gEditorial\Module
 			/* translators: `%1$s`: user display name, `%2$s`: log out URL */
 			_x( 'Hello %1$s (not %1$s? <a href="%2$s">Log out</a>)', 'Setting Default', 'geditorial-wc-dashboard' ),
 			'{{display_name}}',
-			'{{logout_url}}'
+			'{{logout_url}}',
 		);
 	}
 
@@ -135,8 +135,14 @@ class WcDashboard extends gEditorial\Module
 		return $items;
 	}
 
-	public function wc_get_template( $template, $template_name, $args, $template_path, $default_path )
-	{
+	public function wc_get_template(
+		$template,
+		$template_name,
+		$args,
+		$template_path,
+		$default_path,
+	) {
+
 		if ( 'myaccount/dashboard.php' == $template_name )
 			return $this->path.'Templates/dashboard.php';
 
@@ -212,13 +218,13 @@ class WcDashboard extends gEditorial\Module
 	{
 		$user_id      = get_current_user_id();
 		$current_user = get_user_by( 'id', $user_id );
-
-		$tokens = [
-			'logout_url'   => wc_logout_url(),
-			'display_name' => $current_user->display_name,
-		];
-
-		$message = Core\Text::replaceTokens( $this->get_setting_fallback( 'main_message', $this->_default_main_message() ), $tokens );
+		$message      = Core\Text::replaceTokens(
+			$this->get_setting_fallback( 'main_message', $this->_default_main_message() ),
+			[
+				'logout_url'   => wc_logout_url(),
+				'display_name' => $current_user->display_name,
+			],
+		);
 
 		$this->actions( 'account_dashboard_main_before', $user_id );
 			echo Core\Text::autoP( $message );

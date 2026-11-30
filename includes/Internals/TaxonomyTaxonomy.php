@@ -38,7 +38,7 @@ trait TaxonomyTaxonomy
 				$term_id,
 				Core\Arraay::prepNumeral( $value ) ?: NULL,
 				$target,
-				FALSE
+				FALSE,
 			);
 		};
 
@@ -75,7 +75,7 @@ trait TaxonomyTaxonomy
 
 					gEditorial\Settings::fieldType(
 						Services\TaxonomyTaxonomy::getSettingsFieldArgs( $target, 'addnew' ),
-						$this->scripts
+						$this->scripts,
 					);
 				}, $priority ?? 8, 1 );
 
@@ -93,7 +93,7 @@ trait TaxonomyTaxonomy
 
 						gEditorial\Settings::fieldType(
 							Services\TaxonomyTaxonomy::getSettingsFieldArgs( $target, 'quickedit' ),
-							$this->scripts
+							$this->scripts,
 						);
 					}, 10, 3 );
 
@@ -111,7 +111,7 @@ trait TaxonomyTaxonomy
 
 					gEditorial\Settings::fieldType(
 						Services\TaxonomyTaxonomy::getSettingsFieldArgs( $target, 'editterm', $term ),
-						$this->scripts
+						$this->scripts,
 					);
 				}, $priority ?? 8, 2 );
 

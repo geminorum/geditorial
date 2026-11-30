@@ -13,8 +13,7 @@ trait PostsToPosts
 	// @REF: https://github.com/scribu/wp-posts-to-posts/wiki
 	protected function p2p_register( string $constant, null|string|array $posttypes = NULL ): bool|string
 	{
-		if ( is_null( $posttypes ) )
-			$posttypes = $this->posttypes();
+		$posttypes ??= $this->posttypes();
 
 		if ( empty( $posttypes ) )
 			return FALSE;
@@ -85,14 +84,14 @@ trait PostsToPosts
 			return FALSE;
 
 		$type = p2p_type( $this->constant( self::und( $constant, 'p2p' ) ) );
-		// $id   = $type->connect( $from, $to, [ 'date' => current_time( 'mysql' ) ] );
+		// `$id   = $type->connect( $from, $to, [ 'date' => current_time( 'mysql' ) ] );`
 		$id   = $type->connect( $from, $to, $meta );
 
 		if ( is_wp_error( $id ) )
 			return FALSE;
 
-		// foreach ( $meta as $key => $value )
-		// 	p2p_add_meta( $id, $key, $value );
+		// `foreach ( $meta as $key => $value )`
+		// 	`p2p_add_meta( $id, $key, $value );`
 
 		return TRUE;
 	}
@@ -123,7 +122,7 @@ trait PostsToPosts
 			$icons[$constant] = $this->get_column_icon(
 				FALSE,
 				NULL,
-				$this->strings['p2p'][$constant]['title']['to']
+				$this->strings['p2p'][$constant]['title']['to'],
 			);
 
 		if ( empty( $this->cache['posttypes'] ) )
@@ -166,7 +165,7 @@ trait PostsToPosts
 			$icons[$constant] = $this->get_column_icon(
 				FALSE,
 				NULL,
-				$this->strings['p2p'][$constant]['title']['from']
+				$this->strings['p2p'][$constant]['title']['from'],
 			);
 
 		$type  = $this->constant( $constant.'_p2p' );
@@ -188,7 +187,7 @@ trait PostsToPosts
 					echo $this->get_column_icon(
 						get_edit_post_link( $item->get_id() ),
 						NULL,
-						$this->strings['p2p'][$constant]['title']['from'] ?? NULL
+						$this->strings['p2p'][$constant]['title']['from'] ?? NULL,
 					);
 
 				else

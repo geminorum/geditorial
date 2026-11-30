@@ -7,7 +7,6 @@ use geminorum\gEditorial\WordPress;
 
 class AddressInPersian extends Core\Base
 {
-
 	const SUPPORTED_LOCALE = [
 		'fa_IR',
 	];

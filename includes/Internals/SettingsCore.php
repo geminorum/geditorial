@@ -34,12 +34,12 @@ trait SettingsCore
 			'title' => sprintf(
 				/* translators: `%s`: short-code name */
 				_x( '%s Shortcode', 'Setting Title', 'geditorial-admin' ),
-				$title ?? Core\Text::titleCase( $name )
+				$title ?? Core\Text::titleCase( $name ),
 			),
 			'description' => sprintf(
 				/* translators: `%s`: short-code name extended */
 				_x( 'Customizes the %s short-code tag. Leave blank for default.', 'Setting Description', 'geditorial-admin' ),
-				Core\HTML::strong( $extended ?? Core\Text::strToLower( $name ) )
+				Core\HTML::strong( $extended ?? Core\Text::strToLower( $name ) ),
 			),
 			'after'       => gEditorial\Settings::fieldAfterShortCodeConstant(),
 			'pattern'     => WordPress\ShortCode::NAME_INPUT_PATTERN,
@@ -178,8 +178,13 @@ trait SettingsCore
 		];
 	}
 
-	protected function render_form_buttons( ?string $context = NULL, ?string $module = NULL, false|string $wrap = '', ?array $buttons = NULL )
-	{
+	protected function render_form_buttons(
+		?string      $context = NULL,
+		?string      $module  = NULL,
+		false|string $wrap    = '',
+		?array       $buttons = NULL,
+	): void	{
+
 		if ( FALSE !== $wrap )
 			echo $this->wrap_open_buttons( $wrap );
 
@@ -245,11 +250,11 @@ trait SettingsCore
 	}
 
 	protected function settingscore__render_context_html(
-		string $context,
-		?string $sub = NULL,
-		string $uri = '',
-		string $action = 'bulk',
-		bool $sidebox_check = TRUE,
+		string  $context,
+		?string $sub           = NULL,
+		string  $uri           = '',
+		string  $action        = 'bulk',
+		bool    $sidebox_check = TRUE,
 	): bool {
 
 		if ( ! $context )
@@ -264,7 +269,7 @@ trait SettingsCore
 				// bail if explicitly `FALSE`
 				if ( FALSE === call_user_func_array(
 					[ $this, self::und( $hook, 'before' ) ],
-					[ $uri, $sub, $action, $context ]
+					[ $uri, $sub, $action, $context ],
 				) )
 					return $this->render_form_end( $uri, $sub, $action, $context, FALSE );
 			}
@@ -273,7 +278,7 @@ trait SettingsCore
 
 				if ( call_user_func_array(
 					[ $this, $hook ],
-					[ $uri, $sub, $action, $context ]
+					[ $uri, $sub, $action, $context ],
 				) )
 					$this->render_form_buttons( $context );
 			}
@@ -282,7 +287,7 @@ trait SettingsCore
 
 				call_user_func_array(
 					[ $this, self::und( $hook, 'after' ) ],
-					[ $uri, $sub, $action, $context ]
+					[ $uri, $sub, $action, $context ],
 				);
 			}
 
@@ -673,8 +678,10 @@ trait SettingsCore
 
 				if ( method_exists( $this, 'settings_section'.$section_suffix ) )
 					$callback = [ $this, 'settings_section'.$section_suffix ];
+
 				else if ( method_exists( gEditorial\Settings::class, 'settings_section'.$section_suffix ) )
 					$callback = [ gEditorial\Settings::class, 'settings_section'.$section_suffix ];
+
 				else
 					$callback = '__return_false';
 
@@ -744,7 +751,7 @@ trait SettingsCore
 				/* translators: `%1$s`: system title, `%2$s`: module title */
 				_x( '%1$s: %2$s', 'Module', 'geditorial-admin' ),
 				gEditorial\Plugin::system(),
-				$this->module->title
+				$this->module->title,
 			);
 		}
 
@@ -805,7 +812,7 @@ trait SettingsCore
 			$args['callback'],
 			$args['page'],
 			$args['section'],
-			$args
+			$args,
 		);
 	}
 
@@ -892,7 +899,7 @@ trait SettingsCore
 			echo gEditorial\Settings::fieldAfterText( sprintf(
 				/* translators: `%s`: file size */
 				_x( 'Maximum upload size: %s', 'Internal: Settings Core: Message', 'geditorial-admin' ),
-				Core\HTML::code( Core\HTML::wrapLTR( $filesize ) )
+				Core\HTML::code( Core\HTML::wrapLTR( $filesize ) ),
 			) );
 
 		if ( $field_wrap )

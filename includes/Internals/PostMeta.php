@@ -10,11 +10,15 @@ use geminorum\gEditorial\WordPress;
 trait PostMeta
 {
 	/**
+	 * Holds the current module key identifier.
+	 *
 	 * @var string
 	 */
 	protected $key = NULL;
 
 	/**
+	 * Holds the current module setup information.
+	 *
 	 * @var object
 	 */
 	public $module = NULL;

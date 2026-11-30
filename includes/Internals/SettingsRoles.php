@@ -19,15 +19,15 @@ trait SettingsRoles
 	 */
 	protected function get_settings_default_roles(
 		string|array $extra_excludes = [],
-		string|array $force_include = [],
-		bool $filtered = TRUE,
+		string|array $force_include  = [],
+		bool         $filtered       = TRUE,
 	): array {
 
 		$supported = WordPress\Role::get( 0, [], FALSE, $filtered );
 		$excluded  = Core\Arraay::prepString(
 			gEditorial\Settings::rolesExcluded(
 				$extra_excludes,
-				$this->keep_roles
+				$this->keep_roles,
 			)
 		);
 

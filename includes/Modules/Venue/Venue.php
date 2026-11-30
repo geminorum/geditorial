@@ -24,6 +24,7 @@ class Venue extends gEditorial\Module
 	use Internals\PairedCore;
 	use Internals\PairedFront;
 	use Internals\PairedMetaBox;
+	use Internals\PairedMetaBoxMega;
 	use Internals\PairedRowActions;
 	use Internals\PairedTools;
 	use Internals\PostMeta;
@@ -327,7 +328,7 @@ class Venue extends gEditorial\Module
 				$this->posttypes__media_register_headerbutton( 'primary_posttype' );
 				$this->_hook_post_updated_messages( 'primary_posttype' );
 				$this->_hook_paired_mainbox( $screen );
-				$this->_hook_paired_listbox( $screen );
+				$this->pairedmetabox__hook_megabox( $screen );
 				$this->pairedcore__hook_sync_paired();
 
 			} else if ( 'edit' === $screen->base ) {
@@ -349,7 +350,10 @@ class Venue extends gEditorial\Module
 		} else if ( $this->posttype_supported( $screen->post_type ) ) {
 
 			if ( $subterms && $subterms === $screen->taxonomy )
-				$this->filter_string( 'parent_file', sprintf( 'edit.php?post_type=%s', $this->constant( 'primary_posttype' ) ) );
+				$this->filter_string( 'parent_file', sprintf(
+					'edit.php?post_type=%s',
+					$this->constant( 'primary_posttype' ),
+				) );
 
 			if ( 'edit-tags' === $screen->base ) {
 
@@ -429,7 +433,7 @@ class Venue extends gEditorial\Module
 			/* translators: `%s`: post title */
 			_x( 'Location Dock for %s', 'Page Title', 'geditorial-venue' ),
 			/* translators: `%s`: post title */
-			_x( 'Location Overview for %s', 'Page Title', 'geditorial-venue' )
+			_x( 'Location Overview for %s', 'Page Title', 'geditorial-venue' ),
 		);
 	}
 
@@ -468,7 +472,7 @@ class Venue extends gEditorial\Module
 
 	protected function _render_supportedbox_content( ?object $object, false|array $box, ?string $context = NULL, ?object $screen = NULL ): void
 	{
-		$this->pairedmetabox__render_supportedbox_content( 'overview', $object, $box, $context, $screen );
+		$this->paired_assignment__render_supportedbox_content( 'overview', $object, $box, $context, $screen );
 	}
 
 	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed

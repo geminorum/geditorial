@@ -9,6 +9,7 @@ use geminorum\gEditorial\WordPress;
 
 trait PairedAssignment
 {
+	use FramePage;
 	use MetaBoxSupported;
 
 	protected function paired_assignment__init(): void
@@ -26,8 +27,13 @@ trait PairedAssignment
 		if ( 'mainapp' === $target )
 			$this->paired_assignment__do_enqueue_app();
 
-		// `else if ( 'summaryreport' === $target && $this->role_can( 'reports' ) )`
-		// 	`$this->action( 'admin_print_styles', 0, 99, 'summaryreport' );`
+		else if ( 'summaryreport' === $target && $this->role_can( 'reports' ) )
+			$this->action( 'admin_print_styles', 0, 99, 'paired_assignment_summaryreport' );
+	}
+
+	public function admin_print_styles_paired_assignment_summaryreport(): void
+	{
+		gEditorial\Scripts::linkBootstrap5();
 	}
 
 	public function restapi_terms_rendered_paired_assignment( array $data, object $taxonomy, $params, $object_type, object $post ): array
@@ -128,7 +134,7 @@ trait PairedAssignment
 		];
 
 		return $this->enqueue_asset_js( $asset, FALSE, [
-			gEditorial\Scripts::enqueueApp( $args['app'] )
+			gEditorial\Scripts::enqueueApp( $args['app'] ),
 		], $args['asset'] );
 	}
 
@@ -225,7 +231,7 @@ trait PairedAssignment
 	}
 
 	// `$this->filter( 'termrelations_supported', 4, 9, 'paired_assignment', $this->base );`
-	public function termrelations_supported_paired_assignment( $fields, $taxonomy, $context, $posttype )
+	public function termrelations_supported_paired_assignment( array $fields, string $taxonomy, ?string $context, false|string $posttype ): array
 	{
 		if ( ! $paired = $this->paired_get_constants() )
 			return $fields;
@@ -266,7 +272,7 @@ trait PairedAssignment
 		);
 	}
 
-	protected function pairedmetabox__render_supportedbox_content(
+	protected function paired_assignment__render_supportedbox_content(
 		string      $linked_context,
 		?object     $object,
 		array|false $box,

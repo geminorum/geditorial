@@ -172,7 +172,7 @@ trait PairedRest
 			$parent->ID,
 			$constants[0],
 			$constants[1],
-			$this->get_setting( 'multiple_instances' ),
+			(bool) $this->get_setting( 'multiple_instances' ),
 		);
 
 		if ( FALSE === $result )

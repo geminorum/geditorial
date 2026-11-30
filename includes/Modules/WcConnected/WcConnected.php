@@ -86,7 +86,7 @@ class WcConnected extends gEditorial\Module
 		return $this->filters( 'posttypes_excluded',
 			gEditorial\Settings::posttypesExcluded( $extra + [
 				WordPress\WooCommerce::PRODUCT_POSTTYPE,
-			], $this->keep_posttypes )
+			], $this->keep_posttypes ),
 		);
 	}
 
@@ -206,14 +206,18 @@ class WcConnected extends gEditorial\Module
 
 		echo Core\HTML::wrap(
 			Core\HTML::tag( 'select', $atts, implode( "\n", $options ) ),
-			'field-wrap -select -multiple hide-if-no-js'
+			'field-wrap -select -multiple hide-if-no-js',
 		);
 
 		Core\HTML::inputHidden( $atts['name'], '0' );
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'metadata',
 			WordPress\WooCommerce::PRODUCT_POSTTYPE,
 			'',
@@ -228,12 +232,16 @@ class WcConnected extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$this->constant( 'main_shortcode', $tag ),
-			$this->key
+			$this->key,
 		);
 	}
 
-	public function connected_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function connected_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'id'      => get_queried_object_id(),
 			'columns' => wc_get_default_products_per_row(),
@@ -307,28 +315,31 @@ class WcConnected extends gEditorial\Module
 		echo gEditorial\ShortCode::listPosts( 'metadata',
 			WordPress\WooCommerce::PRODUCT_POSTTYPE,
 			'',
-			$this->filters( 'product_listconnected_args', [
-				'context' => 'woocommerce',
-				'module'  => $this->module->name,
-				'post_id' => $product->get_id(),
+			$this->filters( 'product_listconnected_args',
+			[
+					'context' => 'woocommerce',
+					'module'  => $this->module->name,
+					'post_id' => $product->get_id(),
 
-				'posttypes' => $this->posttypes(),
-				'metakey'   => $this->constant( 'metakey_connected' ),
+					'posttypes' => $this->posttypes(),
+					'metakey'   => $this->constant( 'metakey_connected' ),
 
-				'future' => 'off',
-				'title'  => FALSE,
-				'wrap'   => FALSE,
-				'after'  => '</div>',
-				'before' => $this->wrap_open( [
-					'-product-listconnected',
-					sprintf( 'columns-%d', wc_get_default_products_per_row() ),
-				] ),
+					'future' => 'off',
+					'title'  => FALSE,
+					'wrap'   => FALSE,
+					'after'  => '</div>',
+					'before' => $this->wrap_open( [
+						'-product-listconnected',
+						sprintf( 'columns-%d', wc_get_default_products_per_row() ),
+					] ),
 
-				'order'   => 'DESC',
-				'orderby' => 'date',
+					'order'   => 'DESC',
+					'orderby' => 'date',
 
-				'exclude_posttypes' => WordPress\WooCommerce::PRODUCT_POSTTYPE,
-			], $product )
+					'exclude_posttypes' => WordPress\WooCommerce::PRODUCT_POSTTYPE,
+				],
+				$product,
+			),
 		);
 	}
 }

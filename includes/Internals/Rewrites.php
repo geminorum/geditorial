@@ -53,7 +53,7 @@ trait Rewrites
 		add_rewrite_endpoint(
 			$endpoint,
 			EP_PERMALINK | EP_PAGES,
-			$query
+			$query,
 		);
 
 		$this->rewrites__endpoint_verbose_page( $constant_prefix, $query, $endpoint );
@@ -77,9 +77,9 @@ trait Rewrites
 		$endpoint ??= $this->rewrites__get_endpoint( $constant_prefix, $query );
 
 		// Build regex.
-		$regex  = substr( str_replace( $wp_rewrite->rewritecode, $wp_rewrite->rewritereplace, $wp_rewrite->permalink_structure ), 1 );
-		$regex  = trailingslashit( $regex );
-		$regex .= $endpoint.'/?$';
+		$regex = substr( str_replace( $wp_rewrite->rewritecode, $wp_rewrite->rewritereplace, $wp_rewrite->permalink_structure ), 1 );
+		$regex = trailingslashit( $regex );
+		$regex.= $endpoint.'/?$';
 
 		// Build corresponding query string.
 		$string = substr( str_replace( $wp_rewrite->rewritecode, $wp_rewrite->queryreplace, $wp_rewrite->permalink_structure ), 1 );
@@ -100,7 +100,7 @@ trait Rewrites
 		add_rewrite_rule(
 			$regex,
 			$wp_rewrite->index.'?'.$string,
-			'top'
+			'top',
 		);
 	}
 

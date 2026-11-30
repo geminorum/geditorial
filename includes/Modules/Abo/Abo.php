@@ -161,7 +161,7 @@ class Abo extends gEditorial\Module
 				$this->hook_taxonomy_metabox_mainbox(
 					'main_taxonomy',
 					$screen->post_type,
-					'__singleselect_restricted_terms_callback'
+					'__singleselect_restricted_terms_callback',
 				);
 			}
 		}

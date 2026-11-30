@@ -194,7 +194,7 @@ class WcAttributes extends gEditorial\Module
 		else
 			delete_term_meta(
 				$term_id,
-				$this->constant( 'metakey_attribute_url' )
+				$this->constant( 'metakey_attribute_url' ),
 			);
 	}
 
@@ -231,7 +231,7 @@ class WcAttributes extends gEditorial\Module
 				// NOTE: Markdown syntax: `[text](url)`
 				if ( preg_match( '/\[(.*?)\]\((.*?)\)/', $value, $matches ) ) {
 				// NOTE: Markdown syntax: `[text](url)` / `[Text shown](https://example.com){blank}`
-				// if ( preg_match( '/[(.*?)]((.*?))(?:{(blank)})?/', $value, $matches ) ) {
+				// `if ( preg_match( '/[(.*?)]((.*?))(?:{(blank)})?/', $value, $matches ) ) {`
 
 					if ( WordPress\Strings::isEmpty( $matches[1] ) )
 						continue;

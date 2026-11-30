@@ -215,7 +215,7 @@ class Organization extends gEditorial\Module
 					'image_source_url'  => [ 'type' => 'image_source' ],
 
 					'venue_string'   => [ 'type' => 'venue' ],
-					'contact_string' => [ 'type' => 'contact' ],   // url/email/phone
+					'contact_string' => [ 'type' => 'contact' ],
 					'website_url'    => [ 'type' => 'link' ],
 					'email_address'  => [ 'type' => 'email' ],
 
@@ -271,7 +271,7 @@ class Organization extends gEditorial\Module
 		$this->add_posttype_fields_supported();
 
 		$this->filter_module( 'identified', 'default_posttype_identifier_metakey', 2 );
-		// $this->filter_module( 'identified', 'default_posttype_identifier_type', 2 ); // NOTE: no need: default is `code`
+		// `$this->filter_module( 'identified', 'default_posttype_identifier_type', 2 );` // NOTE: no need: default is `code`
 		$this->filter_module( 'static_covers', 'default_posttype_reference_metakey', 2 );
 
 		$this->filter( 'pairedimports_import_types', 4, 20, FALSE, $this->base );
@@ -502,7 +502,7 @@ class Organization extends gEditorial\Module
 		object $object,
 		array|false $box,
 		?string $context = NULL,
-		?object $screen = NULL,
+		?object $screen  = NULL,
 	): void {
 
 		gEditorial\MetaBox::fieldPostMenuOrder( $object );
@@ -523,8 +523,12 @@ class Organization extends gEditorial\Module
 		] );
 	}
 
-	public function subterm_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function subterm_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'assigned',
 			$this->constant( 'primary_posttype' ),
 			$this->constant( 'primary_subterm' ),
@@ -533,7 +537,7 @@ class Organization extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$this->constant( 'subterm_shortcode', $tag ),
-			$this->key
+			$this->key,
 		);
 	}
 
@@ -683,13 +687,13 @@ class Organization extends gEditorial\Module
 
 	// TODO: move up!
 	public function importer_posttype_taxonomies_after(
-		string $posttype,
-		array $taxonomies,
-		string $name_template,
-		string $before = '',
-		string $after = '',
-		string $after_title = '',
-		?string $context = NULL,
+		string  $posttype,
+		array   $taxonomies,
+		string  $name_template,
+		string  $before      = '',
+		string  $after       = '',
+		string  $after_title = '',
+		?string $context     = NULL,
 	): void {
 
 		if ( ! $this->posttype_supported( $posttype ) )

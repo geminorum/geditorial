@@ -101,13 +101,11 @@ class WcPurchased extends gEditorial\Module
 		printf( $before, '-product-total-sales' );
 			echo self::spc(
 				$this->get_column_icon(),
-				$total_sales
-					? sprintf(
-						/* translators: `%s`: total number of sales */
-						_x( 'Total sales number is <b>%s</b>', 'Pointer Notice', 'geditorial-wc-purchased' ),
-						gEditorial\Helper::htmlCount( $total_sales ?: 0 )
-					)
-					: _x( '<b>No</b> record of sale!', 'Pointer Notice', 'geditorial-wc-purchased' ),
+				$total_sales ? sprintf(
+					/* translators: `%s`: total number of sales */
+					_x( 'Total sales number is <b>%s</b>', 'Pointer Notice', 'geditorial-wc-purchased' ),
+					gEditorial\Helper::htmlCount( $total_sales ?: 0 ),
+				) : _x( '<b>No</b> record of sale!', 'Pointer Notice', 'geditorial-wc-purchased' ),
 			);
 		echo $after;
 	}
@@ -150,7 +148,7 @@ class WcPurchased extends gEditorial\Module
 				$this->get_product_purchased( $orders ),
 				Core\File::prepName( sprintf(
 					'product-%s.csv',
-					$product->get_sku() ?: $product->get_id()
+					$product->get_sku() ?: $product->get_id(),
 				) )
 			);
 
@@ -223,7 +221,7 @@ class WcPurchased extends gEditorial\Module
 		return $wpdb->get_results( $query );
 	}
 
-	private function prep_product_data( $object )
+	private function prep_product_data( object $object ): ?object
 	{
 		if ( ! $order = wc_get_order( $object->order_id ) )
 			return NULL;
