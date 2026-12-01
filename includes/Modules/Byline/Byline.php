@@ -547,7 +547,13 @@ class Byline extends gEditorial\Module
 	public function termrelations_supported( array $fields, string $taxonomy, ?string $context, false|string $posttype ): array
 	{
 		if ( $this->taxonomy_supported( $taxonomy ) )
-			return array_merge( $fields, $this->_get_supported_fields( $context, $posttype ) );
+			return array_merge(
+				[
+					Services\TermRelations::FIELD_ORDER => NULL,
+				],
+				$fields,
+				$this->_get_supported_fields( $context, $posttype ),
+			);
 
 		return $fields;
 	}

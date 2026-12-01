@@ -358,7 +358,7 @@ class TermRelations extends gEditorial\Service
 	{
 		// @hook: `geditorial_termrelations_supported`
 		return apply_filters( self::und( static::BASE, 'termrelations', 'supported' ), [
-			static::FIELD_ORDER     => NULL,
+			// `static::FIELD_ORDER     => NULL,`
 			// `static::FIELD_USERID    => NULL,`
 			// `static::FIELD_TIMESTAMP => NULL,`
 		], $taxonomy, $context, $posttype );
