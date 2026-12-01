@@ -176,8 +176,7 @@ trait PairedAssignment
 
 			gEditorial\Settings::wrapOpen( $this->key, $context, sprintf( $reports_template ?? '%s', WordPress\Post::title( $post ) ) );
 
-				// TODO
-				echo 'WTF?!';
+				echo gEditorial\Plugin::noinfo(); // TODO!
 
 			gEditorial\Settings::wrapClose( FALSE, $context );
 
@@ -317,5 +316,42 @@ trait PairedAssignment
 		] ), 'field-wrap -buttons' );
 
 		return TRUE;
+	}
+
+	// NOTE: do check for access before invoke
+	private function paired_assignment__header_button(
+		mixed   $post     = NULL,
+		?string $target   = NULL,
+		?string $context  = NULL,
+		?int    $priority = NULL,
+	): false|string {
+
+		$context ??= 'assignment';
+		$target  ??= 'summaryreport';
+
+		if ( ! $post = WordPress\Post::get( $post ) )
+			return FALSE;
+
+		$button = Services\HeaderButtons::register( $this->key, [
+			'text'     => $this->strings_metabox_button_via_posttype( $post->post_type, 'reports', NULL, $post ),
+			'title'    => $this->strings_metabox_title_via_posttype( $post->post_type, 'reports', NULL, $post ),
+			'link'     => $this->framepage_get_mainlink_url( $post->ID, $target, $context ),
+			'icon'     => $this->module->icon,
+			'compact'  => $this->is_thrift_mode(),
+			'priority' => $priority ?? 79,
+			'newtab'   => TRUE,
+			'class'    => 'do-colorbox-iframe',
+			'data'     => [
+				'module'     => $this->key,
+				'linked'     => $post->ID,
+				'target'     => $target,
+				'max-width'  => '800',
+				// 'max-height' => '310',
+			],
+		] );
+
+		gEditorial\Scripts::enqueueColorBox();
+
+		return $button;
 	}
 }

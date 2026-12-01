@@ -378,6 +378,9 @@ class Venue extends gEditorial\Module
 					$this->pairedmetabox__hook_informedbox( $screen );
 				}
 
+				if ( $this->role_can( 'reports' ) )
+					$this->paired_assignment__header_button();
+
 			} else if ( 'edit' === $screen->base ) {
 
 				$this->_hook_paired_store_metabox( $screen->post_type );
