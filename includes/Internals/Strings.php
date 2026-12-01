@@ -126,6 +126,57 @@ trait Strings
 			: $html;
 	}
 
+	protected function strings_metabox_button_via_posttype(
+		string       $posttype_or_constant,
+		?string      $context = 'default',
+		?string      $default = NULL,
+		mixed        $post    = NULL,
+		false|string $prop    = 'button',
+		false|string $group   = 'metabox',
+	): string {
+
+		if ( is_null( $default ) ) {
+
+			switch ( $context ) {
+
+				case 'heading':
+
+					/* translators: `{{post_title}}`: current post title, `{{singular_name}}`: post-type singular name, `{{module_title}}`: current module title */
+					$default = _x( '{{module_title}}', 'Internal: Strings: MetaBox via Posttype: `heading_button`', 'geditorial-admin' );
+					break;
+
+				case 'reports':
+
+					/* translators: `{{post_title}}`: current post title, `{{singular_name}}`: post-type singular name, `{{module_title}}`: current module title */
+					$default = _x( '{{module_title}} Report', 'Internal: Strings: MetaBox via Posttype: `reports_button`', 'geditorial-admin' );
+					break;
+
+				default:
+
+					/* translators: `{{post_title}}`: current post title, `{{singular_name}}`: post-type singular name, `{{module_title}}`: current module title */
+					$default = _x( 'About &ldquo;{{singular_name}}&rdquo;', 'Internal: Strings: MetaBox via Posttype: `default_button`', 'geditorial-admin' );
+			}
+		}
+
+		$string = $this->get_string(
+			self::und( $context, $prop ),
+			$posttype_or_constant,
+			$group,
+			$default,
+		);
+
+		if ( Core\Text::has( $string, '{{' ) )
+			$string = Core\Text::replaceTokens( $string, [
+				'post_title'    => WordPress\Post::title( $post ) ?: gEditorial\Plugin::untitled( FALSE ),
+				'singular_name' => Services\CustomPostType::getLabel( $this->constant( $posttype_or_constant, $posttype_or_constant ), 'singular_name' ),
+				'module_title'  => $this->module->title ?? '',
+			] );
+
+		return WordPress\IsIt::blockEditor()
+			? Core\Coding::entityDecode( $string )
+			: $string;
+	}
+
 	protected function strings_metabox_title_via_posttype(
 		string       $posttype_or_constant,
 		?string      $context = 'default',
@@ -138,6 +189,18 @@ trait Strings
 		if ( is_null( $default ) ) {
 
 			switch ( $context ) {
+
+				case 'heading':
+
+					/* translators: `%1$s`: current post title, `%2$s`: post-type singular name, `%3$s`: current module title */
+					$default = _x( '%3$s for %1$s', 'Internal: Strings: MetaBox via Posttype: `heading_title`', 'geditorial-admin' );
+					break;
+
+				case 'reports':
+
+					/* translators: `%1$s`: current post title, `%2$s`: post-type singular name, `%3$s`: current module title */
+					$default = _x( '%3$s Report for %1$s', 'Internal: Strings: MetaBox via Posttype: `reports_title`', 'geditorial-admin' );
+					break;
 
 				case 'supportedbox':
 
@@ -191,6 +254,7 @@ trait Strings
 			$this->get_string( self::und( $context, $prop ), $posttype_or_constant, $group, $default ),
 			WordPress\Post::title( $post ) ?: gEditorial\Plugin::untitled( FALSE ),
 			Services\CustomPostType::getLabel( $this->constant( $posttype_or_constant, $posttype_or_constant ), 'singular_name' ),
+			$this->module->title ?? '',
 		);
 
 		return WordPress\IsIt::blockEditor()

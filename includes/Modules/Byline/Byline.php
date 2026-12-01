@@ -133,9 +133,6 @@ class Byline extends gEditorial\Module
 			'mainbutton_title' => _x( 'By-line of %2$s', 'Button Title', 'geditorial-byline' ),
 			/* translators: `%1$s`: icon markup, `%2$s`: post-type singular name */
 			'mainbutton_text'  => _x( '%1$s Manage %2$s By-line', 'Button Text', 'geditorial-byline' ),
-
-			/* translators: `%1$s`: current post title, `%2$s`: post-type singular name */
-			'heading_title' => _x( 'Byline Report for %1$s', 'Button Title', 'geditorial-byline' ),
 		];
 
 		return $strings;
@@ -835,7 +832,7 @@ class Byline extends gEditorial\Module
 			return FALSE;
 
 		$button = Services\HeaderButtons::register( $this->key, [
-			'text'     => _x( 'Byline Report', 'Header Button', 'geditorial-byline' ),
+			'text'     => $this->strings_metabox_button_via_posttype( $post->post_type, 'heading', NULL, $post ),
 			'title'    => $this->strings_metabox_title_via_posttype( $post->post_type, 'heading', NULL, $post ),
 			'link'     => $this->framepage_get_mainlink_url( $post->ID, $target ?? 'summaryreport', 'overview' ),
 			'icon'     => $this->module->icon,

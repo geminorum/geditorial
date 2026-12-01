@@ -62,18 +62,6 @@ class DeadDrops extends gEditorial\Module
 		];
 	}
 
-	protected function get_global_strings(): array
-	{
-		$strings = [
-			'metabox' => [
-				/* translators: `%1$s`: current post title, `%2$s`: post-type singular name */
-				'heading_title' => _x( 'Dead Drop for %1$s', 'Button Title', 'geditorial-dead-drops' ),
-			],
-		];
-
-		return $strings;
-	}
-
 	public function init(): void
 	{
 		parent::init();
@@ -278,7 +266,7 @@ class DeadDrops extends gEditorial\Module
 			return FALSE;
 
 		$button = Services\HeaderButtons::register( $this->key, [
-			'text'     => _x( 'Dead Drop', 'Header Button', 'geditorial-dead-drops' ),
+			'text'     => $this->strings_metabox_button_via_posttype( $post->post_type, 'heading', NULL, $post ),
 			'title'    => $this->strings_metabox_title_via_posttype( $post->post_type, 'heading', NULL, $post ),
 			'link'     => $link,
 			'icon'     => $this->module->icon,

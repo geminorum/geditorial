@@ -166,9 +166,6 @@ class Venue extends gEditorial\Module
 			'mainbutton_title' => _x( 'Locations of %2$s', 'Button Title', 'geditorial-venue' ),
 			/* translators: `%1$s`: icon markup, `%2$s`: post-type singular name */
 			'mainbutton_text'  => _x( '%1$s Manage %2$s Places', 'Button Text', 'geditorial-venue' ),
-
-			/* translators: `%1$s`: current post title, `%2$s`: post-type singular name */
-			'heading_title' => _x( 'Location Report for %1$s', 'Button Title', 'geditorial-venue' ),
 		];
 
 		return $strings;
