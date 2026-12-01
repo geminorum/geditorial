@@ -151,7 +151,7 @@ class Helper extends WordPress\Main
 		if ( ! $verbose )
 			return $html;
 
-		echo $verbose;
+		echo $html;
 		return TRUE;
 	}
 

@@ -61,7 +61,7 @@ class Revisions extends gEditorial\Module
 					'description' => sprintf(
 						/* translators: `%s`: code placeholder */
 						_x( 'The maximum number of revisions to save for each post. %s for every revision.', 'Setting Description', 'geditorial-revisions' ),
-						Core\HTML::code( '-1' )
+						Core\HTML::code( '-1' ),
 					),
 					'default'     => '-1',
 					'min_attr'    => '-1',
@@ -177,7 +177,7 @@ class Revisions extends gEditorial\Module
 					$title = sprintf(
 						/* translators: `%s`: revisions count */
 						_nx( '%s Revision', '%s Revisions', $count, 'Row', 'geditorial-revisions' ),
-						Core\Number::format( $count )
+						Core\Number::format( $count ),
 					);
 
 					if ( WordPress\Post::can( $last, 'edit_post' ) )
@@ -193,7 +193,7 @@ class Revisions extends gEditorial\Module
 					gEditorial\Helper::getAuthorsEditRow(
 						array_unique( Core\Arraay::pluck( $revisions, 'post_author' ) ),
 						$post->post_type,
-						' <span class="-authors">(', ')</span>'
+						' <span class="-authors">(', ')</span>',
 					);
 
 				echo $after;

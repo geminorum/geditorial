@@ -659,8 +659,12 @@ class Module extends WordPress\Module
 		return TRUE;
 	}
 
-	protected function log( string $level, string $message = '', mixed $contextual_data = NULL ): false
-	{
+	protected function log(
+		string $level,
+		string $message         = '',
+		mixed  $contextual_data = NULL,
+	): false {
+
 		return Helper::log( $message, $this->classs(), $level, $contextual_data );
 	}
 
@@ -695,19 +699,19 @@ class Module extends WordPress\Module
 		return $this->process_disabled[( $context ?? 'import' )] = FALSE;
 	}
 
-	public function is_thrift_mode(): bool|string
+	public function is_thrift_mode(): bool
 	{
 		if ( self::const( 'GEDITORIAL_THRIFT_MODE' ) )
 			return TRUE;
 
-		return $this->get_setting( 'thrift_mode', FALSE );
+		return (bool) $this->get_setting( 'thrift_mode', FALSE );
 	}
 
-	public function is_debug_mode(): bool|string
+	public function is_debug_mode(): bool
 	{
 		if ( self::const( 'GEDITORIAL_DEBUG_MODE' ) )
 			return TRUE;
 
-		return $this->get_setting( 'debug_mode', FALSE );
+		return (bool) $this->get_setting( 'debug_mode', FALSE );
 	}
 }

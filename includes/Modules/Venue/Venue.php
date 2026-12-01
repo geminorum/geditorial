@@ -60,6 +60,8 @@ class Venue extends gEditorial\Module
 
 	protected function get_global_settings(): array
 	{
+		$roles = $this->get_settings_default_roles();
+
 		return [
 			'_general' => [
 				'assignment_dock',
@@ -80,7 +82,10 @@ class Venue extends gEditorial\Module
 				'contents_viewable',
 				'paired_manage_restricted',
 				'custom_captype',
-				'paired_roles',
+				'reports_roles' => [ NULL, $roles ],
+				'imports_roles' => [ NULL, $roles ],
+				'tools_roles'   => [ NULL, $roles ],
+				'paired_roles'  => [ NULL, $roles ],
 			],
 			'_editlist' => [
 				'admin_ordering',
@@ -416,7 +421,7 @@ class Venue extends gEditorial\Module
 
 	public function admin_menu(): void
 	{
-		if ( $this->get_setting( 'assignment_dock' ) && $this->role_can( 'paired' ) )
+		if ( $this->get_setting( 'assignment_dock' ) && $this->role_can( [ 'paired', 'reports' ] ) )
 			$this->_hook_submenu_adminpage( 'assignment', 'exist' );
 	}
 
@@ -470,9 +475,18 @@ class Venue extends gEditorial\Module
 		return $html;
 	}
 
+	public function cuc( ?string $context = NULL, string $fallback_capability = '' ): bool
+	{
+		return $this->_override_module_cuc( $context, $fallback_capability, [
+			'reports',
+			'tools',
+			'imports',
+		] );
+	}
+
 	protected function _render_supportedbox_content( ?object $object, false|array $box, ?string $context = NULL, ?object $screen = NULL ): void
 	{
-		$this->paired_assignment__render_supportedbox_content( 'assignment', $object, $box, $context, $screen );
+		$this->paired_assignment__render_metabox( $object, $box );
 	}
 
 	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed

@@ -271,7 +271,7 @@ class Attachments extends gEditorial\Module
 			'text' => sprintf(
 				/* translators: `%s`: parent post title */
 				_x( 'Add Media File for &#8220;%s&#8221;', 'Header Button', 'geditorial-attachments' ),
-				WordPress\Post::title( $post )
+				WordPress\Post::title( $post ),
 			),
 		] );
 	}

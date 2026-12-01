@@ -276,15 +276,15 @@ trait PairedAssignment
 		);
 	}
 
-	protected function paired_assignment__render_supportedbox_content(
-		string      $linked_context,
+	protected function paired_assignment__render_metabox(
 		?object     $object,
 		array|false $box,
 		?string     $context = NULL,
-		?object     $screen  = NULL,
+		?string     $target  = NULL,
 	): bool {
 
 		$context ??= 'assignment';
+		$target  ??= 'mainapp';
 
 		if ( ! $paired = $this->paired_get_constants() )
 			return FALSE;
@@ -308,9 +308,9 @@ trait PairedAssignment
 		}
 
 		echo Core\HTML::wrap( $this->framepage_get_mainlink_for_post( $object, [
-			'link_context' => $linked_context,
+			'link_context' => $context,
 			'context'      => 'mainbutton',
-			'target'       => 'mainapp', // OR: `summaryreport`
+			'target'       => $target,
 			'maxwidth'     => '800px',
 			'refresh'      => sprintf( 'terms_rendered.%s.ordered', get_taxonomy( $this->constant( $paired[1] ) )->rest_base ),
 		] ), 'field-wrap -buttons' );

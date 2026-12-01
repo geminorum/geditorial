@@ -878,7 +878,7 @@ class Identified extends gEditorial\Module
 						/* translators: `%1$s`: add new label, `%2$s`: identifier code */
 						_x( '%1$s with %2$s', 'Header Button', 'geditorial-identified' ),
 						Services\CustomPostType::getLabel( $posttype, 'add_new' ),
-						Core\HTML::code( $sanitized )
+						Core\HTML::code( $sanitized ),
 					),
 
 					'hide_in_search' => FALSE,

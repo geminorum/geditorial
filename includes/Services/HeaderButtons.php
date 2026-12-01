@@ -73,7 +73,7 @@ class HeaderButtons extends gEditorial\Service
 				continue;
 
 			if ( ! empty( $button['icon'] ) ) {
-				if ( ! empty( $button['compact'] ) ) {
+				if ( empty( $button['compact'] ) ) {
 
 					$button['text'] = sprintf(
 						// NOTE: better not to have space between icon and text
@@ -104,10 +104,11 @@ class HeaderButtons extends gEditorial\Service
 					'class'  => Core\HTML::attrClass(
 						'-header-button'   ,  // WTF: should not use `.button`!
 						'page-title-action',  // WP core class
-						$button['class']
 						empty( $button['icon'] ) ? '' : ( empty( $button['compact'] ) ? '-has-icon' : '-only-icon' ),
+						empty( $button['compact'] ) ? '' : '-compact-mode',
+						$button['class'],
 					),
-				], trim( $button['text'] ) );
+				], Core\Text::trim( $button['text'] ) );
 		}
 
 		gEditorial\Scripts::enqueue( self::dot( 'admin', 'headerbuttons', 'all' ) );

@@ -638,8 +638,8 @@ trait CorePostTypes
 		return Services\HeaderButtons::register( 'posttype_overview', [
 			'text'     => _x( 'Uploads', 'Internal: CorePostTypes: Header Button', 'geditorial-admin' ),
 			'icon'     => 'admin-media',
-			'class'    => 'insert-media add_media', // needed for media library evoc
 			'compact'  => $this->is_thrift_mode(),
+			'class'    => 'insert-media add_media', // needed for media library evoke
 			'priority' => 5,
 		] );
 	}
