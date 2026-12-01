@@ -288,8 +288,7 @@ class Banking extends gEditorial\Module
 
 	public function render_overview_adminpage(): bool
 	{
-		return $this->subcontent_do_render_iframe_content(
-			'overview',
+		return $this->subcontent__do_render_overview(
 			/* translators: `%s`: post title */
 			_x( 'Bank Grid for %s', 'Page Title', 'geditorial-banking' ),
 			/* translators: `%s`: post title */

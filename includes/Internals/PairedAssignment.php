@@ -141,13 +141,15 @@ trait PairedAssignment
 	}
 
 	protected function paired_assignment__do_render_iframe_content(
-		?string $context          = NULL,
 		?string $assign_template  = NULL,
 		?string $reports_template = NULL,
+		?string $context          = NULL,
+		?string $target           = NULL,
 		?string $custom_app       = NULL,
 	): bool {
 
 		$context ??= 'assignment';
+		$target  ??= 'mainapp';
 
 		if ( ! $post = self::req( 'linked' ) )
 			return gEditorial\Info::renderNoPostsAvailable();
@@ -155,26 +157,28 @@ trait PairedAssignment
 		if ( ! $post = WordPress\Post::get( $post ) )
 			return gEditorial\Info::renderNoPostsAvailable();
 
-		$target = self::req( 'target', 'mainapp' );
+		$current_target = self::req( 'target', $target );
 
-		if ( $this->role_can_post( $post, 'paired' ) && 'mainapp' === $target ) {
+		if ( 'mainapp' === $current_target
+			&& $this->role_can_post( $post, 'paired' ) ) {
 
 			/* translators: `%s`: post title */
-			$assign_template = _x( 'Assignment Dock for %s', 'Internal: PairedAssignment: Page Title', 'geditorial-admin' );
+			$assign_template ??= _x( 'Assignment Dock for %s', 'Internal: PairedAssignment: Page Title', 'geditorial-admin' );
 
-			gEditorial\Settings::wrapOpen( $this->key, $context, sprintf( $assign_template ?? '%s', WordPress\Post::title( $post ) ) );
+			gEditorial\Settings::wrapOpen( $this->key, $context, sprintf( $assign_template ?: '%s', WordPress\Post::title( $post ) ) );
 
 				gEditorial\Scripts::renderAppMounter( $custom_app ?? ( defined( 'self::APP_NAME' ) ? constant( 'self::APP_NAME' ) : 'assignment-dock' ), $this->key );
 				gEditorial\Scripts::noScriptMessage();
 
 			gEditorial\Settings::wrapClose( FALSE, $context );
 
-		} else if ( $this->role_can_post( $post, 'reports' ) && 'summaryreport' === $target ) {
+		} else if ( 'summaryreport' === $current_target
+			&& $this->role_can_post( $post, 'reports' ) ) {
 
 			/* translators: `%s`: post title */
-			$reports_template = _x( 'Assignment Overview for %s', 'Internal: PairedAssignment: Page Title', 'geditorial-admin' );
+			$reports_template ??= _x( 'Assignment Overview for %s', 'Internal: PairedAssignment: Page Title', 'geditorial-admin' );
 
-			gEditorial\Settings::wrapOpen( $this->key, $context, sprintf( $reports_template ?? '%s', WordPress\Post::title( $post ) ) );
+			gEditorial\Settings::wrapOpen( $this->key, $context, sprintf( $reports_template ?: '%s', WordPress\Post::title( $post ) ) );
 
 				echo gEditorial\Plugin::noinfo(); // TODO!
 
@@ -241,7 +245,10 @@ trait PairedAssignment
 			return $fields;
 
 		if ( $this->constant( $paired[1] ) === $taxonomy )
-			return array_merge( $fields, $this->paired_assignment_get_supported_fields( $context, $posttype ) );
+			return array_merge(
+				$fields,
+				$this->paired_assignment_get_supported_fields( $context, $posttype ),
+			);
 
 		return $fields;
 	}

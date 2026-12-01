@@ -838,12 +838,16 @@ trait SubContents
 		return $list;
 	}
 
-	protected function subcontent_do_render_iframe_content(
-		?string $context = NULL,
-		?string $assign_template = NULL,
+	protected function subcontent__do_render_overview(
+		?string $assign_template  = NULL,
 		?string $reports_template = NULL,
-		?string $custom_app = NULL
+		?string $context          = NULL,
+		?string $target           = NULL,
+		?string $custom_app       = NULL,
 	): bool {
+
+		$context ??= 'overview';
+		$target  ??= 'mainapp';
 
 		if ( ! $post = self::req( 'linked' ) )
 			return gEditorial\Info::renderNoPostsAvailable();

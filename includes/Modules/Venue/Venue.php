@@ -434,7 +434,6 @@ class Venue extends gEditorial\Module
 	public function render_assignment_adminpage(): bool
 	{
 		return $this->paired_assignment__do_render_iframe_content(
-			'assignment',
 			/* translators: `%s`: post title */
 			_x( 'Location Dock for %s', 'Page Title', 'geditorial-venue' ),
 			/* translators: `%s`: post title */
@@ -475,20 +474,6 @@ class Venue extends gEditorial\Module
 		return $html;
 	}
 
-	public function cuc( ?string $context = NULL, string $fallback_capability = '' ): bool
-	{
-		return $this->_override_module_cuc( $context, $fallback_capability, [
-			'reports',
-			'tools',
-			'imports',
-		] );
-	}
-
-	protected function _render_supportedbox_content( ?object $object, false|array $box, ?string $context = NULL, ?object $screen = NULL ): void
-	{
-		$this->paired_assignment__render_metabox( $object, $box );
-	}
-
 	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
 	{
 		return gEditorial\ShortCode::listPosts( 'paired',
@@ -503,6 +488,20 @@ class Venue extends gEditorial\Module
 			$this->constant( 'main_shortcode', $tag ),
 			$this->key,
 		);
+	}
+
+	protected function _render_supportedbox_content( ?object $object, false|array $box, ?string $context = NULL, ?object $screen = NULL ): void
+	{
+		$this->paired_assignment__render_metabox( $object, $box );
+	}
+
+	public function cuc( ?string $context = NULL, string $fallback_capability = '' ): bool
+	{
+		return $this->_override_module_cuc( $context, $fallback_capability, [
+			'reports',
+			'tools',
+			'imports',
+		] );
 	}
 
 	public function tools_settings( string $sub ): void
