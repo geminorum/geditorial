@@ -1068,6 +1068,7 @@ trait CoreTaxonomies
 			'text'     => Services\CustomTaxonomy::getLabel( $taxonomy, 'extended_label' ),
 			'title'    => Services\CustomTaxonomy::getLabel( $taxonomy, 'manage_description' ),
 			'icon'     => Services\Icons::taxonomyMarkup( $taxonomy, NULL, TRUE ),
+			'compact'  => $this->is_thrift_mode(),
 			'link'     => $edit,
 			'priority' => $priority ?? 12,
 		] );
@@ -1102,6 +1103,7 @@ trait CoreTaxonomies
 			'text'     => WordPress\Term::title( $term ),
 			'title'    => Services\CustomTaxonomy::getLabel( $object, 'edit_item' ),
 			'icon'     => Services\Icons::taxonomyMarkup( $object, NULL, TRUE ),
+			'compact'  => $this->is_thrift_mode(),
 			'link'     => $edit,
 			'priority' => $priority ?? 99,
 		] );
@@ -1119,6 +1121,7 @@ trait CoreTaxonomies
 			'text'     => Services\CustomTaxonomy::getLabel( $taxonomy, 'template_name' ),
 			'title'    => Services\CustomTaxonomy::getLabel( $taxonomy, 'archives_description' ),
 			'icon'     => 'archive',
+			'compact'  => $this->is_thrift_mode(),
 			'link'     => $edit,
 			'priority' => $priority ?? 99,
 		] );

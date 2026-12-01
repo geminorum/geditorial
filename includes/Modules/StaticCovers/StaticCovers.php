@@ -1056,6 +1056,7 @@ class StaticCovers extends gEditorial\Module
 
 		return Services\HeaderButtons::register( $handle ?? $this->key, [
 			'html'     => $link,
+			'compact'  => $this->is_thrift_mode(),
 			'priority' => -9,
 		] );
 	}
@@ -1080,6 +1081,7 @@ class StaticCovers extends gEditorial\Module
 
 		return Services\HeaderButtons::register( $handle ?? $this->key, [
 			'html'     => $link,
+			'compact'  => $this->is_thrift_mode(),
 			'priority' => -9,
 		] );
 	}
@@ -1104,6 +1106,7 @@ class StaticCovers extends gEditorial\Module
 
 		return Services\HeaderButtons::register( $handle ?? $this->key, [
 			'html'     => $link,
+			'compact'  => $this->is_thrift_mode(),
 			'priority' => -9,
 		] );
 	}

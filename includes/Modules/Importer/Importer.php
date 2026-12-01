@@ -146,6 +146,7 @@ class Importer extends gEditorial\Module
 				'text'      => Services\CustomPostType::getLabel( $screen->post_type, 'import_items', FALSE, _x( 'Import', 'Button', 'geditorial-importer' ) ),
 				'link'      => $this->get_imports_page_url( NULL, [ 'posttype' => $screen->post_type ] ), // also `'attachment' => 12`
 				'icon'      => $this->module->icon,
+				'compact'  => $this->is_thrift_mode(),
 				'cap_check' => WordPress\PostType::cap( $screen->post_type, $this->capability_posttype ),
 			] );
 		}
@@ -159,6 +160,7 @@ class Importer extends gEditorial\Module
 
 					Services\HeaderButtons::register( $this->key, [
 						'html'     => $html,
+						'compact'  => $this->is_thrift_mode(),
 						'priority' => 99,
 					] );
 

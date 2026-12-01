@@ -296,6 +296,8 @@ trait ModuleLinks
 				$contexts['customs'] = _x( 'Customs', 'Internal: ModuleLinks: Header Button', 'geditorial-admin' );
 		}
 
+		$thrift_mode = $this->is_thrift_mode();
+
 		foreach ( $contexts as $context => $text ) {
 
 			if ( ! $this->cuc( $context, 'manage_options' ) )
@@ -307,6 +309,7 @@ trait ModuleLinks
 				'title'    => WordPress\Strings::makeTitleAttribute( $this->module->title, $this->module->desc ),
 				'icon'     => $this->modulelinks__get_context_icon( $context, FALSE ),
 				'class'    => '-link-to-'.$context,
+				'compact'  => $thrift_mode,
 				'priority' => 20,
 			] );
 		}

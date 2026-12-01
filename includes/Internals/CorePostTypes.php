@@ -639,6 +639,7 @@ trait CorePostTypes
 			'text'     => _x( 'Uploads', 'Internal: CorePostTypes: Header Button', 'geditorial-admin' ),
 			'icon'     => 'admin-media',
 			'class'    => 'insert-media add_media', // needed for media library evoc
+			'compact'  => $this->is_thrift_mode(),
 			'priority' => 5,
 		] );
 	}

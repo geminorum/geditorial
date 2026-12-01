@@ -97,6 +97,7 @@ class Tabloid extends gEditorial\Module
 
 						Services\HeaderButtons::register( $this->key, [
 							'html'     => $html,
+							'compact'  => $this->is_thrift_mode(),
 							'priority' => -99,
 						] );
 
@@ -122,6 +123,7 @@ class Tabloid extends gEditorial\Module
 
 						Services\HeaderButtons::register( $this->key, [
 							'html'     => $html,
+							'compact'  => $this->is_thrift_mode(),
 							'priority' => -9,
 						] );
 

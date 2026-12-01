@@ -357,6 +357,7 @@ class NationalLibrary extends gEditorial\Module
 						'text'     => _x( 'National Library', 'Button Text', 'geditorial-national-library' ),
 						'title'    => _x( 'Book Page on Opac.Nali.ir', 'Button Title Attr', 'geditorial-national-library' ),
 						'link'     => ModuleHelper::linkBib( $data['biblio'], FALSE ),
+						'compact'  => $this->is_thrift_mode(),
 						'newtab'   => TRUE,
 						'priority' => 80,
 					] );
@@ -366,6 +367,7 @@ class NationalLibrary extends gEditorial\Module
 						'text'     => _x( 'National Library', 'Button Text', 'geditorial-national-library' ),
 						'title'    => _x( 'Book Page on Opac.Nali.ir', 'Button Title Attr', 'geditorial-national-library' ),
 						'link'     => ModuleHelper::linkISBN( $data['isbn'], FALSE ),
+						'compact'  => $this->is_thrift_mode(),
 						'newtab'   => TRUE,
 						'priority' => 85,
 					] );
@@ -428,6 +430,7 @@ class NationalLibrary extends gEditorial\Module
 						'text'     => _x( 'National Library', 'Button Text', 'geditorial-national-library' ),
 						'title'    => _x( 'Book Page on Opac.Nali.ir', 'Button Title Attr', 'geditorial-national-library' ),
 						'link'     => ModuleHelper::linkBib( $this->cache[$posttype]['raw']['biblio'], FALSE ),
+						'compact'  => $this->is_thrift_mode(),
 						'newtab'   => TRUE,
 						'priority' => 80,
 					] );
@@ -437,6 +440,7 @@ class NationalLibrary extends gEditorial\Module
 						'text'     => _x( 'National Library', 'Button Text', 'geditorial-national-library' ),
 						'title'    => _x( 'Book Page on Opac.Nali.ir', 'Button Title Attr', 'geditorial-national-library' ),
 						'link'     => ModuleHelper::linkISBN( $this->cache[$posttype]['raw']['isbn'], FALSE ),
+						'compact'  => $this->is_thrift_mode(),
 						'newtab'   => TRUE,
 						'priority' => 85,
 					] );

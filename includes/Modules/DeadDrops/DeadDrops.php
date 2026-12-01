@@ -282,6 +282,7 @@ class DeadDrops extends gEditorial\Module
 			'title'    => $this->strings_metabox_title_via_posttype( $post->post_type, 'heading', NULL, $post ),
 			'link'     => $link,
 			'icon'     => $this->module->icon,
+			'compact'  => $this->is_thrift_mode(),
 			'priority' => 99,
 			'newtab'   => TRUE,
 			'class'    => 'do-colorbox-iframe',

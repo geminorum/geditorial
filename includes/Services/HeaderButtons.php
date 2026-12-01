@@ -44,6 +44,7 @@ class HeaderButtons extends gEditorial\Service
 			'cap_check'      => FALSE,   // bool or cap
 			'hide_in_search' => TRUE,
 			'newtab'         => FALSE,
+			'compact'        => NULL,    // displays icon only
 		], $arguments );
 
 		return $name;
@@ -71,13 +72,24 @@ class HeaderButtons extends gEditorial\Service
 			if ( ! empty( $button['cap_check'] ) && ! WordPress\User::cuc( $button['cap_check'] ) )
 				continue;
 
-			if ( ! empty( $button['icon'] ) )
-				$button['text'] = sprintf(
-					// NOTE: better not to have space between icon and text
-					'%s<span class="-text">%s</span>',
-					Icons::get( $button['icon'] ),
-					$button['text']
-				);
+			if ( ! empty( $button['icon'] ) ) {
+				if ( ! empty( $button['compact'] ) ) {
+
+					$button['text'] = sprintf(
+						// NOTE: better not to have space between icon and text
+						'%s<span class="-text">%s</span>',
+						Icons::get( $button['icon'] ),
+						$button['text'],
+					);
+
+				} else {
+
+					if ( ! $button['title'] )
+						$button['title'] = WordPress\Strings::makeTitleAttribute( '', $button['text'] );
+
+					$button['text'] = Icons::get( $button['icon'] );
+				}
+			}
 
 			if ( ! empty( $button['html'] ) )
 				$args['buttons'][] = $button['html'];
@@ -92,8 +104,8 @@ class HeaderButtons extends gEditorial\Service
 					'class'  => Core\HTML::attrClass(
 						'-header-button'   ,  // WTF: should not use `.button`!
 						'page-title-action',  // WP core class
-						empty( $button['icon'] ) ? '' : '-has-icon',
 						$button['class']
+						empty( $button['icon'] ) ? '' : ( empty( $button['compact'] ) ? '-has-icon' : '-only-icon' ),
 					),
 				], trim( $button['text'] ) );
 		}
