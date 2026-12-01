@@ -47,6 +47,7 @@ trait FramePage
 			'title'        => NULL,
 			'text'         => NULL,
 			'icon'         => NULL,
+			'compact'      => $this->is_thrift_mode(),
 			'before'       => '',
 			'after'        => '',
 			'extra'        => [],
@@ -75,8 +76,18 @@ trait FramePage
 
 		if ( FALSE !== $args['icon'] ) {
 			$class[] = '-has-icon';
-			$text    = Services\Icons::prefixedMarkup( $text );
+			if ( ! $args['compact'] ) {
+				$text = Services\Icons::prefixedMarkup( $text );
+			} else {
+				if ( empty( $title ) )
+					$title = Core\Text::trim( Core\Text::stripPrefix( $text, [ '%1$s', '%s' ] ) );
+				$class[] = '-only-icon';
+				$text = '%1$s';
+			}
 		}
+
+		if ( $args['compact'] )
+			$class[] = '-compact-mode';
 
 		return $args['before'].Core\HTML::tag( 'a', [
 			'href'   => $link,
@@ -114,6 +125,7 @@ trait FramePage
 			'title'        => NULL,
 			'text'         => NULL,
 			'icon'         => NULL,
+			'compact'      => $this->is_thrift_mode(),
 			'before'       => '',
 			'after'        => '',
 			'extra'        => [],
@@ -142,8 +154,18 @@ trait FramePage
 
 		if ( FALSE !== $args['icon'] ) {
 			$class[] = '-has-icon';
-			$text    = Services\Icons::prefixedMarkup( $text );
+			if ( ! $args['compact'] ) {
+				$text = Services\Icons::prefixedMarkup( $text );
+			} else {
+				if ( empty( $title ) )
+					$title = Core\Text::trim( Core\Text::stripPrefix( $text, [ '%1$s', '%s' ] ) );
+				$class[] = '-only-icon';
+				$text = '%1$s';
+			}
 		}
+
+		if ( $args['compact'] )
+			$class[] = '-compact-mode';
 
 		return $args['before'].Core\HTML::tag( 'a', [
 			'href'   => $link,
