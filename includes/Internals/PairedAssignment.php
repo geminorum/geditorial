@@ -255,7 +255,23 @@ trait PairedAssignment
 
 	protected function paired_assignment_get_supported_fields( ?string $context, string $posttype ): array
 	{
-		return $this->filters( 'paired_supported_fields',
+		$fields = [];
+
+		if ( ! $constants = $this->paired_get_constants() )
+			return $fields;
+
+		if ( $constants[2] && $this->get_setting( 'subterms_support' )
+			&& ( $subterms = $this->paired_assignment__get_registered_subterms( $constants, $context, $posttype ) ) )
+			$fields['subterm'] = [
+				'title'   => $this->get_taxonomy_label( $constants[2], 'singular_name' ),
+				// `'desc'    => _x( 'Substitute relation to the post.', 'Paired Assignment: Field Description', 'geditorial-admin' ),`
+				'desc'    => $this->get_taxonomy_label( $constants[2], 'extended_label' ),
+				'type'    => 'string',
+				'default' => '',
+				'options' => $subterms,
+			];
+
+		$fields = array_merge( $fields,
 			[
 				'overwrite' => [
 					'title'   => _x( 'Overwrite', 'Paired Assignment: Field Title', 'geditorial-admin' ),
@@ -278,8 +294,30 @@ trait PairedAssignment
 					'default' => FALSE,
 				],
 			],
+		);
+
+		return $this->filters( 'paired_supported_fields',
+			$fields,
 			$context,
 			$posttype,
+		);
+	}
+
+	// TODO: use `Terms` module `posttypes` meta to filter by
+	private function paired_assignment__get_registered_subterms( ?array $constants = NULL, ?string $context = NULL, false|string $posttype = FALSE ): array
+	{
+		if ( ! $constants ??= $this->paired_get_constants() )
+			return [];
+
+		return $this->filters( 'registered_subterms',
+			Core\Arraay::pluck(
+				WordPress\Taxonomy::listTerms( $this->constant( $constants[2] ), 'all', [], FALSE ),
+				'name',
+				'slug',
+			),
+			$context,
+			$posttype,
+			$this->constant( $constants[2] ),
 		);
 	}
 
