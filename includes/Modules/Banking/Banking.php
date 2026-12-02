@@ -277,18 +277,18 @@ class Banking extends gEditorial\Module
 	public function admin_menu(): void
 	{
 		if ( $this->role_can( [ 'assign', 'reports' ] ) )
-			$this->_hook_submenu_adminpage( 'overview', 'exist' );
+			$this->_hook_submenu_adminpage( 'subcontent', 'exist' );
 	}
 
-	public function load_overview_adminpage(): void
+	public function load_subcontent_adminpage(): void
 	{
-		$this->_load_submenu_adminpage( 'overview' );
+		$this->_load_submenu_adminpage( 'subcontent' );
 		$this->subcontent_do_enqueue_app();
 	}
 
-	public function render_overview_adminpage(): bool
+	public function render_subcontent_adminpage(): bool
 	{
-		return $this->subcontent__do_render_overview(
+		return $this->subcontent__do_render_iframe(
 			/* translators: `%s`: post title */
 			_x( 'Bank Grid for %s', 'Page Title', 'geditorial-banking' ),
 			/* translators: `%s`: post title */

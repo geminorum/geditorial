@@ -838,7 +838,7 @@ trait SubContents
 		return $list;
 	}
 
-	protected function subcontent__do_render_overview(
+	protected function subcontent__do_render_iframe(
 		?string $assign_template  = NULL,
 		?string $reports_template = NULL,
 		?string $context          = NULL,
@@ -846,7 +846,7 @@ trait SubContents
 		?string $custom_app       = NULL,
 	): bool {
 
-		$context ??= 'overview';
+		$context ??= 'subcontent';
 		$target  ??= 'mainapp';
 
 		if ( ! $post = self::req( 'linked' ) )
@@ -979,7 +979,7 @@ trait SubContents
 
 			echo $this->framepage_get_mainlink_for_post( $post, [
 				'context'      => 'columnrow',
-				'link_context' => 'overview',
+				'link_context' => 'subcontent',
 				'text'         => $thrift ? '%1$s' : NULL,
 			] );
 
@@ -996,7 +996,7 @@ trait SubContents
 
 		return $this->framepage_get_mainlink_for_post( $post, [
 			'context'      => 'rowaction',
-			'link_context' => 'overview',
+			'link_context' => 'subcontent',
 		] );
 	}
 
@@ -1007,7 +1007,7 @@ trait SubContents
 		if ( $this->role_can_post( $post, 'assign' ) )
 			echo Core\HTML::wrap( $this->framepage_get_mainlink_for_post( $post, [
 				'context'      => 'mainbutton',
-				'link_context' => 'overview',
+				'link_context' => 'subcontent',
 				'target'       => 'grid',
 				'route'        => $this->restapi_get_route( 'markup', $post->ID ),
 				'pot'          => '#'.$this->classs( 'data-grid' ),
