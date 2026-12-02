@@ -54,7 +54,7 @@ trait PairedAssignment
 			$html.= '<ol>';
 
 			$before = $this->wrap_open_row( $taxonomy->name, '-paired-row' );
-			// $before.= $this->get_column_icon( FALSE, NULL, NULL, $paired[1] );
+			// `$before.= $this->get_column_icon( FALSE, NULL, NULL, $paired[1] );`
 			$after  = '</li>';
 
 			foreach ( $items as $item )
@@ -345,15 +345,15 @@ trait PairedAssignment
 		$context ??= 'assignment';
 		$target  ??= 'mainapp';
 
-		if ( ! $paired = $this->paired_get_constants() )
+		if ( ! $constants = $this->paired_get_constants() )
 			return FALSE;
 
 		if ( $items = $this->paired_all_connected_from( $object, $context ) ) {
 
 			echo $this->wrap_open( 'field-wrap -list', TRUE, $this->classs( 'rendered' ) ).'<ol>';
 
-			$before = $this->wrap_open_row( $this->constant( $paired[1] ), '-paired-row' );
-			// $before.= $this->get_column_icon( FALSE, NULL, NULL, $paired[1] );
+			$before = $this->wrap_open_row( $this->constant( $constants[1] ), '-paired-row' );
+			// $before.= $this->get_column_icon( FALSE, NULL, NULL, $constants[1] );
 			$after  = '</li>';
 
 			foreach ( $items as $item )
@@ -371,7 +371,8 @@ trait PairedAssignment
 			'context'      => 'mainbutton',
 			'target'       => $target,
 			'maxwidth'     => '800px',
-			'refresh'      => sprintf( 'terms_rendered.%s.ordered', get_taxonomy( $this->constant( $paired[1] ) )->rest_base ),
+			'refresh'      => sprintf( 'terms_rendered.%s.ordered', get_taxonomy( $this->constant( $constants[1] ) )->rest_base ),
+			'compact'      => FALSE,
 		] ), 'field-wrap -buttons' );
 
 		return TRUE;

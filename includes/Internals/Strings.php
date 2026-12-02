@@ -118,7 +118,7 @@ trait Strings
 		$html = sprintf(
 			$this->get_string( self::und( $context, $prop ), $posttype_or_constant, 'metabox', $default ),
 			WordPress\Post::title( $post ) ?: gEditorial\Plugin::untitled( FALSE ),
-			Services\CustomPostType::getLabel( $this->constant( $posttype_or_constant, $posttype_or_constant ), 'singular_name' ),
+			Services\CustomPostType::getLabel( $this->constant( $posttype_or_constant, $posttype_or_constant ), 'singular_name' ) ?: '',
 		);
 
 		return WordPress\IsIt::blockEditor()
@@ -168,7 +168,7 @@ trait Strings
 		if ( Core\Text::has( $string, '{{' ) )
 			$string = Core\Text::replaceTokens( $string, [
 				'post_title'    => WordPress\Post::title( $post ) ?: gEditorial\Plugin::untitled( FALSE ),
-				'singular_name' => Services\CustomPostType::getLabel( $this->constant( $posttype_or_constant, $posttype_or_constant ), 'singular_name' ),
+				'singular_name' => Services\CustomPostType::getLabel( $this->constant( $posttype_or_constant, $posttype_or_constant ), 'singular_name' ) ?: '',
 				'module_title'  => $this->module->title ?? '',
 			] );
 

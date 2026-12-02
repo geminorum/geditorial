@@ -73,6 +73,7 @@ class HeaderButtons extends gEditorial\Service
 				continue;
 
 			if ( ! empty( $button['icon'] ) ) {
+
 				if ( empty( $button['compact'] ) ) {
 
 					$button['text'] = sprintf(
@@ -84,8 +85,10 @@ class HeaderButtons extends gEditorial\Service
 
 				} else {
 
-					if ( ! $button['title'] )
-						$button['title'] = WordPress\Strings::makeTitleAttribute( '', $button['text'] );
+					$button['title'] = Core\Text::glued( [
+						WordPress\Strings::makeTitleAttribute( '', $button['text'] ),
+						$button['title'],
+					], ': ' );
 
 					$button['text'] = Icons::get( $button['icon'] );
 				}

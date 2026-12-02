@@ -540,7 +540,7 @@ class Phonebook extends gEditorial\Module
 			case 'mobile_number':
 			case 'phone_number':
 
-				// NOTE: provides `phone` from the first row of sub-content data, if availabale!
+				// NOTE: provides `phone` from the first row of sub-content data, if available!
 				if ( $data = $this->subcontent_get_first_row_field( $post, 'phone', $context ) )
 					return Core\Phone::prep( $data, $field_args, $context );
 
@@ -549,7 +549,7 @@ class Phonebook extends gEditorial\Module
 			case 'home_address':
 			case 'postal_address':
 
-				// NOTE: provides `address` from the first row of sub-content data, if availabale!
+				// NOTE: provides `address` from the first row of sub-content data, if available!
 				if ( $data = $this->subcontent_get_first_row_field( $post, 'address', $context ) )
 					return Services\Locations::prepAddress( $data, $context, $data );
 

@@ -1030,6 +1030,7 @@ trait SubContents
 				'route'        => $this->restapi_get_route( 'markup', $post->ID ),
 				'pot'          => '#'.$this->classs( 'data-grid' ),
 				'refresh'      => 'html',
+				'compact'      => FALSE,
 			] ), 'field-wrap -buttons' );
 
 		else

@@ -264,7 +264,7 @@ class Directorate extends gEditorial\Module
 		$this->add_posttype_fields_supported();
 
 		$this->filter_module( 'identified', 'default_posttype_identifier_metakey', 2 );
-		// $this->filter_module( 'identified', 'default_posttype_identifier_type', 2 ); // NOTE: no need: default is `code`
+		// `$this->filter_module( 'identified', 'default_posttype_identifier_type', 2 );` // NOTE: no need: default is `code`
 		$this->filter_module( 'static_covers', 'default_posttype_reference_metakey', 2 );
 
 		$this->filter( 'pairedimports_import_types', 4, 20, FALSE, $this->base );

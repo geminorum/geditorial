@@ -26,8 +26,12 @@ trait CoreMenuPage
 	 * Network Settings: `settings.php`
 	 */
 
-	protected function _hook_menu_posttype( string $constant, string $parent_slug = 'index.php', ?string $context = NULL ): false|string
-	{
+	protected function _hook_menu_posttype(
+		string  $constant,
+		string  $parent_slug = 'index.php',
+		?string $context     = NULL,
+	): false|string {
+
 		if ( ! $posttype = get_post_type_object( $this->constant( $constant ) ) )
 			return FALSE;
 
@@ -38,7 +42,7 @@ trait CoreMenuPage
 			Core\HTML::escape( $this->get_string( 'page_title', $constant, $context, $posttype->labels->all_items ) ),
 			Core\HTML::escape( $this->get_string( 'menu_title', $constant, $context, $posttype->labels->menu_name ) ),
 			$posttype->cap->edit_posts,
-			'edit.php?post_type='.$posttype->name
+			'edit.php?post_type='.$posttype->name,
 		);
 
 		return $this->screens[$constant];
@@ -47,8 +51,12 @@ trait CoreMenuPage
 	// $parent_slug options: `options-general.php`, `users.php`
 	// also: `$this->_hook_parentfile_for_optionsgeneralphp();`
 	// also: `$this->_hook_parentfile_for_usersphp();`
-	protected function _hook_menu_taxonomy( string $constant, string $parent_slug = 'index.php', ?string $context = NULL ): false|string
-	{
+	protected function _hook_menu_taxonomy(
+		string  $constant,
+		string  $parent_slug = 'index.php',
+		?string $context     = NULL,
+	): false|string {
+
 		if ( ! $taxonomy = get_taxonomy( $this->constant( $constant ) ) )
 			return FALSE;
 
@@ -59,21 +67,21 @@ trait CoreMenuPage
 			Core\HTML::escape( $this->get_string( 'page_title', $constant, $context, $taxonomy->labels->name ) ),
 			Core\HTML::escape( $this->get_string( 'menu_title', $constant, $context, $taxonomy->labels->menu_name ) ),
 			$taxonomy->cap->manage_terms,
-			'edit-tags.php?taxonomy='.$taxonomy->name
+			'edit-tags.php?taxonomy='.$taxonomy->name,
 		);
 
 		return $this->screens[$constant];
 	}
 
 	protected function _hook_wp_submenu_page(
-		string $context,
-		string $parent_slug,
-		?string $page_title,
-		?string $menu_title = NULL,
-		?string $capability = NULL,
-		string $menu_slug = '',
-		string|callable $callback = '',
-		?int $position = NULL,
+		string          $context,
+		string          $parent_slug,
+		?string         $page_title,
+		?string         $menu_title = NULL,
+		?string         $capability = NULL,
+		string          $menu_slug  = '',
+		string|callable $callback   = '',
+		?int            $position   = NULL,
 	): false|string {
 
 		if ( ! $context )
@@ -99,11 +107,7 @@ trait CoreMenuPage
 		);
 
 		if ( $this->screens[$context] && is_callable( $default_loading ) )
-			add_action( self::dsh( 'load', $this->screens[$context] ),
-				$default_loading,
-				10,
-				0
-			);
+			add_action( self::dsh( 'load', $this->screens[$context] ), $default_loading, 10, 0 );
 
 		if ( $this->screens[$context] && 'config' !== $this->module->name )
 			$this->module_links[] = [
@@ -119,7 +123,7 @@ trait CoreMenuPage
 		return $this->screens[$context];
 	}
 
-	// NOTE: hack to keep the sub-menu only on primary paired post-type
+	// NOTE: hack to keep the submenu only on primary paired post-type
 	// for hiding the menu just set `show_in_menu` to `FALSE` on taxonomy arguments
 	protected function remove_taxonomy_submenu( string|array $taxonomies, ?array $posttypes = NULL ): void
 	{
@@ -132,18 +136,22 @@ trait CoreMenuPage
 			foreach ( $posttypes as $posttype )
 				remove_submenu_page(
 					'post' == $posttype ? 'edit.php' : 'edit.php?post_type='.$posttype,
-					'post' == $posttype ? 'edit-tags.php?taxonomy='.$taxonomy : 'edit-tags.php?taxonomy='.$taxonomy.'&amp;post_type='.$posttype
+					'post' == $posttype ? 'edit-tags.php?taxonomy='.$taxonomy : 'edit-tags.php?taxonomy='.$taxonomy.'&amp;post_type='.$posttype,
 				);
 	}
 
 	protected function _hook_parentfile_for_usersphp(): true
 	{
-		return $this->filter_string( 'parent_file', current_user_can( 'list_users' ) ? 'users.php' : 'profile.php' );
+		return $this->filter_string( 'parent_file',
+			current_user_can( 'list_users' )
+				? 'users.php'
+				: 'profile.php'
+		);
 	}
 
 	protected function _hook_parentfile_for_optionsgeneralphp(): true
 	{
-		// return $this->filter_string( 'parent_file', current_user_can( 'manage_options' ) ? 'options-general.php' : 'tools.php' );
+		// `return $this->filter_string( 'parent_file', current_user_can( 'manage_options' ) ? 'options-general.php' : 'tools.php' );`
 		return $this->filter_string( 'parent_file', 'options-general.php' ); // WTF: Working without cap?!
 	}
 
@@ -170,7 +178,7 @@ trait CoreMenuPage
 			'',
 			'',
 			$object->cap->edit_posts,
-			$this->classs( $object->name )
+			$this->classs( $object->name ),
 		);
 
 		add_filter( 'add_menu_classes',

@@ -506,7 +506,7 @@ class Settings extends WordPress\Main
 			wp_dequeue_style( 'admin-bar' );
 
 			self::define( 'IFRAME_REQUEST', TRUE );
-			iframe_header( $iframe_title );
+			iframe_header( $iframe_title ?: '' );
 		}
 
 		echo '<div id="'.self::dsh( static::BASE, $context ).'" class="'.Core\HTML::prepClass(

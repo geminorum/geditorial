@@ -167,6 +167,14 @@ class Byline extends gEditorial\Module
 				'critic'       => _x( 'Critic', 'Main Taxonomy: Default Term', 'geditorial-byline' ),
 				'proofreader'  => _x( 'Proofreader', 'Main Taxonomy: Default Term', 'geditorial-byline' ),    // @REF: https://www.flexjobs.com/blog/post/how-to-become-proofreader
 				'co_author'    => _x( 'Co-Author', 'Main Taxonomy: Default Term', 'geditorial-byline' ),
+
+				// @REF: https://boardsource.org/fundamental-topics-of-nonprofit-board-service/roles-responsibilities/
+				'chairman'       => _x( 'Chairman', 'Main Taxonomy: Default Term', 'geditorial-byline' ),
+				'officer'        => _x( 'Officer', 'Main Taxonomy: Default Term', 'geditorial-byline' ),
+				'secretary'      => _x( 'Secretary', 'Main Taxonomy: Default Term', 'geditorial-byline' ),
+				'treasurer'      => _x( 'Treasurer', 'Main Taxonomy: Default Term', 'geditorial-byline' ),
+				'president'      => _x( 'President', 'Main Taxonomy: Default Term', 'geditorial-byline' ),
+				'vice-president' => _x( 'Vice President', 'Main Taxonomy: Default Term', 'geditorial-byline' ),
 			],
 		];
 	}
@@ -447,10 +455,8 @@ class Byline extends gEditorial\Module
 
 		} else {
 
-			ModuleSettings::wrapOpen( $context, $this->key, gEditorial\Plugin::denied( FALSE ) );
-
+			ModuleSettings::wrapOpen( $this->key, $context, gEditorial\Plugin::denied( FALSE ) );
 				Core\HTML::dieMessage( $this->get_notice_for_noaccess() );
-
 			ModuleSettings::wrapClose( FALSE, $context );
 		}
 
@@ -590,16 +596,18 @@ class Byline extends gEditorial\Module
 		);
 	}
 
+	// TODO: use `Terms` module `posttypes` meta to filter by
 	private function _get_registered_relations( ?string $context = NULL, false|string $posttype = FALSE ): array
 	{
 		return $this->filters( 'registered_relations',
 			Core\Arraay::pluck(
 				WordPress\Taxonomy::listTerms( $this->constant( 'main_taxonomy' ), 'all', [], FALSE ),
 				'name',
-				'slug'
+				'slug',
 			),
 			$context,
 			$posttype,
+			$this->constant( 'main_taxonomy' ),
 		);
 	}
 
@@ -613,7 +621,6 @@ class Byline extends gEditorial\Module
 					'desc'    => _x( 'Subject of relation to the post.', 'Field Description', 'geditorial-byline' ),
 					'type'    => 'string',
 					'default' => '',
-					// TODO: use `Terms` module `posttypes` meta to filter by
 					'options' => $this->_get_registered_relations( $context, $posttype ),
 				],
 
@@ -678,7 +685,7 @@ class Byline extends gEditorial\Module
 				'get_callback' => function ( $params, $attr, $request, $object_type ) {
 					return $this->get_byline_for_post( (int) $params['id'] );
 				}
-			]
+			],
 		);
 
 		return TRUE;
@@ -935,7 +942,7 @@ class Byline extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: singular post-type label */
 					_x( 'Manage byline for this %s', 'Node: Title', 'geditorial-byline' ),
-					$label
+					$label,
 				),
 			],
 		] );
@@ -946,7 +953,7 @@ class Byline extends gEditorial\Module
 			'title'  => sprintf(
 				/* translators: `%s`: singular post-type label */
 				_x( 'Byline for this %s', 'Node: Title', 'geditorial-byline' ),
-				$label
+				$label,
 			),
 			'meta' => [
 				'class' => $this->adminbar__get_css_class( '-has-infobox' ),
@@ -983,7 +990,7 @@ class Byline extends gEditorial\Module
 				'title' => $reports ? sprintf(
 					/* translators: `%s`: singular post-type label */
 					_x( 'View Byline Reports for this %s', 'Node: Title', 'geditorial-byline' ),
-					Services\CustomPostType::getLabel( $post, 'singular_name' )
+					Services\CustomPostType::getLabel( $post, 'singular_name' ),
 				) : '',
 			],
 		];
@@ -1023,8 +1030,12 @@ class Byline extends gEditorial\Module
 				];
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'id'       => get_queried_object_id(),
 			'featured' => NULL,
@@ -1054,7 +1065,7 @@ class Byline extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'main_shortcode' ),
-			$args
+			$args,
 		);
 	}
 
@@ -1065,7 +1076,7 @@ class Byline extends gEditorial\Module
 				$this->_get_registered_relations( $context ),
 				$this->define_default_terms()['main_taxonomy']
 			),
-			$context
+			$context,
 		);
 	}
 
@@ -1078,7 +1089,7 @@ class Byline extends gEditorial\Module
 				'_meta_featured_people'    => _x( 'Featured People', 'Metakey', 'geditorial-byline' ),
 				'byline'                   => _x( 'Custom Meta Byline', 'Metakey', 'geditorial-byline' ),
 			],
-			$context
+			$context,
 		);
 	}
 
@@ -1181,7 +1192,7 @@ class Byline extends gEditorial\Module
 			$posttype,
 			$taxonomy,
 			$metakey,
-			$this->get_sub_limit_option( $sub, 'imports' )
+			$this->get_sub_limit_option( $sub, 'imports' ),
 		);
 	}
 
@@ -1224,7 +1235,7 @@ class Byline extends gEditorial\Module
 			$posttype,
 			$taxonomy,
 			$metakey,
-			$this->get_sub_limit_option( $sub, 'imports' )
+			$this->get_sub_limit_option( $sub, 'imports' ),
 		);
 	}
 
@@ -1245,7 +1256,7 @@ class Byline extends gEditorial\Module
 
 		return ModuleSettings::handleImport_from_people_plugin(
 			$posttype,
-			$this->get_sub_limit_option( $sub, 'imports' )
+			$this->get_sub_limit_option( $sub, 'imports' ),
 		);
 	}
 }

@@ -55,14 +55,13 @@ trait AdminPage
 	protected function _hook_menu_adminpage( ?string $context = NULL, ?int $position = NULL, ?string $capability = NULL ): string
 	{
 		$context ??= 'mainpage';
+
 		$slug    = $this->get_adminpage_url( FALSE, [], $context );
 		$subs    = $this->get_adminpage_subs( $context );
 		$default = $this->get_adminpage_default_sub( $subs, $context );
-		$menu    = $this->get_string( 'menu_title', $context, 'adminpage', $this->key );
 
-		/** @disregard */
-		$position ??= empty( $this->positions[$context] ) ? 3 : $this->positions[$context];
-		$cap      = $capability ?? $this->role_can( $context ) ? 'exist' : 'do_not_allow';
+		$menu = $this->get_string( 'menu_title', $context, 'adminpage', $this->key );
+		$cap  = $capability ?? $this->role_can( $context ) ? 'exist' : 'do_not_allow';
 
 		/** @disregard */
 		$this->screens[$context] = add_menu_page(
@@ -72,7 +71,7 @@ trait AdminPage
 			$slug,
 			[ $this, 'render_menu_adminpage' ],
 			Services\Icons::menu( $this->module->icon ),
-			$position,
+			$position ?? $this->positions[$context] ?? 3,
 		);
 
 		foreach ( $subs as $sub => $submenu )
@@ -82,7 +81,7 @@ trait AdminPage
 					/* translators: `%1$s`: menu title, `%2$s`: submenu title */
 					_x( '%1$s &lsaquo; %2$s', 'Module: Page Title', 'geditorial-admin' ),
 					$submenu, // FIXME: only shows the first sub
-					$menu
+					$menu,
 				),
 				$submenu,
 				$cap,
@@ -92,12 +91,8 @@ trait AdminPage
 
 		/** @disregard */
 		if ( $this->screens[$context] )
-			add_action(
-				self::dsh( 'load', $this->screens[$context] ),
-				[ $this, 'load_menu_adminpage' ],
-				10,
-				0,
-			);
+			add_action( self::dsh( 'load', $this->screens[$context] ),
+				[ $this, 'load_menu_adminpage' ], 10, 0	);
 
 		return $slug;
 	}
@@ -114,10 +109,12 @@ trait AdminPage
 	protected function _load_menu_adminpage( ?string $context = NULL ): void
 	{
 		$context ??= 'mainpage';
+
 		$subs    = $this->get_adminpage_subs( $context );
 		$default = $this->get_adminpage_default_sub( $subs, $context );
-		$page    = self::req( 'page', NULL );
-		$sub     = self::req( 'sub', $default );
+
+		$page = self::req( 'page', NULL );
+		$sub  = self::req( 'sub', $default );
 
 		if ( $sub && $sub != $default )
 			$GLOBALS['submenu_file'] = $this->get_adminpage_url( FALSE, [], $context ).'&sub='.$sub;
@@ -143,16 +140,22 @@ trait AdminPage
 	{
 		$context ??= 'mainpage';
 		$action  ??= 'update';
+
 		$uri     = $this->get_adminpage_url( TRUE, [], $context );
 		$subs    = $this->get_adminpage_subs( $context );
 		$default = $this->get_adminpage_default_sub( $subs, $context );
+
 		$content = [ $this, 'render_mainpage_content' ];
 		$sub     = self::req( 'sub', $default );
 
 		if ( $context && method_exists( $this, 'render_'.$context.'_content' ) )
 			$content = [ $this, 'render_'.$context.'_content' ];
 
-		gEditorial\Settings::wrapOpen( $this->key, $context, $this->get_string( 'page_title', $context, 'adminpage', '' ) );
+		gEditorial\Settings::wrapOpen(
+			$this->key,
+			$context,
+			$this->get_string( 'page_title', $context, 'adminpage', '' ),
+		);
 
 			$this->render_adminpage_header_title( NULL, NULL, NULL, $context );
 			$this->render_adminpage_header_nav( $uri, $sub, $subs, $context );

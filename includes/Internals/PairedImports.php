@@ -218,13 +218,13 @@ trait PairedImports
 
 	public function render_importitems_adminpage(): bool
 	{
+		$context ??= 'importitems';
+
 		if ( ! $post = self::req( 'linked' ) )
 			return gEditorial\Info::renderNoPostsAvailable();
 
 		if ( ! $post = WordPress\Post::get( $post ) )
 			return gEditorial\Info::renderNoPostsAvailable();
-
-		$context ??= 'importitems';
 
 		if ( WordPress\Post::can( $post, 'edit_post' ) ) {
 
