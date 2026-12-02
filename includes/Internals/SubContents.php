@@ -857,7 +857,16 @@ trait SubContents
 
 		if ( $this->role_can_post( $post, 'assign' ) ) {
 
-			gEditorial\Settings::wrapOpen( $this->key, $context, sprintf( $assign_template ?? '%s', WordPress\Post::title( $post ) ) );
+			gEditorial\Settings::wrapOpen(
+				$this->key,
+				$context,
+				$this->strings_misc_title_via_post(
+					$context,
+					'mainapp',
+					$post,
+					$assign_template,
+				),
+			);
 
 				gEditorial\Scripts::renderAppMounter( $custom_app ?? 'subcontent-grid', $this->key );
 				gEditorial\Scripts::noScriptMessage();
@@ -866,7 +875,16 @@ trait SubContents
 
 		} else if ( $this->role_can_post( $post, 'reports' ) ) {
 
-			gEditorial\Settings::wrapOpen( $this->key, $context, sprintf( $reports_template ?? '%s', WordPress\Post::title( $post ) ) );
+			gEditorial\Settings::wrapOpen(
+				$this->key,
+				$context,
+				$this->strings_misc_title_via_post(
+					$context,
+					'shortcode',
+					$post,
+					$reports_template,
+				),
+			);
 
 				echo $this->subcontent_do_main_shortcode( [
 					'id'      => $post,

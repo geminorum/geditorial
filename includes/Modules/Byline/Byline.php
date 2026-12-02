@@ -401,24 +401,40 @@ class Byline extends gEditorial\Module
 		$context ??= 'overview';
 		$target  = self::req( 'target', 'mainapp' );
 
-		if ( $this->role_can_post( $post, 'assign' ) && 'mainapp' === $target ) {
+		if ( 'mainapp' === $target
+			&& $this->role_can_post( $post, 'assign' ) ) {
 
-			/* translators: `%s`: post title */
-			$assign_template = _x( 'Byline Dock for %s', 'Page Title', 'geditorial-byline' );
-
-			ModuleSettings::wrapOpen( $context, $this->key, sprintf( $assign_template ?? '%s', WordPress\Post::title( $post ) ) );
+			ModuleSettings::wrapOpen(
+				$this->key,
+				$context,
+				$this->strings_misc_title_via_post(
+					$context,
+					$target,
+					$post,
+					/* translators: `%s`: post title */
+					_x( 'Byline Dock for %s', 'Page Title', 'geditorial-byline' ),
+				),
+			);
 
 				gEditorial\Scripts::renderAppMounter( static::APP_NAME, $this->key );
 				gEditorial\Scripts::noScriptMessage();
 
 			ModuleSettings::wrapClose( FALSE, $context );
 
-		} else if ( $this->role_can_post( $post, 'reports' ) && 'summaryreport' === $target ) {
+		} else if ( 'summaryreport' === $target
+			&& $this->role_can_post( $post, 'reports' ) ) {
 
-			/* translators: `%s`: post title */
-			$reports_template = _x( 'Byline Overview for %s', 'Page Title', 'geditorial-byline' );
-
-			ModuleSettings::wrapOpen( $context, $this->key, sprintf( $reports_template ?? '%s', WordPress\Post::title( $post ) ) );
+			ModuleSettings::wrapOpen(
+				$this->key,
+				$context,
+				$this->strings_misc_title_via_post(
+					$context,
+					$target,
+					$post,
+					/* translators: `%s`: post title */
+					_x( 'Byline Overview for %s', 'Page Title', 'geditorial-byline' ),
+				),
+			);
 
 				ModuleTemplate::renderDefault( [
 					'default'  => $this->get_notice_for_empty( $target, NULL, FALSE ),

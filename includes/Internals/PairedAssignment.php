@@ -162,10 +162,17 @@ trait PairedAssignment
 		if ( 'mainapp' === $current_target
 			&& $this->role_can_post( $post, 'paired' ) ) {
 
-			/* translators: `%s`: post title */
-			$assign_template ??= _x( 'Assignment Dock for %s', 'Internal: PairedAssignment: Page Title', 'geditorial-admin' );
-
-			gEditorial\Settings::wrapOpen( $this->key, $context, sprintf( $assign_template ?: '%s', WordPress\Post::title( $post ) ) );
+			gEditorial\Settings::wrapOpen(
+				$this->key,
+				$context,
+				$this->strings_misc_title_via_post(
+					$context,
+					$current_target,
+					$post,
+					/* translators: `%s`: post title */
+					$assign_template ?? _x( 'Assignment Dock for %s', 'Internal: PairedAssignment: Page Title', 'geditorial-admin' ),
+				),
+			);
 
 				gEditorial\Scripts::renderAppMounter( $custom_app ?? ( defined( 'self::APP_NAME' ) ? constant( 'self::APP_NAME' ) : 'assignment-dock' ), $this->key );
 				gEditorial\Scripts::noScriptMessage();
@@ -175,10 +182,17 @@ trait PairedAssignment
 		} else if ( 'summaryreport' === $current_target
 			&& $this->role_can_post( $post, 'reports' ) ) {
 
-			/* translators: `%s`: post title */
-			$reports_template ??= _x( 'Assignment Overview for %s', 'Internal: PairedAssignment: Page Title', 'geditorial-admin' );
-
-			gEditorial\Settings::wrapOpen( $this->key, $context, sprintf( $reports_template ?: '%s', WordPress\Post::title( $post ) ) );
+			gEditorial\Settings::wrapOpen(
+				$this->key,
+				$context,
+				$this->strings_misc_title_via_post(
+					$context,
+					$current_target,
+					$post,
+					/* translators: `%s`: post title */
+					$reports_template ?? _x( 'Assignment Overview for %s', 'Internal: PairedAssignment: Page Title', 'geditorial-admin' ),
+				),
+			);
 
 				echo gEditorial\Plugin::noinfo(); // TODO!
 

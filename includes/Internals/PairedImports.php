@@ -228,13 +228,15 @@ trait PairedImports
 
 		if ( WordPress\Post::can( $post, 'edit_post' ) ) {
 
-			$title = sprintf(
-				/* translators: `%s`: post title */
-				_x( 'Import Items for %s', 'Internal: PairedImports: Page Title', 'geditorial' ),
-				WordPress\Post::title( $post ),
+			gEditorial\Settings::wrapOpen(
+				$this->key,
+				$context,
+				$this->strings_misc_title_via_post(
+					$context,
+					'mainapp',
+					$post,
+				),
 			);
-
-			gEditorial\Settings::wrapOpen( $this->key, $context, $title );
 
 				gEditorial\Scripts::renderAppMounter( 'import-items', $this->key );
 				gEditorial\Scripts::noScriptMessage();

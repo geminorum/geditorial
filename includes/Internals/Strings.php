@@ -300,6 +300,69 @@ trait Strings
 			: $html;
 	}
 
+	protected function strings_misc_title_via_post(
+		?string      $context = NULL,
+		?string      $prefix  = NULL,
+		mixed        $post    = NULL,
+		?string      $default = NULL,
+		false|string $prop    = 'title',
+		false|string $group   = 'misc',
+	): string {
+
+		if ( is_null( $default ) ) {
+			switch ( $context ) {
+
+				case 'assignment':
+
+					$default = 'mainapp' === $prefix
+						/* translators: `{{post_title}}`: current post title, `{{singular_name}}`: post-type singular name, `{{module_title}}`: current module title */
+						? _x( 'Assignment Dock for {{post_title}}', 'Internal: Strings: Misc: Assignment', 'geditorial-admin' )
+						/* translators: `{{post_title}}`: current post title, `{{singular_name}}`: post-type singular name, `{{module_title}}`: current module title */
+						: _x( 'Assignment Overview for {{post_title}}', 'Internal: Strings: Misc: Assignment', 'geditorial-admin' );
+
+					break;
+
+				case 'subcontent':
+
+					$default = 'mainapp' === $prefix
+						/* translators: `{{post_title}}`: current post title, `{{singular_name}}`: post-type singular name, `{{module_title}}`: current module title */
+						? _x( 'Grid Dock for {{post_title}}', 'Internal: Strings: Misc: Sub-content', 'geditorial-admin' )
+						/* translators: `{{post_title}}`: current post title, `{{singular_name}}`: post-type singular name, `{{module_title}}`: current module title */
+						: _x( 'Grid Overview for {{post_title}}', 'Internal: Strings: Misc: Sub-content', 'geditorial-admin' );
+
+					break;
+
+				case 'importitems':
+
+					/* translators: `{{post_title}}`: current post title, `{{singular_name}}`: post-type singular name, `{{module_title}}`: current module title */
+					$default = _x( 'Import Items for {{post_title}}', 'Internal: Strings: Misc: Import Items', 'geditorial-admin' );
+					break;
+
+				default:
+					$default = '{{post_title}}';
+			}
+		}
+
+		$post   = WordPress\Post::get( $post );
+		$string = $this->get_string(
+			self::und( $prefix, $prop ),
+			$context ?? FALSE,
+			$group,
+			$default,
+		);
+
+		if ( Core\Text::has( $string, '{{' ) )
+			$string = Core\Text::replaceTokens( $string, [
+				'post_title'    => WordPress\Post::title( $post ) ?: gEditorial\Plugin::untitled( FALSE ),
+				'singular_name' => Services\CustomPostType::getLabel( $post, 'singular_name' ) ?: '',
+				'module_title'  => $this->module->title ?? '',
+			] );
+
+		return WordPress\IsIt::blockEditor()
+			? Core\Coding::entityDecode( $string )
+			: $string;
+	}
+
 	protected function strings_admin_widget_title(
 		?string      $context = 'default',
 		?string      $default = NULL,
