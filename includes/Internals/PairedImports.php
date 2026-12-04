@@ -9,6 +9,8 @@ use geminorum\gEditorial\WordPress;
 
 trait PairedImports
 {
+	use PairedRest;
+
 	/**
 	 * Appends import button on edit posts page,
 	 * while restricted by the paired via java-script.

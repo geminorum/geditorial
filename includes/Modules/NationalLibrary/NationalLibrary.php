@@ -51,12 +51,12 @@ class NationalLibrary extends gEditorial\Module
 			$isbn_metakey = $this->filters( 'default_posttype_isbn_metakey', '', $posttype_name );
 
 			$settings['_posttypes'][] = [
-				'field' => $posttype_name.'_posttype_bib_metakey',
+				'field' => self::und( $posttype_name, 'posttype', 'bib', 'metakey' ),
 				'type'  => 'text',
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'Bib Meta-key for %s', 'Setting Title', 'geditorial-national-library' ),
-					Core\HTML::tag( 'i', $posttype_label )
+					Core\HTML::tag( 'i', $posttype_label ),
 				),
 				'description' => _x( 'Defines Bib meta-key for the post-type.', 'Setting Description', 'geditorial-national-library' ),
 				'field_class' => [ 'regular-text', 'code-text' ],
@@ -66,12 +66,12 @@ class NationalLibrary extends gEditorial\Module
 			];
 
 			$settings['_posttypes'][] = [
-				'field' => $posttype_name.'_posttype_isbn_metakey',
+				'field' => self::und( $posttype_name, 'posttype', 'isbn', 'metakey' ),
 				'type'  => 'text',
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'ISBN Meta-key for %s', 'Setting Title', 'geditorial-national-library' ),
-					Core\HTML::tag( 'i', $posttype_label )
+					Core\HTML::tag( 'i', $posttype_label ),
 				),
 				'description' => _x( 'Defines ISBN meta-key for the post-type.', 'Setting Description', 'geditorial-national-library' ),
 				'field_class' => [ 'regular-text', 'code-text' ],
@@ -211,7 +211,7 @@ class NationalLibrary extends gEditorial\Module
 				$this->_hook_newpost_hints( $screen->post_type );
 
 			else
-				$this->_hook_savedpost_hints( $screen->post_type );
+				$this->_hook_savedpost_hints( $screen );
 		}
 	}
 
@@ -245,12 +245,12 @@ class NationalLibrary extends gEditorial\Module
 		return rest_ensure_response(
 			$this->get_query_summary(
 				urldecode( $request['code'] ),
-				$request['context']
-			)
+				$request['context'],
+			),
 		);
 	}
 
-	public function get_query_summary( $code, $context = 'markup' )
+	public function get_query_summary( string $code, ?string $context = 'markup' ): array|object
 	{
 		switch ( $context ) {
 
@@ -284,7 +284,7 @@ class NationalLibrary extends gEditorial\Module
 		return Services\RestAPI::getErrorSomethingIsWrong();
 	}
 
-	public function get_fipa_by_code( $code, $fallback = FALSE, $raw = FALSE, $context = NULL )
+	public function get_fipa_by_code( string $code, $fallback = FALSE, bool $raw = FALSE, ?string $context = NULL ): string|array|object
 	{
 		$code = Core\Number::translate( $code );
 		$code = Core\Text::stripAllSpaces( $code );
@@ -338,12 +338,12 @@ class NationalLibrary extends gEditorial\Module
 
 		if ( $this->get_setting( 'metabox_advanced' ) )
 			add_meta_box( $this->classs(),
-				// $this->strings_metabox_title_via_posttype( $screen->post_type, 'mainbox' ),
+				// `$this->strings_metabox_title_via_posttype( $screen->post_type, 'mainbox' ),`
 				_x( 'Fipa', 'Meta-Box Title', 'geditorial-national-library' ),
 				[ $this, 'render_metabox_fipa' ],
 				$screen,
 				'advanced',
-				'low'
+				'low',
 			);
 
 		add_action( 'admin_enqueue_scripts',
@@ -375,7 +375,7 @@ class NationalLibrary extends gEditorial\Module
 			}, 4, 1 );
 	}
 
-	private function _hook_newpost_hints( $posttype )
+	private function _hook_newpost_hints( string $posttype ): bool
 	{
 		if ( ! $this->get_setting( 'newpost_hints' ) )
 			return FALSE;
@@ -446,12 +446,14 @@ class NationalLibrary extends gEditorial\Module
 					] );
 
 			}, 4, 1 );
+
+		return TRUE;
 	}
 
-	private function _init_custom_queries()
+	private function _init_custom_queries(): void
 	{
 		if ( ! $this->get_setting( 'custom_queries' ) )
-			return FALSE;
+			return;
 
 		$this->rewrites__add_tag( 'bib', FALSE );
 		$this->rewrites__add_tag( 'fipa', FALSE );
@@ -512,7 +514,7 @@ class NationalLibrary extends gEditorial\Module
 		}
 	}
 
-	public function is_post_viewable_custom_queries( $viewable, $post )
+	public function is_post_viewable_custom_queries( bool $viewable, object $post ): bool
 	{
 		if ( $viewable )
 			return $viewable;
@@ -525,7 +527,7 @@ class NationalLibrary extends gEditorial\Module
 	}
 
 	// NOTE: fires via @hook: `geditorial_national_library_searchform`
-	public function searchform_frontend( $enqueue = TRUE )
+	public function searchform_frontend( bool $enqueue = TRUE ): void
 	{
 		gEditorial\Scripts::renderAppMounter( static::APP_NAME, $this->module->name );
 		gEditorial\Scripts::noScriptMessage();
@@ -534,12 +536,12 @@ class NationalLibrary extends gEditorial\Module
 			$this->_do_enqueue_app();
 	}
 
-	public function lookup_isbn( $url, $isbn )
+	public function lookup_isbn( string $url, string $isbn ): string
 	{
 		return ModuleHelper::linkISBN( $isbn, FALSE );
 	}
 
-	public function get_bib( $post = NULL )
+	public function get_bib( mixed $post = NULL ): false|string
 	{
 		if ( ! $post = WordPress\Post::get( $post ) )
 			return FALSE;
@@ -553,7 +555,7 @@ class NationalLibrary extends gEditorial\Module
 		return $bib;
 	}
 
-	public function get_isbn( $post = NULL )
+	public function get_isbn( mixed $post = NULL ): false|string
 	{
 		if ( ! $post = WordPress\Post::get( $post ) )
 			return FALSE;
@@ -567,7 +569,7 @@ class NationalLibrary extends gEditorial\Module
 		return $isbn;
 	}
 
-	public function get_fipa_by_post( $post, $fallback = FALSE, $raw = FALSE, $context = NULL )
+	public function get_fipa_by_post( object $post, mixed $fallback = FALSE, bool $raw = FALSE, ?string $context = NULL ): mixed
 	{
 		$key = $this->hash( 'fipa', 'post', $post->ID );
 
@@ -597,10 +599,10 @@ class NationalLibrary extends gEditorial\Module
 			: $fallback;
 	}
 
-	public function get_fipa_by_post_parsed( $post = NULL, $fallback = FALSE )
+	public function get_fipa_by_post_parsed( mixed $post = NULL ): false|array
 	{
-		if ( ! $data = $this->get_fipa_by_post( $post, FALSE, TRUE ) )
-			return $fallback;
+		if ( ! $data = $this->get_fipa_by_post( WordPress\Post::get( $post ), FALSE, TRUE ) )
+			return FALSE;
 
 		return ModuleHelper::parseFipa( $data );
 	}
@@ -663,7 +665,7 @@ class NationalLibrary extends gEditorial\Module
 		], 'additional_information', 'after' );
 	}
 
-	public function get_product_fipa( $product, $fallback = FALSE, $raw = FALSE, $context = NULL )
+	public function get_product_fipa( object $product, $fallback = FALSE, bool $raw = FALSE, ?string $context = NULL )
 	{
 		$key = $this->hash( 'fipa', 'product', $product->get_id() );
 
@@ -693,7 +695,7 @@ class NationalLibrary extends gEditorial\Module
 			: $fallback;
 	}
 
-	public function get_product_bib( $product = NULL, $type = NULL )
+	public function get_product_bib( mixed $product = NULL, $type = NULL )
 	{
 		if ( ! $product = wc_get_product( $product ) )
 			return FALSE;
@@ -728,7 +730,7 @@ class NationalLibrary extends gEditorial\Module
 		return $product->get_global_unique_id( 'edit' ) ?: FALSE;
 	}
 
-	public function tabs_builtins_tabs( $tabs, $posttype )
+	public function tabs_builtins_tabs( array $tabs, string $posttype ): array
 	{
 		if ( $this->posttype_supported( $posttype ) )
 			$tabs[] = [
@@ -748,7 +750,10 @@ class NationalLibrary extends gEditorial\Module
 		if ( ! $post = WordPress\Post::get( $post ) )
 			return FALSE;
 
-		if ( ! ( $bib = $this->get_bib( $post ) ) && ! ( $isbn = $this->get_isbn( $post ) ) )
+		$bib  = $this->get_bib( $post );
+		$isbn = $this->get_isbn( $post );
+
+		if ( ! $bib && ! $isbn )
 			return FALSE;
 
 		if ( $bib )
@@ -763,22 +768,22 @@ class NationalLibrary extends gEditorial\Module
 			echo $this->wrap( $html, '-fipa-summary' );
 	}
 
-	private function _get_table_css_class( $context = NULL, $extra = [] )
+	private function _get_table_css_class( ?string $context = NULL, string|array $extra = [] ): array
 	{
 		return $this->filters( 'fipa_table_css_class', array_merge( [
 			'fipa-table'       ,  // GENERAL
 			'base-table-double',  // WP ADMIN
 			'table'            ,  // BS CLASS
-			// 'table-bordered'   ,  // BS CLASS
+			// `'table-bordered'   ,` // BS CLASS
 			self::dsh( 'table-context', $context ?? 'default' ),
 		], (array) $extra ), $context );
 	}
 
-	private function _render_fipa_data( $data, $context = NULL )
+	private function _render_fipa_data( array $data, ?string $context = NULL ): void
 	{
 		echo $this->wrap(
 			Core\HTML::tableSimple( $data['rows'], [], FALSE, $this->_get_table_css_class( $context ) ),
-			'-fipa-summary'
+			'-fipa-summary',
 		);
 	}
 
@@ -791,7 +796,7 @@ class NationalLibrary extends gEditorial\Module
 	// - `meta[{$bib_metakey}]={$data}`
 	// - `bib={$data}`
 	// - `biblio={$data}`
-	private function _prime_current_request( $posttype )
+	private function _prime_current_request( string $posttype ): bool
 	{
 		if ( ! empty( $this->cache[$posttype]['raw'] ) )
 			return TRUE;
@@ -954,8 +959,12 @@ class NationalLibrary extends gEditorial\Module
 			echo $this->wrap( $html, '-fipa-summary' );
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'id'      => get_queried_object_id(),
 			'bib'     => NULL,
@@ -987,12 +996,16 @@ class NationalLibrary extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'main_shortcode' ),
-			$args
+			$args,
 		);
 	}
 
-	public function searchform_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function searchform_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'enqueue' => TRUE,
 			'context' => NULL,
@@ -1018,7 +1031,7 @@ class NationalLibrary extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html.gEditorial\Scripts::noScriptMessage( FALSE ),
 			$this->constant( 'searchform_shortcode' ),
-			$args
+			$args,
 		);
 	}
 
@@ -1045,7 +1058,8 @@ class NationalLibrary extends gEditorial\Module
 
 	protected function render_tools_html( string $uri, string $sub, string $action, string $context ): bool
 	{
-		echo ModuleSettings::toolboxColumnOpen( _x( 'National Library Tools', 'Header', 'geditorial-national-library' ) );
+		echo ModuleSettings::toolboxColumnOpen(
+			_x( 'National Library Tools', 'Header', 'geditorial-national-library' ) );
 
 			ModuleSettings::renderCard_scrape_pool();
 

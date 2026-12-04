@@ -97,6 +97,7 @@ trait TaxonomyTaxonomy
 						);
 					}, 10, 3 );
 
+				// TODO: migrate to `AssetRegistry::doEnqueue()`
 				$this->enqueue_asset_js( [], $screen, [ 'jquery' ], 'taxtax' );
 			}
 

@@ -177,8 +177,8 @@ class Magazine extends gEditorial\Module
 			'meta' => [
 				$this->constant( 'primary_posttype' ) => [
 					'over_title' => [ 'type' => 'title_before' ],
-					'sub_title'  => [ 'type' => 'title_after' ],
-					'url'        => [ 'type' => 'title_link' ],
+					'sub_title'  => [ 'type' => 'title_after'  ],
+					'url'        => [ 'type' => 'title_link'   ],
 					'lead'       => [ 'type' => 'postbox_html' ],
 
 					'number_line' => [
@@ -208,7 +208,7 @@ class Magazine extends gEditorial\Module
 					'cost_string' => [ 'type' => 'price' ],
 
 					'content_embed_url' => [ 'type' => 'embed' ],
-					'text_source_url'   => [ 'type' => 'text_source' ],
+					'text_source_url'   => [ 'type' => 'text_source'  ],
 					'audio_source_url'  => [ 'type' => 'audio_source' ],
 					'video_source_url'  => [ 'type' => 'video_source' ],
 					'image_source_url'  => [ 'type' => 'image_source' ],
@@ -464,7 +464,7 @@ class Magazine extends gEditorial\Module
 				return WordPress\Strings::getCounted(
 					Core\Number::translate( $raw ?: $value ),
 					/* translators: `%s`: order */
-					_x( 'Order in Issue: %s', 'Display', 'geditorial-magazine' )
+					_x( 'Order in Issue: %s', 'Display', 'geditorial-magazine' ),
 				);
 
 			case 'in_issue_page_start':
@@ -475,7 +475,7 @@ class Magazine extends gEditorial\Module
 				return WordPress\Strings::getCounted(
 					Core\Number::translate( $raw ?: $value ),
 					/* translators: `%s`: page */
-					_x( 'Page in Issue: %s', 'Display', 'geditorial-magazine' )
+					_x( 'Page in Issue: %s', 'Display', 'geditorial-magazine' ),
 				);
 
 			case 'in_issue_pages':
@@ -486,15 +486,19 @@ class Magazine extends gEditorial\Module
 				return sprintf(
 					/* translators: `%s`: total count */
 					_x( 'Total Pages: %s', 'Display', 'geditorial-magazine' ),
-					Core\Number::localize( $raw ?: $value ) // NOTE: it may not be integer
+					Core\Number::localize( $raw ?: $value ), // NOTE: it may not be integer
 				);
 		}
 
 		return $value;
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'paired',
 			$this->constant( 'primary_posttype' ),
 			$this->constant( 'primary_paired' ),
@@ -508,12 +512,16 @@ class Magazine extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$this->constant( 'main_shortcode', $tag ),
-			$this->key
+			$this->key,
 		);
 	}
 
-	public function span_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function span_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'assigned',
 			$this->constant( 'primary_posttype' ),
 			$this->constant( 'span_taxonomy' ),
@@ -521,12 +529,16 @@ class Magazine extends gEditorial\Module
 				'post_id' => NULL,
 			], (array) $atts ),
 			$content,
-			$this->constant( 'span_shortcode' )
+			$this->constant( 'span_shortcode' ),
 		);
 	}
 
-	public function cover_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function cover_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$type = $this->constant( 'primary_posttype' );
 		$args = [
 			'size' => WordPress\Media::getAttachmentImageDefaultSize( $type, NULL, 'medium' ),
@@ -546,7 +558,7 @@ class Magazine extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'cover_shortcode' ),
-			array_merge( [ 'wrap' => TRUE ], (array) $atts )
+			array_merge( [ 'wrap' => TRUE ], (array) $atts ),
 		);
 	}
 
@@ -554,7 +566,7 @@ class Magazine extends gEditorial\Module
 	{
 		return $this->postdate__get_post_data_for_latechores(
 			$post,
-			Services\PostTypeFields::getPostDateMetaKeys()
+			Services\PostTypeFields::getPostDateMetaKeys(),
 		);
 	}
 
@@ -584,7 +596,7 @@ class Magazine extends gEditorial\Module
 					$uri,
 					$sub,
 					$this->constant( 'primary_posttype' ),
-					_x( 'Issue Date from Meta-data', 'Card', 'geditorial-magazine' )
+					_x( 'Issue Date from Meta-data', 'Card', 'geditorial-magazine' ),
 				);
 
 			gEditorial\Settings::toolboxAfterLinks( $this->get_module_links( TRUE ) );
@@ -600,7 +612,7 @@ class Magazine extends gEditorial\Module
 			Services\PostTypeFields::getPostDateMetaKeys(),
 			$uri,
 			$sub,
-			'tools'
+			'tools',
 		) )
 			return FALSE;
 

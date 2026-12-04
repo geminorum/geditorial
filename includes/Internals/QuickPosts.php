@@ -226,6 +226,7 @@ trait QuickPosts
 
 		echo '</div>';
 
+		// TODO: migrate to `AssetRegistry::doEnqueue()`
 		$this->enqueue_asset_js( [
 			'strings' => [
 				'noparent' => _x( 'This frame has no parent window!', 'Module: NewPost: JS String', 'geditorial-admin' ),

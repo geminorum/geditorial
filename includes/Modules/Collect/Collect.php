@@ -389,7 +389,7 @@ class Collect extends gEditorial\Module
 
 				return WordPress\Strings::getCounted( $raw ?: $value,
 					/* translators: `%s`: count placeholder */
-					_x( 'Order in Collection: %s', 'Display', 'geditorial-collect' )
+					_x( 'Order in Collection: %s', 'Display', 'geditorial-collect' ),
 				);
 		}
 
@@ -463,8 +463,12 @@ class Collect extends gEditorial\Module
 		return TRUE;
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'paired',
 			$this->constant( 'collection_posttype' ),
 			$this->constant( 'collection_paired' ),
@@ -477,12 +481,16 @@ class Collect extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$this->constant( 'main_shortcode', $tag ),
-			$this->key
+			$this->key,
 		);
 	}
 
-	public function group_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function group_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'assigned',
 			$this->constant( 'collection_posttype' ),
 			$this->constant( 'group_taxonomy' ),
@@ -490,12 +498,16 @@ class Collect extends gEditorial\Module
 				'post_id' => NULL,
 			], (array) $atts ),
 			$content,
-			$this->constant( 'group_shortcode' )
+			$this->constant( 'group_shortcode' ),
 		);
 	}
 
-	public function poster_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function poster_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$type = $this->constant( 'collection_posttype' );
 		$args = [
 			'size' => WordPress\Media::getAttachmentImageDefaultSize( $type, NULL, 'medium' ),
@@ -515,7 +527,7 @@ class Collect extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'poster_shortcode' ),
-			array_merge( [ 'wrap' => TRUE ], (array) $atts )
+			array_merge( [ 'wrap' => TRUE ], (array) $atts ),
 		);
 	}
 }

@@ -108,9 +108,11 @@ trait PairedMetaBoxTable
 	): void {
 
 		$context ??= 'tablebox';
-		// `$paired    = $this->paired_get_constants();`
-		$meta      = WordPress\Term::getMeta( $paired_term );
-		$posttypes = $this->posttypes();
+
+		// `$constants  = $this->paired_get_constants();`
+		$meta       = WordPress\Term::getMeta( $paired_term );
+		$posttypes  = $this->posttypes();
+		$can_assign = $this->role_can( 'paired' );
 
 		$args = [
 			'posts_per_page' => -1,
@@ -138,6 +140,8 @@ trait PairedMetaBoxTable
 			foreach ( $fields as $field => $args )
 				$item->{$field} = $meta[Services\TermRelations::getMetakey( $field, $item->ID )] ?? $args['default'] ?? '';
 
+		$actions = [];
+
 		$columns = [
 			// `'_cb' => 'ID',` // !WTF?!
 		];
@@ -150,15 +154,13 @@ trait PairedMetaBoxTable
 			FALSE,
 			// @hook: `geditorial_pairedmetabox_tablelist_actions`
 			apply_filters( $this->hook_base( 'pairedmetabox', 'tablelist', 'actions' ),
-				[
-					// TODO: one click detach of the paired item!
-					// TODO: script: single/bulk action, handle via paired-rest
-				],
+				$actions,
 				$posttypes,
 				$context,
 				$paired_post,
 				$paired_term,
 				$fields,
+				$can_assign,
 			),
 		);
 
@@ -179,6 +181,7 @@ trait PairedMetaBoxTable
 				$paired_post,
 				$paired_term,
 				$fields,
+				$can_assign,
 			),
 			$posts,
 		);

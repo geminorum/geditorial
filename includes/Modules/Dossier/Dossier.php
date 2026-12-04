@@ -184,7 +184,7 @@ class Dossier extends gEditorial\Module
 					'action_url'   => [ 'type' => 'link' ],
 
 					'content_embed_url' => [ 'type' => 'embed' ],
-					'text_source_url'   => [ 'type' => 'text_source' ],
+					'text_source_url'   => [ 'type' => 'text_source'  ],
 					'audio_source_url'  => [ 'type' => 'audio_source' ],
 					'video_source_url'  => [ 'type' => 'video_source' ],
 					'image_source_url'  => [ 'type' => 'image_source' ],
@@ -412,15 +412,19 @@ class Dossier extends gEditorial\Module
 
 				return WordPress\Strings::getCounted( $raw ?: $value,
 					/* translators: `%s`: order */
-					_x( 'Order in Dossier: %s', 'Display', 'geditorial-dossier' )
+					_x( 'Order in Dossier: %s', 'Display', 'geditorial-dossier' ),
 				);
 		}
 
 		return $value;
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'paired',
 			$this->constant( 'primary_posttype' ),
 			$this->constant( 'primary_paired' ),
@@ -428,18 +432,22 @@ class Dossier extends gEditorial\Module
 				'post_id'     => NULL,
 				'posttypes'   => $this->posttypes(),
 				'order_cb'    => NULL,                      // NULL for default ordering by meta
-				'orderby'     => 'order',                   // order by meta
-				// 'order_start' => 'in_dossier_page_start',   // meta field for ordering
+				'orderby'     => 'order',                   // Order by meta
+				// `'order_start' => 'in_dossier_page_start',` // meta field for ordering
 				'order_order' => 'in_dossier_order',        // meta field for ordering
 			], (array) $atts ),
 			$content,
 			$tag ?: $this->constant( 'main_shortcode' ),
-			$this->key
+			$this->key,
 		);
 	}
 
-	public function span_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function span_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'assigned',
 			$this->constant( 'primary_posttype' ),
 			$this->constant( 'span_taxonomy' ),
@@ -447,12 +455,16 @@ class Dossier extends gEditorial\Module
 				'post_id' => NULL,
 			], (array) $atts ),
 			$content,
-			$tag ?: $this->constant( 'span_shortcode' )
+			$tag ?: $this->constant( 'span_shortcode' ),
 		);
 	}
 
-	public function cover_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function cover_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$type = $this->constant( 'primary_posttype' );
 		$args = [
 			'size' => WordPress\Media::getAttachmentImageDefaultSize( $type, NULL, 'medium' ),
@@ -472,7 +484,7 @@ class Dossier extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'cover_shortcode' ),
-			array_merge( [ 'wrap' => TRUE ], (array) $atts )
+			array_merge( [ 'wrap' => TRUE ], (array) $atts ),
 		);
 	}
 

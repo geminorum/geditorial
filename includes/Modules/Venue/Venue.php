@@ -25,6 +25,7 @@ class Venue extends gEditorial\Module
 	use Internals\PairedFront;
 	use Internals\PairedMetaBox;
 	use Internals\PairedMetaBoxTable;
+	use Internals\PairedRest;
 	use Internals\PairedRowActions;
 	use Internals\PairedTools;
 	use Internals\PostMeta;
@@ -383,7 +384,7 @@ class Venue extends gEditorial\Module
 					$this->pairedmetabox__hook_informedbox( $screen );
 				}
 
-				if ( $this->role_can( 'reports' ) )
+				if ( $this->get_setting( 'assignment_dock' ) && $this->role_can( 'reports' ) )
 					$this->paired_assignment__header_button();
 
 			} else if ( 'edit' === $screen->base ) {
@@ -501,6 +502,7 @@ class Venue extends gEditorial\Module
 			'reports',
 			'tools',
 			'imports',
+			'paired',
 		] );
 	}
 

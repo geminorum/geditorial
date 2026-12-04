@@ -39,7 +39,7 @@ class Views extends gEditorial\Module
 			'posttypes_option' => 'posttypes_option',
 			'_roles'           => [
 				'excluded_roles' => [ NULL, $this->get_settings_default_roles( [], 'subscriber' ) ],
-				// 'manage_roles'   => [ NULL, $roles ], // TODO!
+				// `'manage_roles'   => [ NULL, $roles ],` // TODO!
 				'reports_roles'  => [ NULL, $roles ],
 				'reports_post_edit',
 			],

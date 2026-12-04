@@ -685,7 +685,7 @@ class Book extends gEditorial\Module
 				return sprintf(
 					/* translators: `%s`: edition placeholder */
 					_x( '%s Edition', 'Display', 'geditorial-book' ),
-					Core\Number::localize( Core\Number::toOrdinal( $raw ?: $value ) )
+					Core\Number::localize( Core\Number::toOrdinal( $raw ?: $value ) ),
 				);
 
 			case 'publication_print':
@@ -696,7 +696,7 @@ class Book extends gEditorial\Module
 				return sprintf(
 					/* translators: `%s`: print placeholder */
 					_x( '%s Print', 'Display', 'geditorial-book' ),
-					Core\Number::localize( Core\Number::toOrdinal( $raw ?: $value ) )
+					Core\Number::localize( Core\Number::toOrdinal( $raw ?: $value ) ),
 				);
 		}
 
@@ -755,7 +755,7 @@ class Book extends gEditorial\Module
 				$this->constant( 'category_taxonomy' ),
 				[
 					'id'     => 'all',
-					// 'future' => WordPress\PostType::can( $posttype, 'publish_posts' ) ? 'on' : 'off',
+					// `'future' => WordPress\PostType::can( $posttype, 'publish_posts' ) ? 'on' : 'off',`
 					'title'  => FALSE,
 					'wrap'   => FALSE,
 				]
@@ -764,8 +764,12 @@ class Book extends gEditorial\Module
 		return $html;
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'paired',
 			$this->constant( 'main_posttype' ),
 			$this->constant( 'main_paired' ),
@@ -776,12 +780,16 @@ class Book extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$this->constant( 'main_shortcode', $tag ),
-			$this->key
+			$this->key,
 		);
 	}
 
-	public function serie_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function serie_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'assigned',
 			$this->constant( 'main_posttype' ),
 			$this->constant( 'serie_taxonomy' ),
@@ -814,7 +822,7 @@ class Book extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$this->constant( 'p2p_shortcode', $tag ),
-			$this->key
+			$this->key,
 		);
 	}
 
@@ -841,8 +849,12 @@ class Book extends gEditorial\Module
 		return $this->_p2p ? $this->p2p_get_meta_row( 'main_posttype', $post->p2p_id, ' &ndash; ', '' ) : '';
 	}
 
-	public function cover_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function cover_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$type = $this->constant( 'main_posttype' );
 		$args = [
 			'size' => WordPress\Media::getAttachmentImageDefaultSize( $type, NULL, 'medium' ),
@@ -865,7 +877,7 @@ class Book extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'cover_shortcode' ),
-			array_merge( [ 'wrap' => TRUE ], (array) $atts )
+			array_merge( [ 'wrap' => TRUE ], (array) $atts ),
 		);
 	}
 
@@ -919,8 +931,7 @@ class Book extends gEditorial\Module
 	}
 
 	// TODO: https://github.com/scribu/wp-posts-to-posts/wiki/Related-posts
-	// NOTE: DEPRECATED: use `main_shortcode()`
-	#[\Deprecated()]
+	#[\Deprecated('use `main_shortcode()`')]
 	public function list_p2p( mixed $post = NULL, string $class = '' ): void
 	{
 		if ( ! $this->_p2p )
@@ -1122,8 +1133,8 @@ class Book extends gEditorial\Module
 
 		switch ( $field ) {
 
-			case 'publication_edition': return Core\Number::localize( Core\Number::toOrdinal( $raw ) );         // NOTE: not always a number/fallback localize
-			case 'publication_print'  : return Core\Number::localize( Core\Number::toOrdinal( $raw ) );         // NOTE: not always a number/fallback localize
+			case 'publication_edition': return Core\Number::localize( Core\Number::toOrdinal( $raw ) );  // NOTE: not always a number/fallback localize
+			case 'publication_print'  : return Core\Number::localize( Core\Number::toOrdinal( $raw ) );  // NOTE: not always a number/fallback localize
 			case 'collection'         : return Core\Link::get( $raw, WordPress\URL::search( $raw ) );
 		}
 

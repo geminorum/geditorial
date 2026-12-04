@@ -222,8 +222,12 @@ class Tablelist extends gEditorial\Service
 						$list['attached'] = Core\HTML::tag( 'a', [
 							'href'   => $attached,
 							'class'  => '-link -row-link -row-link-attached',
-							'data'   => [ 'id' => $post_id, 'row' => 'attached' ],
 							'target' => '_blank',
+							'data'   => [
+								'id'     => $post_id,
+								'action' => $action,
+								'row'    => 'attached', // DEPRECATED
+							],
 						], _x( 'Attached', 'Service: Tablelist: Row Action: Post', 'geditorial' ) );
 
 					break;
@@ -237,8 +241,12 @@ class Tablelist extends gEditorial\Service
 						$list['revisions'] = Core\HTML::tag( 'a', [
 							'href'   => get_edit_post_link( $revision_id ),
 							'class'  => '-link -row-link -row-link-revisions',
-							'data'   => [ 'id' => $post_id, 'row' => 'revisions' ],
 							'target' => '_blank',
+							'data'   => [
+								'id'     => $post_id,
+								'action' => $action,
+								'row'    => 'revisions', // DEPRECATED
+							],
 						], _x( 'Revisions', 'Service: Tablelist: Row Action: Post', 'geditorial' ) );
 
 					break;
@@ -251,8 +259,12 @@ class Tablelist extends gEditorial\Service
 					$list['edit'] = Core\HTML::tag( 'a', [
 						'href'   => WordPress\Post::edit( $post_id ),
 						'class'  => '-link -row-link -row-link-edit',
-						'data'   => [ 'id' => $post_id, 'row' => 'edit' ],
 						'target' => '_blank',
+						'data'   => [
+							'id'     => $post_id,
+							'action' => $action,
+							'row'    => 'edit', // DEPRECATED
+						],
 					], _x( 'Edit', 'Service: Tablelist: Row Action: Post', 'geditorial' ) );
 
 					break;
@@ -262,8 +274,12 @@ class Tablelist extends gEditorial\Service
 					$list['view'] = Core\HTML::tag( 'a', [
 						'href'   => WordPress\Post::shortlink( $post_id ),
 						'class'  => '-link -row-link -row-link-view',
-						'data'   => [ 'id' => $post_id, 'row' => 'view' ],
 						'target' => '_blank',
+						'data'   => [
+							'id'     => $post_id,
+							'action' => $action,
+							'row'    => 'view', // DEPRECATED
+						],
 					], _x( 'View', 'Service: Tablelist: Row Action: Post', 'geditorial' ) );
 			}
 		}

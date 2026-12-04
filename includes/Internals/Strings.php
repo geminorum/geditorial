@@ -309,6 +309,9 @@ trait Strings
 		false|string $group   = 'misc',
 	): string {
 
+		if ( ! $post = WordPress\Post::get( $post ) )
+			return '';
+
 		if ( is_null( $default ) ) {
 			switch ( $context ) {
 
@@ -341,9 +344,12 @@ trait Strings
 				default:
 					$default = '{{post_title}}';
 			}
+
+		} else if ( Core\Text::has( $default, '%s' ) ) {
+
+			$default = str_ireplace( '%s', '{{post_title}}', $default );
 		}
 
-		$post   = WordPress\Post::get( $post );
 		$string = $this->get_string(
 			self::und( $prefix, $prop ),
 			$context ?? FALSE,

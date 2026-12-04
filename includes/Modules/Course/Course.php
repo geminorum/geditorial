@@ -467,8 +467,12 @@ class Course extends gEditorial\Module
 		return ModuleTemplate::spanTiles();
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'paired',
 			$this->constant( 'course_posttype' ),
 			$this->constant( 'course_paired' ),
@@ -479,12 +483,16 @@ class Course extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$this->constant( 'main_shortcode', $tag ),
-			$this->key
+			$this->key,
 		);
 	}
 
-	public function span_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function span_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'assigned',
 			$this->constant( 'course_posttype' ),
 			$this->constant( 'span_taxonomy' ),
@@ -492,12 +500,16 @@ class Course extends gEditorial\Module
 				'post_id' => NULL,
 			], (array) $atts ),
 			$content,
-			$this->constant( 'span_shortcode' )
+			$this->constant( 'span_shortcode' ),
 		);
 	}
 
-	public function cover_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function cover_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$type = $this->constant( 'course_posttype' );
 		$args = [
 			'size' => WordPress\Media::getAttachmentImageDefaultSize( $type, NULL, 'medium' ),
@@ -517,7 +529,7 @@ class Course extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'cover_shortcode' ),
-			array_merge( [ 'wrap' => TRUE ], (array) $atts )
+			array_merge( [ 'wrap' => TRUE ], (array) $atts ),
 		);
 	}
 
@@ -558,7 +570,7 @@ class Course extends gEditorial\Module
 						$this->constant( 'course_posttype' ),
 						$this->constant( 'lesson_posttype' ),
 					],
-					_x( 'Course/Lesson Date from Meta-data', 'Card', 'geditorial-course' )
+					_x( 'Course/Lesson Date from Meta-data', 'Card', 'geditorial-course' ),
 				);
 
 			gEditorial\Settings::toolboxAfterLinks( $this->get_module_links( TRUE ) );
@@ -578,7 +590,7 @@ class Course extends gEditorial\Module
 			Services\PostTypeFields::getPostDateMetaKeys(),
 			$uri,
 			$sub,
-			'tools'
+			'tools',
 		) )
 			return FALSE;
 

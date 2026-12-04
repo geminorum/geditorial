@@ -189,6 +189,11 @@ class Directorate extends gEditorial\Module
 				'planned'  => _x( 'Planned', 'Default Term', 'geditorial-directorate' ),
 				'pending'  => _x( 'Pending', 'Default Term', 'geditorial-directorate' ),
 			],
+
+			'primary_subterm' => [
+				'board'     => _x( 'Board', 'Default Term', 'geditorial-directorate' ),
+				'logistics' => _x( 'Logistics', 'Default Term', 'geditorial-directorate' ),
+			],
 		];
 	}
 
@@ -516,8 +521,12 @@ class Directorate extends gEditorial\Module
 		] );
 	}
 
-	public function subterm_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function subterm_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'assigned',
 			$this->constant( 'primary_posttype' ),
 			$this->constant( 'primary_subterm' ),
@@ -526,7 +535,7 @@ class Directorate extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$this->constant( 'subterm_shortcode', $tag ),
-			$this->key
+			$this->key,
 		);
 	}
 

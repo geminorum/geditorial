@@ -10,7 +10,6 @@ use geminorum\gEditorial\WordPress;
 
 class Tabs extends gEditorial\Module
 {
-
 	protected $disable_no_posttypes = TRUE;
 
 	public static function module(): array
@@ -44,7 +43,7 @@ class Tabs extends gEditorial\Module
 				'title' => sprintf(
 					/* translators: `%s`: supported object label */
 					_x( 'Built-in Tabs for %s', 'Setting Title', 'geditorial-tabs' ),
-					Core\HTML::tag( 'i', $posttype_label )
+					Core\HTML::tag( 'i', $posttype_label ),
 				),
 				'description' => _x( 'Select to add pre-configured tabs for posts.', 'Setting Description', 'geditorial-tabs' ),
 				'values'      => Core\Arraay::pluck( $this->_get_builtins_tabs( $posttype_name ), 'title', 'name' ),
@@ -157,9 +156,9 @@ class Tabs extends gEditorial\Module
 
 		add_action( $this->hook_base( 'content', 'after' ), [ $this, 'content_after' ], 50 );
 
-		// BS5 only for now
-		// $this->enqueue_asset_js();
-		// $this->enqueue_styles();
+		// `BS5` only for now
+		// `$this->enqueue_asset_js();`
+		// `$this->enqueue_styles();`
 	}
 
 	public function content_after( string $content ): void
@@ -246,7 +245,7 @@ class Tabs extends gEditorial\Module
 
 		return (bool) $this->filters( 'post_meta_summary_viewable',
 			(bool) count( $fields ),
-			$post
+			$post,
 		);
 	}
 
@@ -270,7 +269,7 @@ class Tabs extends gEditorial\Module
 
 		$attachemts = WordPress\Attachment::list(
 			$post->ID,
-			$this->mimetype_post_attachment_summary( $post )
+			$this->mimetype_post_attachment_summary( $post ),
 		);
 
 		return (bool) count( $attachemts );
@@ -298,7 +297,7 @@ class Tabs extends gEditorial\Module
 		return $this->filters( 'attachment_summary_mimetypes',
 			$this->get_setting( 'attachment_summary_mimetypes', $defaults ),
 			$post,
-			$defaults
+			$defaults,
 		);
 	}
 }

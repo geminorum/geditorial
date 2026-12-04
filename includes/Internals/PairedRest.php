@@ -32,7 +32,7 @@ trait PairedRest
 							'methods'             => \WP_REST_Server::READABLE,
 							'callback'            => [ $this, 'pairedrest_get_posts' ],
 							'permission_callback' => [ $this, 'pairedrest_get_posts_permissions_check' ],
-							// `'args'                => $this->pairedrest_get_collection_params(), // TODO`
+							// `'args'                => $this->pairedrest_get_collection_params(),` // TODO!
 						],
 						[
 							'methods'             => \WP_REST_Server::CREATABLE,
@@ -46,7 +46,7 @@ trait PairedRest
 							'permission_callback' => [ $this, 'pairedrest_disconnect_post_permissions_check' ],
 							// `'args'                => $this->pairedrest_get_endpoint_args_for_item_schema( WP_REST_Server::DELETABLE ),`
 						],
-						// `'schema' => [ $this, 'pairedrest_get_public_item_schema' ], // TODO`
+						// `'schema' => [ $this, 'pairedrest_get_public_item_schema' ],` // TODO!
 					],
 				);
 			}, 999 );
@@ -57,30 +57,27 @@ trait PairedRest
 		if ( ! WordPress\Post::can( (int) $request['parent'], 'read_post' ) )
 			return Services\RestAPI::getErrorForbidden();
 
-		// if ( ! $this->role_can( 'paired' ) ) // FIXME
-		// 	return Services\RestAPI::getErrorForbidden();
-
 		return TRUE;
 	}
 
 	public function pairedrest_connect_post_permissions_check( object $request ): bool|object
 	{
+		if ( $this->role_can( 'paired' ) )
+			return TRUE;
+
 		if ( ! WordPress\Post::can( (int) $request['parent'], 'edit_post' ) )
 			return Services\RestAPI::getErrorForbidden();
-
-		// if ( ! $this->role_can( 'assign' ) ) // FIXME
-		// 	return Services\RestAPI::getErrorForbidden();
 
 		return TRUE;
 	}
 
 	public function pairedrest_disconnect_post_permissions_check( object $request ): bool|object
 	{
+		if ( $this->role_can( 'paired' ) )
+			return TRUE;
+
 		if ( ! WordPress\Post::can( (int) $request['parent'], 'edit_post' ) )
 			return Services\RestAPI::getErrorForbidden();
-
-		// if ( ! $this->role_can( 'assign' ) ) // FIXME
-		// 	return Services\RestAPI::getErrorForbidden();
 
 		return TRUE;
 	}

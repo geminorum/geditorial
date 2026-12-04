@@ -104,6 +104,7 @@ trait TemplatePostType
 
 			$template = WordPress\Theme::getTemplate( $this->get_setting( 'newpost_template' ) );
 
+			// TODO: migrate to `AssetRegistry::doEnqueue()`
 			$this->enqueue_asset_js( [
 				'strings' => $this->get_strings( 'newpost_template', 'js_strings', [
 					'notarget' => _x( 'Cannot handle the target window!', 'Internal: Template Post-Type', 'geditorial' ),

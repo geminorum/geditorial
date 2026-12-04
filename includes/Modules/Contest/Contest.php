@@ -411,8 +411,12 @@ class Contest extends gEditorial\Module
 		}
 	}
 
-	public function contest_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function contest_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'paired',
 			$this->constant( 'contest_posttype' ),
 			$this->constant( 'contest_paired' ),
@@ -423,12 +427,16 @@ class Contest extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$this->constant( 'contest_shortcode', $tag ),
-			$this->key
+			$this->key,
 		);
 	}
 
-	public function cover_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function cover_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$type = $this->constant( 'contest_posttype' );
 		$args = [
 			'size' => WordPress\Media::getAttachmentImageDefaultSize( $type, NULL, 'medium' ),
@@ -448,7 +456,7 @@ class Contest extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'cover_shortcode' ),
-			array_merge( [ 'wrap' => TRUE ], (array) $atts )
+			array_merge( [ 'wrap' => TRUE ], (array) $atts ),
 		);
 	}
 
@@ -456,7 +464,7 @@ class Contest extends gEditorial\Module
 	{
 		return $this->postdate__get_post_data_for_latechores(
 			$post,
-			Services\PostTypeFields::getPostDateMetaKeys()
+			Services\PostTypeFields::getPostDateMetaKeys(),
 		);
 	}
 
@@ -489,7 +497,7 @@ class Contest extends gEditorial\Module
 						$this->constant( 'contest_posttype' ),
 						$this->constant( 'apply_posttype' ),
 					],
-					_x( 'Contest/Apply Date from Meta-data', 'Card', 'geditorial-contest' )
+					_x( 'Contest/Apply Date from Meta-data', 'Card', 'geditorial-contest' ),
 				);
 
 			gEditorial\Settings::toolboxAfterLinks( $this->get_module_links( TRUE ) );
@@ -508,7 +516,7 @@ class Contest extends gEditorial\Module
 			Services\PostTypeFields::getPostDateMetaKeys(),
 			$uri,
 			$sub,
-			'tools'
+			'tools',
 		) )
 			return FALSE;
 

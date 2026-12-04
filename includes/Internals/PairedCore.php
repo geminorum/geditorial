@@ -90,10 +90,10 @@ trait PairedCore
 				'hierarchical' => $paired[4],
 
 				'capabilities' => [
-					'manage_terms' => self::und( 'manage_paired', $captype[1] ),
-					'edit_terms'   => self::und( 'edit_paired', $captype[1] ),
-					'delete_terms' => self::und( 'delete_paired', $captype[1] ),
-					'assign_terms' => self::und( 'assign_paired', $captype[1] ),
+					'manage_terms' => self::und( 'manage', 'paired', $captype[1] ),
+					'edit_terms'   => self::und( 'edit',   'paired', $captype[1] ),
+					'delete_terms' => self::und( 'delete', 'paired', $captype[1] ),
+					'assign_terms' => self::und( 'assign', 'paired', $captype[1] ),
 				],
 			];
 
@@ -211,8 +211,6 @@ trait PairedCore
 							? [ 'exist' ]
 							: [ 'do_not_allow' ];
 
-						break;
-
 					case 'assign_term':
 
 						$term = get_term( (int) $args[0] );
@@ -222,6 +220,9 @@ trait PairedCore
 
 						if ( $this->constant( $paired[1] ) != $term->taxonomy )
 							return $caps;
+
+						if ( $this->role_can( 'paired', $user_id ) )
+							return [ 'exist' ];
 
 						if ( ! $roles = get_term_meta( $term->term_id, 'roles', TRUE ) )
 							return $caps;
@@ -820,7 +821,7 @@ trait PairedCore
 		add_action( 'save_post_'.$paired_posttype,
 			function ( $post_id, $post, $update ) use ( $constants ) {
 
-				// we handle updates on another action, @SEE: `post_updated` action
+				// NOTE: we handle updates on another action, @SEE: `post_updated` action
 				if ( ! $update )
 					$this->paired_do_save_to_post_new( $post, $constants[0], $constants[1] );
 
@@ -1045,7 +1046,7 @@ trait PairedCore
 	{
 		return $this->paired_get_to_term_direct( $post,
 			$this->constant( $posttype_constant_key ),
-			$this->constant( $tax_constant_key )
+			$this->constant( $tax_constant_key ),
 		);
 	}
 

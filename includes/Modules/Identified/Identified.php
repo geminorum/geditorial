@@ -223,7 +223,7 @@ class Identified extends gEditorial\Module
 		$this->action( 'template_newpost_beforetitle', 6, 8, FALSE, $this->base );
 		$this->filter( 'pairedrest_prepped_post', 3, 9, FALSE, $this->base );
 		$this->filter( 'pairedimports_fields', 6, 22, FALSE, $this->base );
-		$this->filter( 'pairedmetabox_tablelist_columns', 6, 12, FALSE, $this->base );
+		$this->filter( 'pairedmetabox_tablelist_columns', 7, 12, FALSE, $this->base );
 		$this->filter( 'subcontent_provide_summary', 4, 8, FALSE, $this->base );
 		$this->filter( 'linediscovery_data_for_post', 4, 8, FALSE, $this->base );
 		$this->filter( 'searchselect_pre_query_posts', 3, 8, FALSE, $this->base );
@@ -496,6 +496,7 @@ class Identified extends gEditorial\Module
 		?object $paired_post,
 		?object $paired_term,
 		?array $fields,
+		bool $can_assign,
 	): array {
 
 		$supported = $this->posttypes();
