@@ -134,6 +134,32 @@ class AssetRegistry extends gEditorial\Service
 		);
 	}
 
+	public static function doEnqueue(
+		string  $asset_mainkey,
+		?array  $asset_config    = [],
+		?string $enqueue_context = NULL,
+		?array  $dependencies    = NULL,
+	): string {
+
+		static $enqueued = [];
+
+		if ( ! empty( $enqueued[$asset_mainkey] ) )
+			return $enqueued[$asset_mainkey];
+
+		if ( ! array_key_exists( '_nonce', $asset_config ) )
+			$asset_config['_nonce'] = wp_create_nonce( $asset_mainkey );
+
+		self::enqueue_asset_config(
+			$asset_config,
+			Core\Text::sanitizeHook( $asset_mainkey ),
+		);
+
+		return $enqueued[$asset_mainkey] = gEditorial\Scripts::enqueue(
+			self::dot( $enqueue_context ?? ( is_admin() ? 'admin' : 'front' ), $asset_mainkey ),
+			$dependencies ?? [ 'jquery' ],
+		);
+	}
+
 	public static function enqueue_asset_config( array $args = [], ?string $module = NULL ): bool
 	{
 		static::$asset_config = TRUE;

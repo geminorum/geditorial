@@ -219,21 +219,13 @@ class AdminScreen extends gEditorial\Service
 		if ( ! apply_filters( self::und( static::BASE, $mainkey, 'enhancements' ), TRUE, $taxonomy, $mainkey, $screen ) )
 			return FALSE;
 
-		if ( 'edit-tags' === $screen->base ) {
-
-			$asset = [
-				// `'_nonce'   => wp_create_nonce( $mainkey ),`
-				// `'strings'  => [],`
+		if ( 'edit-tags' === $screen->base )
+			return AssetRegistry::doEnqueue( $mainkey, [
 				'settings' => [
-					'inputs'  => apply_filters( self::und( static::BASE, $mainkey, 'fillbyquery', 'inputs' ), [], $taxonomy, $mainkey ),
-					'selects' => apply_filters( self::und( static::BASE, $mainkey, 'fillbyquery', 'selects' ), [], $taxonomy, $mainkey ),
+					'inputs'  => apply_filters( self::und( static::BASE, $mainkey, 'fillbyquery', 'inputs'  ), [], $taxonomy, $mainkey, $screen->base ),
+					'selects' => apply_filters( self::und( static::BASE, $mainkey, 'fillbyquery', 'selects' ), [], $taxonomy, $mainkey, $screen->base ),
 				],
-			];
-
-			AssetRegistry::enqueue_asset_config( $asset, $mainkey );
-
-			return gEditorial\Scripts::enqueue( self::dot( $screen->base, $mainkey ) );
-		}
+			], $screen->base );
 
 		return $mainkey;
 	}
