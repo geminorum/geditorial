@@ -121,6 +121,7 @@ trait CoreTaxonomies
 			'archive_content' => NULL,     // Used to suggest on content of the archive page // TODO
 			'meta_tagline'    => NULL,     // `FALSE`, meta-key or `TRUE` for default `tagline` // TODO
 			'suitable_metas'  => NULL,     // Optional list of meta suggested for this taxonomy.
+			'keep_all_terms'  => NULL,
 			'search_titles'   => NULL,
 			'ical_source'     => TRUE,     // `TRUE`/`FALSE`/`paired`
 
@@ -413,6 +414,7 @@ trait CoreTaxonomies
 				case 'search_titles'   : $args[Services\AdvancedQueries::TAXONOMY_PROP]       = $value; break;
 				case 'ical_source'     : $args[Services\Calendars::TAXONOMY_ICAL_SOURCE]      = $value; break;
 				case 'suitable_metas'  : $args[Services\TaxonomyFields::SUITABLE_METAS_PROP]  = $value; break;
+				case 'keep_all_terms'  : $args[Services\TaxonomyTerms::KEEP_ALL_TERMS]        = $value; break;
 
 				// TODO: support combination of settings:
 				// -- restricted terms

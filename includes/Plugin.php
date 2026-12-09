@@ -256,6 +256,7 @@ class Plugin extends WordPress\Plugin
 			'Tablelist',
 			'TaxonomyFields',
 			'TaxonomyTaxonomy',
+			'TaxonomyTerms',
 			'TermHierarchy',
 			'TermRelations',
 			'Vehicles',
