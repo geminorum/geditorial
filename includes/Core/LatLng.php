@@ -274,6 +274,7 @@ class LatLng extends Base
 
 		switch ( URL::untrail( $url['base'] ) ) {
 
+			// @SEE: https://www.mediawiki.org/wiki/GeoHack
 			case 'geohack.toolforge.org/geohack.php':
 			case 'tools.wmflabs.org/geohack/geohack.php': // old links
 

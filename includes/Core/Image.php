@@ -11,7 +11,7 @@ class Image extends Base
 	 *
 	 * @param string $filename
 	 * @param array $image_info
-	 * @return array|false
+	 * @return false|array
 	 */
 	public static function size( $filename, &$image_info = NULL )
 	{

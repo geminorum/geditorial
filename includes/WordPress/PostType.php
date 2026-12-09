@@ -681,7 +681,10 @@ class PostType extends Core\Base
 		if ( ! $object->show_in_rest )
 			return FALSE;
 
-		$route = sprintf( '/%s/%s', $object->rest_namespace, $object->rest_base );
+		$route = sprintf( '/%s/%s',
+			$object->rest_namespace,
+			$object->rest_base,
+		);
 
 		// NOTE: core filter
 		return apply_filters( 'rest_route_for_post_type_items', $route, $object );
