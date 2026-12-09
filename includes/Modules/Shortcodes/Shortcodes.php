@@ -64,6 +64,8 @@ class Shortcodes extends gEditorial\Module
 			'term-tiles'      => _x( 'Term Tiles', 'Shortcode Name', 'geditorial-shortcodes' ),
 			'posts-assigned'  => _x( 'Posts Assigned', 'Shortcode Name', 'geditorial-shortcodes' ),
 			'circle-progress' => _x( 'Circle Progress', 'Shortcode Name', 'geditorial-shortcodes' ),
+
+			'taxonomy-navigation' => _x( 'Taxonomy Navigation', 'Shortcode Name', 'geditorial-shortcodes' ),
 		];
 	}
 
@@ -74,6 +76,8 @@ class Shortcodes extends gEditorial\Module
 			'term_tiles_shortcode'      => 'term-tiles',
 			'posts_assigned_shortcode'  => 'posts-assigned',
 			'circle_progress_shortcode' => 'circle-progress',
+
+			'taxonomy_navigation_shortcode' => 'taxonomy-navigation',
 		];
 	}
 
@@ -378,6 +382,39 @@ class Shortcodes extends gEditorial\Module
 			$this->constant( 'circle_progress_shortcode' ),
 			$args,
 			FALSE
+		);
+	}
+
+	public function taxonomy_navigation_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
+	{
+		$args = WordPress\ShortCode::attributes( [
+			'posttype'    => NULL,
+			'taxonomy'    => NULL,
+			'parent_term' => 0,
+			'context'     => NULL,
+			'wrap'        => TRUE,
+			'class'       => '',
+			'before'      => '',
+			'after'       => '',
+		], $atts, $tag ?: $this->constant( 'taxonomy_navigation_shortcode' ) );
+
+		if ( FALSE === $args['context'] )
+			return NULL;
+
+		if ( ! $args['completed'] || ! $args['total'] )
+			return $content;
+
+		$html = self::buffer( [ Services\TaxonomyTerms::class, 'show_taxonomy_navigation' ], [
+			$args['posttype'],
+			$args['taxonomy'],
+			(int) $args['parent_term'],
+		] );
+
+		return gEditorial\ShortCode::wrap(
+			$html,
+			$this->constant( 'taxonomy_navigation_shortcode' ),
+			$args,
+			FALSE,
 		);
 	}
 }
