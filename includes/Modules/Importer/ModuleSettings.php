@@ -59,12 +59,12 @@ class ModuleSettings extends gEditorial\Settings
 		] ) );
 	}
 
-	public static function post_cleanup_raw_data( $post, $metakeys, $verbose = FALSE )
+	public static function post_cleanup_raw_data( mixed $post, array $metakeys, bool $verbose = FALSE ): bool
 	{
 		if ( ! $post = WordPress\Post::get( $post ) )
 			return self::processingListItem( $verbose, gEditorial\Plugin::wrong( FALSE ) );
 
-		if ( ! $meta = WordPress\Post::getMeta( $post, FALSE ) )
+		if ( ! $meta = WordPress\PostMeta::all( $post, FALSE ) )
 			return self::processingListItem( $verbose,
 				/* translators: `%1$s`: post title, `%2$s`: post id */
 				_x( 'No meta-data available on &ldquo;%1$s&rdquo; (%2$s).', 'Notice', 'geditorial-importer' ), [
@@ -76,7 +76,7 @@ class ModuleSettings extends gEditorial\Settings
 
 			$keys = Core\Arraay::prepString(
 				$metakey, // original key
-				array_keys( Core\Arraay::getByKeyLike( $meta, sprintf( '/^%s_+/', preg_quote( $metakey, '/' ) ) ) )
+				array_keys( Core\Arraay::getByKeyLike( $meta, sprintf( '/^%s_+/', preg_quote( $metakey, '/' ) ) ) ),
 			);
 
 			foreach ( $keys as $key )

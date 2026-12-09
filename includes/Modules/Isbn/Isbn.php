@@ -318,8 +318,12 @@ class Isbn extends gEditorial\Module
 		}
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'id'      => get_queried_object_id(),
 			'raw'     => NULL,
@@ -350,7 +354,7 @@ class Isbn extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'main_shortcode' ),
-			$args
+			$args,
 		);
 	}
 

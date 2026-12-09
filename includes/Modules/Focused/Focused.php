@@ -135,6 +135,7 @@ class Focused extends gEditorial\Module
 			'auto_parents'    => $this->get_setting( 'auto_term_parents', TRUE ),
 			'single_selected' => ! $this->get_setting( 'selectmultiple_term', TRUE ),
 			'custom_captype'  => TRUE,
+			'keep_all_terms'  => TRUE,
 		] );
 
 		$this->corecaps__handle_taxonomy_metacaps_roles( 'main_taxonomy' );
@@ -241,8 +242,12 @@ class Focused extends gEditorial\Module
 		return $classes;
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'assigned',
 			'post',
 			$this->constant( 'main_taxonomy' ),
@@ -252,7 +257,7 @@ class Focused extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$tag ?: $this->constant( 'main_shortcode' ),
-			$this->key
+			$this->key,
 		);
 	}
 

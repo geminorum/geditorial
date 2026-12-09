@@ -442,7 +442,7 @@ class Dossier extends gEditorial\Module
 		);
 	}
 
-	public function span_shortcode( 
+	public function span_shortcode(
 		null|string|array $atts    = [],
 		?string           $content = NULL,
 		string            $tag     = '',
@@ -459,7 +459,7 @@ class Dossier extends gEditorial\Module
 		);
 	}
 
-	public function cover_shortcode( 
+	public function cover_shortcode(
 		null|string|array $atts    = [],
 		?string           $content = NULL,
 		string            $tag     = '',

@@ -210,11 +210,11 @@ class TermHierarchy extends gEditorial\Service
 	 * Retrieves a single targeted term form a taxonomy with select-single prop.
 	 *
 	 * @param string|object $taxonomy
-	 * @param array|false $terms
+	 * @param false|array $terms
 	 * @param false|object $post
 	 * @return false|object
 	 */
-	public static function getSingleSelectTerm( string|object $taxonomy, array|false $terms, mixed $post = FALSE ): false|object
+	public static function getSingleSelectTerm( string|object $taxonomy, false|array $terms, mixed $post = FALSE ): false|object
 	{
 		// if ( is_null( $terms ) )
 		// 	return NULL; // Maybe in the process of clearing!

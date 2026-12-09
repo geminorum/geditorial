@@ -1585,7 +1585,7 @@ class Terms extends gEditorial\Module
 							Core\HTML::getDashicon(
 								$icons[$field],
 								Core\URL::prepTitle( $meta ),
-								'-icon-'.$field
+								'-icon-'.$field,
 							),
 							$meta,
 							TRUE

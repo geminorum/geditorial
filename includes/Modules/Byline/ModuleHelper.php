@@ -254,7 +254,7 @@ class ModuleHelper extends gEditorial\Helper
 		if ( ! $extend || ! in_array( $extend, static::HINT_EXTENDS, TRUE ) )
 			return $hints;
 
-		if ( ! $metas = WordPress\Post::getMeta( $post ) )
+		if ( ! $metas = WordPress\PostMeta::all( $post ) )
 			return $hints;
 
 		$parser     = Services\Individuals::isParserAvailable();

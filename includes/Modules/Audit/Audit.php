@@ -153,6 +153,7 @@ class Audit extends gEditorial\Module
 			'meta_box_cb'        => '__checklist_restricted_terms_callback',
 		], NULL, [
 			'custom_captype' => TRUE,
+			'keep_all_terms' => TRUE,
 		] );
 
 		$this->hook_taxonomy_tabloid_exclude_rendered( 'main_taxonomy' );
@@ -437,6 +438,7 @@ class Audit extends gEditorial\Module
 	{
 		return $this->framepage_get_mainlink_for_post( $post, [
 			'text'         => Services\Icons::get( $this->module->icon, NULL, '-row-action-icon' ),
+			'compact'      => FALSE,
 			'context'      => 'rowaction',
 			'link_context' => 'overview',
 			'maxwidth'     => '920px',

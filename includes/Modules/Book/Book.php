@@ -709,7 +709,8 @@ class Book extends gEditorial\Module
 		$this->register_taxonomy( 'size_taxonomy', [
 			'meta_box_cb' => FALSE,
 		], 'main_posttype', [
-			'custom_icon' => 'image-crop',
+			'keep_all_terms' => TRUE,
+			'custom_icon'    => 'image-crop',
 		] );
 
 		$this->add_posttype_fields_for( 'meta', 'main_posttype' );
@@ -849,7 +850,7 @@ class Book extends gEditorial\Module
 		return $this->_p2p ? $this->p2p_get_meta_row( 'main_posttype', $post->p2p_id, ' &ndash; ', '' ) : '';
 	}
 
-	public function cover_shortcode( 
+	public function cover_shortcode(
 		null|string|array $atts    = [],
 		?string           $content = NULL,
 		string            $tag     = '',

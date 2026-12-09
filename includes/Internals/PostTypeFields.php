@@ -1538,14 +1538,24 @@ trait PostTypeFields
 				}
 
 				$register_args = array_merge( [
-					/**
-					 * Accepts `post`, `comment`, `term`, `user`
-					 * or any other object type with an associated meta table
-					 */
 					'object_subtype' => $posttype,
 					'description'    => WordPress\Strings::makeTitleAttribute( $args['title'], $args['description'] ),
 					'auth_callback'  => [ $this, 'register_auth_callback_posttypefields' ],
 					'show_in_rest'   => TRUE,
+
+					// @REF: https://developer.wordpress.org/reference/functions/register_meta/
+					/*** ```
+					'object_subtype'    => '',
+					'type'              => 'string',
+					'label'             => '',
+					'description'       => '',
+					'default'           => '',
+					'single'            => false,
+					'sanitize_callback' => null,
+					'auth_callback'     => null,
+					'show_in_rest'      => false,
+					'revisions_enabled' => false,
+					``` **/
 				], $defaults );
 
 				// FIXME: WTF?!: double sanitizes along with store meta-box default sanitize.
@@ -1557,14 +1567,15 @@ trait PostTypeFields
 					$register_args['show_in_rest'] = FALSE;
 
 				$meta_key = $this->get_postmeta_key( $field );
-				$filtered = $this->filters( 'register_field_args',
-					$register_args,
-					$meta_key,
-					$posttype,
-				);
 
-				if ( FALSE !== $filtered )
-					register_meta( 'post', $meta_key, $filtered );
+				WordPress\PostMeta::register(
+					$meta_key,
+					$this->filters( 'register_field_args',
+						$register_args,
+						$meta_key,
+						$posttype,
+					),
+				);
 			}
 		}
 	}

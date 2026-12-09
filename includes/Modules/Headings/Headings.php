@@ -35,7 +35,7 @@ class Headings extends gEditorial\Module
 	protected function get_global_settings(): array
 	{
 		return [
-			'_general'         => [
+			'_general' => [
 				[
 					'field'       => 'toc_title',
 					'type'        => 'text',
@@ -96,7 +96,7 @@ class Headings extends gEditorial\Module
 			return $content;
 
 		// @SOURCE: https://wordpress.org/plugins/add-ids-to-header-tags/
-		// $pattern = '#(?P<full_tag><(?P<tag_name>h\d)(?P<tag_extra>[^>]*)>(?P<tag_contents>[^<]*)</h\d>)#';
+		// `$pattern = '#(?P<full_tag><(?P<tag_name>h\d)(?P<tag_extra>[^>]*)>(?P<tag_contents>[^<]*)</h\d>)#';`
 		$pattern = "/<h([0-9])(.*?)>(.*?)<\/h([0-9])>/imu";
 
 		return preg_replace_callback( $pattern, [ $this, 'toc_callback' ], $content );

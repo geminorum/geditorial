@@ -135,6 +135,7 @@ class Labeled extends gEditorial\Module
 			'show_in_nav_menus'  => (bool) $this->get_setting( 'show_in_navmenus' ),
 		], FALSE, [
 			'custom_captype' => TRUE,
+			'keep_all_terms' => TRUE,
 		] );
 
 		$this->corecaps__handle_taxonomy_metacaps_roles( 'main_taxonomy' );

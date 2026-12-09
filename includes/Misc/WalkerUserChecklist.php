@@ -38,7 +38,7 @@ class WalkerUserChecklist extends \Walker
 			if ( in_array( $user->user_login, (array) $args['selected'] ) ) {
 				$inner_class.= ' selected -selected';
 				$aria_checked = 'true';
-				// $icon_after   = Core\HTML::getDashicon( 'yes' ); // working but no need
+				// `$icon_after   = Core\HTML::getDashicon( 'yes' );` // working but no need
 			}
 
 			$output.= '<li class="-user">'

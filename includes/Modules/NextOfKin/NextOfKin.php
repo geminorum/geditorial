@@ -140,7 +140,7 @@ class NextOfKin extends gEditorial\Module
 
 		$strings['metabox'] = [
 			'supportedbox_title'  => _x( 'Family', 'MetaBox Title', 'geditorial-next-of-kin' ),
-			// 'metabox_action' => _x( 'Directory', 'MetaBox Action', 'geditorial-next-of-kin' ),
+			// `'metabox_action' => _x( 'Directory', 'MetaBox Action', 'geditorial-next-of-kin' ),`
 
 			/* translators: `%1$s`: current post title, `%2$s`: post-type singular name */
 			'mainbutton_title' => _x( 'Family of %1$s', 'Button Title', 'geditorial-next-of-kin' ),
@@ -238,6 +238,7 @@ class NextOfKin extends gEditorial\Module
 			'data_length'        => _x( '10', 'Main Taxonomy Argument: `data_length`', 'geditorial-next-of-kin' ),
 		], NULL, [
 			'custom_captype'  => TRUE,
+			'keep_all_terms'  => TRUE,
 			'custom_icon'     => 'buddicons-tracking',
 			'single_selected' => TRUE,
 		] );

@@ -20,7 +20,8 @@ class Unavailable extends gEditorial\Module
 			'frontend' => FALSE,
 			'access'   => 'beta',
 			'keywords' => [
-
+				'archives',
+				'comments',
 			],
 		];
 	}
@@ -96,8 +97,8 @@ class Unavailable extends gEditorial\Module
 					Services\Ajax::errorMessage();
 
 				Services\Ajax::success( _x( 'Restored', 'Message', 'geditorial-unavailable' ) );
+				break;
 
-			break;
 			case 'comment_doarchive':
 
 				if ( empty( $post['c'] ) )

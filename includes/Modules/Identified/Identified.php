@@ -1194,7 +1194,7 @@ class Identified extends gEditorial\Module
 		return $matched;
 	}
 
-	public function importer_posts_insert( array|false $data, array $arguments ): array|false
+	public function importer_posts_insert( false|array $data, array $arguments ): false|array
 	{
 		if ( FALSE === $data )
 			return $data; // already aborted!

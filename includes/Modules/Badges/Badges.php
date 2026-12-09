@@ -102,6 +102,7 @@ class Badges extends gEditorial\Module
 			'show_in_nav_menus'  => (bool) $this->get_setting( 'show_in_navmenus' ),
 		], NULL, [
 			'custom_captype'  => TRUE,
+			'keep_all_terms'  => TRUE,
 			'single_selected' => ! $this->get_setting( 'selectmultiple_term', TRUE ),
 		] );
 

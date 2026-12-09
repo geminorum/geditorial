@@ -217,6 +217,7 @@ class Entry extends gEditorial\Module
 
 				$this->_edit_screen( $screen->post_type );
 
+				$this->modulelinks__register_headerbuttons();
 				$this->coreadmin__hook_admin_ordering( $screen->post_type );
 				$this->_hook_bulk_post_updated_messages( 'main_posttype' );
 				$this->corerestrictposts__hook_screen_taxonomies( 'category_taxonomy' );
@@ -285,8 +286,12 @@ class Entry extends gEditorial\Module
 		return $html;
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'assigned',
 			$this->constant( 'main_posttype' ),
 			$this->constant( 'category_taxonomy' ),
@@ -295,7 +300,7 @@ class Entry extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$tag ?: $this->constant( 'main_shortcode' ),
-			$this->key
+			$this->key,
 		);
 	}
 
@@ -314,7 +319,7 @@ class Entry extends gEditorial\Module
 	}
 
 	// Cleans-up query argument added by `Markdown` module
-	public function redirect_canonical( $redirect_url, $requested_url )
+	public function redirect_canonical( string $redirect_url, string $requested_url ): string
 	{
 		return remove_query_arg( 'post_type', $redirect_url );
 	}

@@ -123,6 +123,7 @@ class Abo extends gEditorial\Module
 		], NULL, [
 			'is_viewable'     => $this->get_setting( 'contents_viewable', TRUE ),
 			'custom_captype'  => TRUE,
+			'keep_all_terms'  => TRUE,
 			'single_selected' => TRUE,
 			'suitable_metas'  => [
 				'code',

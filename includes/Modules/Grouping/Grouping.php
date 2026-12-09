@@ -125,7 +125,7 @@ class Grouping extends gEditorial\Module
 				Core\HTML::escape( $taxonomy->labels->name ),
 				Core\HTML::escape( $menu_name ),
 				$taxonomy->cap->manage_terms,
-				'edit-tags.php?taxonomy='.$taxonomy->name
+				'edit-tags.php?taxonomy='.$taxonomy->name,
 			);
 		}
 	}
@@ -194,14 +194,14 @@ class Grouping extends gEditorial\Module
 			$icon = $this->get_column_icon(
 				WordPress\Taxonomy::edit( $custom['name'] ),
 				$custom['icon'] ?: NULL,
-				$custom['menu']
+				$custom['menu'],
 			);
 
 			gEditorial\Helper::renderUserTermsEditRow(
 				$user->ID,
 				$custom['name'],
 				sprintf( $before, '-taxonomy-'.$custom['rewrite'] ).$icon,
-				$after
+				$after,
 			);
 		}
 	}
@@ -249,7 +249,7 @@ class Grouping extends gEditorial\Module
 				$this->classs( $taxonomy->name, 'taxonomy' ),
 				NULL,
 				'<table class="form-table">',
-				'</table>'
+				'</table>',
 			);
 		}
 	}
@@ -263,7 +263,7 @@ class Grouping extends gEditorial\Module
 			gEditorial\MetaBox::storeObjectTaxonomy(
 				$custom['name'],
 				$user_id,
-				self::req( $this->classs( $custom['name'], 'taxonomy' ) )
+				self::req( $this->classs( $custom['name'], 'taxonomy' ) ),
 			);
 	}
 

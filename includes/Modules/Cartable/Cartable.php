@@ -192,12 +192,15 @@ class Cartable extends gEditorial\Module
 				'rewrite'      => FALSE,
 				'show_ui'      => FALSE,
 				'meta_box_cb'  => FALSE,
+				'capabilities' => [
+					'manage_terms' => $this->caps['settings'],
+					'edit_terms'   => $this->caps['settings'],
+					'delete_terms' => $this->caps['settings'],
+					'assign_terms' => self::und( 'assign', $this->constant( 'user_taxonomy' ) ),
+				],
 			], NULL, [
-				'custom_icon'  => 'admin-users',
-				'manage_terms' => $this->caps['settings'],
-				'edit_terms'   => $this->caps['settings'],
-				'delete_terms' => $this->caps['settings'],
-				'assign_terms' => self::und( 'assign', $this->constant( 'user_taxonomy' ) ),
+				'keep_all_terms' => TRUE,
+				'custom_icon'    => 'admin-users',
 			] );
 
 			// new term for new users
@@ -216,12 +219,15 @@ class Cartable extends gEditorial\Module
 				'public'       => FALSE,
 				'rewrite'      => FALSE,
 				'show_in_menu' => FALSE,
+				'capabilities' => [
+					'manage_terms' => $this->caps['settings'],
+					'edit_terms'   => $this->caps['settings'],
+					'delete_terms' => $this->caps['settings'],
+					'assign_terms' => self::und( 'assign', $this->constant( 'type_taxonomy' ) ),
+				],
 			], NULL, [
-				'custom_icon'  => 'tag',
-				'manage_terms' => $this->caps['settings'],
-				'edit_terms'   => $this->caps['settings'],
-				'delete_terms' => $this->caps['settings'],
-				'assign_terms' => self::und( 'assign', $this->constant( 'type_taxonomy' ) ),
+				'custom_icon'    => 'tag',
+				'keep_all_terms' => TRUE,
 			] );
 
 			$this->support_types = TRUE;
@@ -240,12 +246,15 @@ class Cartable extends gEditorial\Module
 			'public'       => FALSE,
 			'rewrite'      => FALSE,
 			'show_ui'      => FALSE,
+			'capabilities' => [
+				'manage_terms' => $this->caps['settings'],
+				'edit_terms'   => $this->caps['settings'],
+				'delete_terms' => $this->caps['settings'],
+				'assign_terms' => self::und( 'assign', $this->constant( 'group_taxonomy' ) ),
+			],
 		], NULL, [
-			'custom_icon'  => 'groups',
-			'manage_terms' => $this->caps['settings'],
-			'edit_terms'   => $this->caps['settings'],
-			'delete_terms' => $this->caps['settings'],
-			'assign_terms' => self::und( 'assign', $this->constant( 'group_taxonomy' ) ),
+			'custom_icon'    => 'groups',
+			'keep_all_terms' => TRUE,
 		] );
 
 		$this->filter( 'wp_update_term_data', 4 );

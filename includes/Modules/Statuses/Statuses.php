@@ -140,7 +140,7 @@ class Statuses extends gEditorial\Module
 
 			$can = $this->role_can( 'status', NULL, FALSE, TRUE, '_roles_'.$status->term_id );
 
-			$metas = WordPress\Term::getMeta( $status, [
+			$metas = WordPress\TermMeta::all( $status, [
 				'order'     => '',
 				'color'     => '',
 				'posttype'  => '',

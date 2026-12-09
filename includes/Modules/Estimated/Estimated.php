@@ -175,13 +175,13 @@ class Estimated extends gEditorial\Module
 				'parent' => $parent,
 				'id'     => $node_id,
 				'title'  => $icon.$title,
-				'href'   => FALSE, // $this->get_module_url(),
+				'href'   => FALSE, // `$this->get_module_url(),`
 				'meta'   => [
 					'class' => $this->adminbar__get_css_class( '-not-linked' ),
 					'title' => sprintf(
 						/* translators: `%s`: average word count */
 						_x( 'If you try to read %s words per minute.', 'Title Attr', 'geditorial-estimated' ),
-						Core\Number::format( $this->get_setting( 'average', 250 ) )
+						Core\Number::format( $this->get_setting( 'average', 250 ) ),
 					),
 				],
 			];
@@ -205,7 +205,7 @@ class Estimated extends gEditorial\Module
 		printf( $before, '-estimated' );
 			echo self::spc(
 				$this->get_column_icon(),
-				$html
+				$html,
 			);
 		echo $after;
 	}
@@ -223,7 +223,7 @@ class Estimated extends gEditorial\Module
 
 		$this->wrap_content_insert(
 			Core\HTML::small( $html, 'text-muted' ),
-			'd-inline-flex', // 'clearfix'
+			'd-inline-flex', // `clearfix`
 		);
 	}
 
@@ -272,7 +272,7 @@ class Estimated extends gEditorial\Module
 
 		return self::spc(
 			$prefix ?? $this->get_setting_fallback( 'prefix', _x( 'Estimated read time:', 'Setting Default', 'geditorial-estimated' ) ),
-			$this->get_time_estimated( $wordcount, TRUE )
+			$this->get_time_estimated( $wordcount, TRUE ),
 		);
 	}
 
@@ -287,14 +287,14 @@ class Estimated extends gEditorial\Module
 			$estimated = sprintf(
 				/* translators: `%s`: number of minutes */
 				_n( '%s minute', '%s minutes', $minutes, 'geditorial-estimated' ),
-				Core\Number::localize( $minutes )
+				Core\Number::localize( $minutes ),
 			);
 
 		if ( $info )
 			return '<span data-bs-toggle="tooltip" title="'.Core\HTML::escape( sprintf(
 				/* translators: `%s`: average word count */
 				_x( 'If you try to read %s words per minute.', 'Title Attr', 'geditorial-estimated' ),
-				Core\Number::format( $avgtime )
+				Core\Number::format( $avgtime ),
 			) ).'">'.$estimated.'</span>';
 
 		return $estimated;

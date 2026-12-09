@@ -551,7 +551,7 @@ class Settings extends WordPress\Main
 		?string                 $title   = NULL,
 		null|false|string|array $back    = NULL,
 		?string                 $to      = NULL,
-		string|array|false      $icon    = '',
+		false|string|array      $icon    = '',
 		false|int               $count   = FALSE,
 		bool                    $search  = FALSE,
 		bool                    $filters = FALSE,

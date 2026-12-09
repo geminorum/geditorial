@@ -337,7 +337,7 @@ trait PairedAssignment
 
 	protected function paired_assignment__render_metabox(
 		?object     $object,
-		array|false $box,
+		false|array $box,
 		?string     $context = NULL,
 		?string     $target  = NULL,
 	): bool {

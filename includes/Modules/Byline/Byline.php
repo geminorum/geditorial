@@ -193,8 +193,9 @@ class Byline extends gEditorial\Module
 			'public'       => FALSE,
 			'rewrite'      => FALSE,
 		], FALSE, [
-			'custom_icon'   => 'nametag',
-			'admin_managed' => $this->role_can( 'manage' ) ? NULL : TRUE,
+			'keep_all_terms' => TRUE,
+			'custom_icon'    => 'nametag',
+			'admin_managed'  => $this->role_can( 'manage' ) ? NULL : TRUE,
 		] );
 
 		$this->register_shortcode( 'main_shortcode' );
@@ -756,7 +757,7 @@ class Byline extends gEditorial\Module
 	public function get_term_relations( object $term, object $post, array $fields, array $legacy = [] ): array
 	{
 		$relation = [];
-		$meta     = WordPress\Term::getMeta( $term );
+		$meta     = WordPress\TermMeta::all( $term );
 		$fallback = array_key_exists( $term->term_id, $legacy ) ? $legacy[$term->term_id] : [];
 
 		foreach ( $fields as $field => $args ) {

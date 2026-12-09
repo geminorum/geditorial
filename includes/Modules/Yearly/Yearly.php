@@ -126,6 +126,7 @@ class Yearly extends gEditorial\Module
 			'is_viewable'     => $this->get_setting( 'contents_viewable', TRUE ),
 			'single_selected' => ! $this->get_setting( 'selectmultiple_term' ),
 			'custom_captype'  => TRUE,
+			'keep_all_terms'  => TRUE,
 			'reverse_ordered' => 'name',
 			'suitable_metas'  => [
 				'code' => [ _x( 'Year', 'Meta Field', 'geditorial-yearly' ), FALSE ],

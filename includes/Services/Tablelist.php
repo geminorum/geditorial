@@ -699,7 +699,7 @@ class Tablelist extends gEditorial\Service
 		return array_merge( [
 			'title'    => $title ?? _x( 'Meta', 'Service: Tablelist: Column: Term Desc', 'geditorial' ),
 			'callback' => static function ( mixed $value, mixed $row, string|array $column, int|string $index, int|string $key, array $args ) {
-				if ( ! $meta = WordPress\Term::getMeta( $row ) )
+				if ( ! $meta = WordPress\TermMeta::all( $row ) )
 					return gEditorial\Helper::htmlEmpty();
 
 				return Core\HTML::wrap( self::dump( $meta, TRUE, FALSE ), '-debug-wrap' );

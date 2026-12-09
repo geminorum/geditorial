@@ -152,7 +152,7 @@ class Diagnosed extends gEditorial\Module
 
 		$strings['metabox'] = [
 			'supportedbox_title'  => _x( 'Medical', 'MetaBox Title', 'geditorial-diagnosed' ),
-			// 'metabox_action' => _x( 'Directory', 'MetaBox Action', 'geditorial-diagnosed' ),
+			// `'metabox_action' => _x( 'Directory', 'MetaBox Action', 'geditorial-diagnosed' ),`
 
 			/* translators: `%1$s`: current post title, `%2$s`: post-type singular name */
 			'mainbutton_title' => _x( 'Medical Records of %1$s', 'Button Title', 'geditorial-diagnosed' ),
@@ -234,6 +234,7 @@ class Diagnosed extends gEditorial\Module
 			'auto_parents'    => $this->get_setting( 'auto_term_parents', TRUE ),
 			'single_selected' => ! $this->get_setting( 'selectmultiple_term', TRUE ),
 			'custom_captype'  => TRUE,
+			'keep_all_terms'  => TRUE,
 		] );
 
 		$this->corecaps__handle_taxonomy_metacaps_roles( 'main_taxonomy' );

@@ -262,7 +262,7 @@ class Scripts extends WordPress\Main
 
 	document
 		.querySelectorAll('{$selector}')
-		.forEach(e => e.style.cursor = 'grab');
+		.forEach(e => e.style.cursor = 'copy');
 })();
 JS;
 

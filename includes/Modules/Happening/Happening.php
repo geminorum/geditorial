@@ -157,7 +157,7 @@ class Happening extends gEditorial\Module
 						'description' => _x( 'Determines that is an all-day event.', 'Fields', 'geditorial-happening' ),
 						'icon'        => 'calendar-alt',
 						'type'        => 'checkbox',
-						// 'quickedit'   => TRUE, // FIXME: type `checkbox` not supported on quick-edit yet!
+						// `'quickedit'   => TRUE,` // FIXME: type `checkbox` not supported on quick-edit yet!
 					],
 					// FIXME: rename
 					'event_repeat' => [
@@ -165,7 +165,7 @@ class Happening extends gEditorial\Module
 						'description' => _x( 'Event Repeat', 'Fields', 'geditorial-happening' ),
 						'icon'        => 'update',
 						'type'        => 'select', // FIXME: support selects!
-						// 'quickedit'   => TRUE, // FIXME: type `select` not supported on quick-edit yet!
+						// `'quickedit'   => TRUE,` // FIXME: type `select` not supported on quick-edit yet!
 						'values'      => [
 							'0'    => _x( 'Never', 'Fields', 'geditorial-happening' ),
 							'10'   => _x( 'Weekly', 'Fields', 'geditorial-happening' ),
@@ -181,7 +181,7 @@ class Happening extends gEditorial\Module
 					],
 
 					'venue_string'   => [ 'type' => 'venue', 'quickedit' => TRUE ],
-					'contact_string' => [ 'type' => 'contact' ], // url/email/phone
+					'contact_string' => [ 'type' => 'contact' ],
 					'website_url'    => [ 'type' => 'link' ],
 					'wiki_url'       => [ 'type' => 'link' ],
 					'email_address'  => [ 'type' => 'email', 'quickedit' => TRUE ],
@@ -239,7 +239,7 @@ class Happening extends gEditorial\Module
 
 		$this->register_taxonomy( 'category_taxonomy', [
 			'hierarchical'       => TRUE,
-			'meta_box_cb'        => NULL, // default meta box
+			'meta_box_cb'        => NULL,
 			'show_admin_column'  => TRUE,
 			'show_in_quick_edit' => TRUE,
 			'default_term'       => NULL,
@@ -327,7 +327,7 @@ class Happening extends gEditorial\Module
 	{
 		return $this->postdate__get_post_data_for_latechores(
 			$post,
-			Services\PostTypeFields::getPostDateMetaKeys()
+			Services\PostTypeFields::getPostDateMetaKeys(),
 		);
 	}
 
@@ -348,7 +348,7 @@ class Happening extends gEditorial\Module
 				$uri,
 				$sub,
 				$this->constant( 'main_posttype' ),
-				_x( 'Event Date from Meta-data', 'Card', 'geditorial-happening' )
+				_x( 'Event Date from Meta-data', 'Card', 'geditorial-happening' ),
 			);
 
 		if ( ! $available )
@@ -367,7 +367,7 @@ class Happening extends gEditorial\Module
 			Services\PostTypeFields::getPostDateMetaKeys(),
 			$uri,
 			$sub,
-			'tools'
+			'tools',
 		) )
 			return FALSE;
 

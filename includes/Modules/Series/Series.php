@@ -104,7 +104,8 @@ class Series extends gEditorial\Module
 			'show_admin_column' => TRUE,
 			'show_in_rest'      => FALSE, // disables in block editor, temporarily!
 		], NULL, [
-			'custom_icon' => $this->module->icon,
+			'keep_all_terms' => TRUE,
+			'custom_icon'    => $this->module->icon,
 		] );
 
 		foreach ( $this->posttypes() as $posttype )

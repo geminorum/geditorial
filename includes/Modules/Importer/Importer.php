@@ -1790,7 +1790,7 @@ class Importer extends gEditorial\Module
 					'attach_id' => $atts['attach_id'],        // TODO: prepend filename
 					'user_id'   => get_current_user_id(),     // TODO: prepend username
 				],
-				TRUE
+				TRUE,
 			);
 		}
 
@@ -1910,10 +1910,10 @@ class Importer extends gEditorial\Module
 				continue;
 
 			if ( is_wp_error( $result ) )
-				$this->log( 'NOTICE', ( $source_id
+				$this->log( 'NOTICE', $source_id
 					? sprintf( 'ID: %s :: %s: %s', $source_id, 'ERROR SETTING TERMS FOR TAXONOMY', $taxonomy )
 					: sprintf( '%s: %s', 'ERROR SETTING TERMS FOR TAXONOMY', $taxonomy )
-				) );
+				);
 		}
 	}
 
@@ -2113,7 +2113,7 @@ class Importer extends gEditorial\Module
 			echo Core\HTML::warning( sprintf(
 				/* translators: `%s`: joined duplicate keys */
 				_x( 'Found duplicate column headers: %s', 'Message', 'geditorial-importer' ),
-				WordPress\Strings::getJoined( $dups )
+				WordPress\Strings::getJoined( $dups ),
 			), FALSE, 'inline' );
 
 		echo '<table class="base-table-raw"><tbody>';
@@ -2379,7 +2379,7 @@ class Importer extends gEditorial\Module
 			'maxwidth'     => '920px',
 			'extra'        => $extra ?? [
 				'-importer-overview',
-			]
+			],
 		] );
 	}
 
@@ -2391,7 +2391,7 @@ class Importer extends gEditorial\Module
 	// TODO: split to default/legacy blocks with prepping date/user/attachment
 	protected function framepageviews__prep_data_for_post( array $data, object $post, ?string $context ): array
 	{
-		$meta = WordPress\Post::getMeta( $post, FALSE );
+		$meta = WordPress\PostMeta::all( $post );
 		$data['raw_rendered'] = [];
 
 		foreach ( $this->_get_metakeys() as $metakey ) {

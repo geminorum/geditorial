@@ -500,7 +500,7 @@ class Organization extends gEditorial\Module
 
 	protected function _render_mainbox_content(
 		object $object,
-		array|false $box,
+		false|array $box,
 		?string $context = NULL,
 		?object $screen  = NULL,
 	): void {

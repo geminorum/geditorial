@@ -198,6 +198,7 @@ class WasBorn extends gEditorial\Module
 		], $posttypes, [
 			'custom_captype'  => TRUE,
 			'admin_managed'   => TRUE,
+			'keep_all_terms'  => TRUE,
 			'single_selected' => TRUE,
 		] );
 
@@ -206,8 +207,9 @@ class WasBorn extends gEditorial\Module
 			'show_in_menu' => FALSE,
 			'data_length'  => _x( '6', 'Main Taxonomy Argument: `data_length`', 'geditorial-was-born' ),
 		], $posttypes, [
-			'admin_managed' => TRUE,
-			'auto_assigned' => TRUE,
+			'admin_managed'  => TRUE,
+			'keep_all_terms' => TRUE,
+			'auto_assigned'  => TRUE,
 		] );
 
 		$this->register_taxonomy( 'group_taxonomy', [
@@ -217,6 +219,7 @@ class WasBorn extends gEditorial\Module
 		], FALSE, [
 			'target_object'  => 'none',
 			'custom_captype' => TRUE,
+			'keep_all_terms' => TRUE,
 			'custom_icon'    => 'groups',
 		] );
 

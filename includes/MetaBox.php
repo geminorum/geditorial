@@ -578,7 +578,7 @@ class MetaBox extends WordPress\Main
 	}
 
 	#[\Deprecated( 'USE `WordPress\MetaBox::markupTitleAction()`' )]
-	public static function getTitleAction( string|array|false $action ): string
+	public static function getTitleAction( false|string|array $action ): string
 	{
 		return WordPress\MetaBox::markupTitleAction( $action );
 	}

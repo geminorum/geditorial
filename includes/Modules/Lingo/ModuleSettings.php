@@ -39,8 +39,8 @@ class ModuleSettings extends gEditorial\Settings
 							if ( $term_id = WordPress\Taxonomy::getIDbyMeta( $column['args']['metakeys']['alpha2code'], $row['alpha2code'] ) )
 								$title = gEditorial\Helper::getTermTitleRow( $term_id );
 
-							else if ( $term_id = WordPress\Term::exists( $row['en_name'], $column['args']['taxonomy'] ) )
-								$title = gEditorial\Helper::getTermTitleRow( $term_id );
+							else if ( $term = WordPress\Term::exists( $row['en_name'], $column['args']['taxonomy'] ) )
+								$title = gEditorial\Helper::getTermTitleRow( $term );
 
 							else if ( $term_id = WordPress\Taxonomy::getIDbyMeta( $column['args']['metakeys']['endonym'], $row['endonym'] ) )
 								$title = gEditorial\Helper::getTermTitleRow( $term_id );

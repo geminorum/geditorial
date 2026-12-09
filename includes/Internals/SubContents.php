@@ -522,7 +522,7 @@ trait SubContents
 		mixed $post = FALSE,
 		string $column_title = '',
 		string $source_title = '',
-	): array|false {
+	): false|array {
 
 		$enabled    = $this->subcontent_get_fields( 'import' );
 		$importable = $this->subcontent_get_importable_fields( 'import' );
@@ -740,8 +740,12 @@ trait SubContents
 		return $this->filters( 'provide_markup', $markup, $parent, $context );
 	}
 
-	protected function subcontent_do_main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	protected function subcontent_do_main_shortcode( 
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		// NOTE: falls back into name-space
 		$constant = $this->constant( 'main_shortcode', $this->constant( 'restapi_namespace' ) );
 

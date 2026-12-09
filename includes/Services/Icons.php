@@ -32,7 +32,7 @@ class Icons extends gEditorial\Service
 		$fallback_icon ??= static::FALLBACK_ICON;
 
 		if ( self::empty( $icon ) || 'none' === $icon )
-			return Core\HTML::getDashicon( $fallback_icon, FALSE, $extra_class );
+			return Core\HTML::getDashicon( $fallback_icon, '', $extra_class );
 
 		if ( is_array( $icon ) )
 			return AssetRegistry::icon( $icon[1], $icon[0], $extra_class );
@@ -44,7 +44,7 @@ class Icons extends gEditorial\Service
 			return Core\HTML::img( $icon, Core\HTML::attrClass( '-icon', '-encoded', $extra_class ) );
 
 		if ( Core\Text::starts( $icon, 'dashicons-' ) )
-			return Core\HTML::getDashicon( Core\Text::stripPrefix( $icon, 'dashicons-' ) );
+			return Core\HTML::getDashicon( Core\Text::stripPrefix( $icon, 'dashicons-' ), '', $extra_class );
 
 		if ( Core\URL::isValid( $icon ) )
 			return Core\Icon::wrapURL( Core\HTML::escapeURL( $icon ), $extra_class );
@@ -56,7 +56,7 @@ class Icons extends gEditorial\Service
 		if ( Core\Text::has( $icon, ':' ) )
 			return Core\Icon::wrapBase64( Core\Icon::getBase64( ...explode( ':', $icon, 2 ) ), $extra_class ); // better to return hashed
 
-		return Core\HTML::getDashicon( $icon, FALSE, $extra_class );
+		return Core\HTML::getDashicon( $icon, '', $extra_class );
 	}
 
 	public static function libraryMarkup( string $icon, string|array $extra_class = [], ?string $fallback_icon = NULL ): string
@@ -72,7 +72,7 @@ class Icons extends gEditorial\Service
 		// 	);
 
 		// 	if ( ! Core\File::exists( $path, ABSPATH.WPINC ) )
-		// 		return Core\HTML::getDashicon( $fallback_icon, FALSE, $extra_class );
+		// 		return Core\HTML::getDashicon( $fallback_icon, '', $extra_class );
 
 		// 	return Core\HTML::img(
 		// 		includes_url( $path, 'relative' ),
@@ -192,7 +192,7 @@ class Icons extends gEditorial\Service
 		return Core\HTML::getDashicon(
 			$icon ?? 'arrow-right-alt',
 			_x( 'Left-to-Right', 'Service: Icons', 'geditorial' ),
-			Core\HTML::attrClass( '-direction-icon', $extra_class )
+			Core\HTML::attrClass( '-direction-icon', $extra_class ),
 		);
 	}
 
@@ -201,7 +201,7 @@ class Icons extends gEditorial\Service
 		return Core\HTML::getDashicon(
 			$icon ?? 'arrow-left-alt',
 			_x( 'Right-to-Left', 'Service: Icons', 'geditorial' ),
-			Core\HTML::attrClass( '-direction-icon', $extra_class )
+			Core\HTML::attrClass( '-direction-icon', $extra_class ),
 		);
 	}
 

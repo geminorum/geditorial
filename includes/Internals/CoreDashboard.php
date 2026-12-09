@@ -38,7 +38,7 @@ trait CoreDashboard
 	}
 
 	// @REF: `wp_add_dashboard_widget()`
-	protected function add_dashboard_widget( string $name, ?string $title = NULL, string|array|false $action = FALSE, array $extra = [], ?callable $callback = NULL, ?string $context = 'dashboard' ): bool
+	protected function add_dashboard_widget( string $name, ?string $title = NULL, false|string|array $action = FALSE, array $extra = [], ?callable $callback = NULL, ?string $context = 'dashboard' ): bool
 	{
 		// FIXME: test this
 		// if ( ! $this->cuc( $context ) )

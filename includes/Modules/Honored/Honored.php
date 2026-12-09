@@ -140,6 +140,7 @@ class Honored extends gEditorial\Module
 			'auto_parents'    => $this->get_setting( 'auto_term_parents', TRUE ),
 			'single_selected' => ! $this->get_setting( 'selectmultiple_term', TRUE ),
 			'custom_captype'  => TRUE,
+			'keep_all_terms'  => TRUE,
 		] );
 
 		$this->corecaps__handle_taxonomy_metacaps_roles( 'main_taxonomy' );
@@ -188,13 +189,13 @@ class Honored extends gEditorial\Module
 		$this->add_dashboard_term_summary( 'main_taxonomy' );
 	}
 
-	public function people_get_default_terms( $terms, $taxonomy )
+	public function people_get_default_terms( array $terms, string $taxonomy ): array
 	{
 		return $taxonomy === 'people_honorific' ? array_merge( $terms,
 			Core\Arraay::pluck(
 				WordPress\Taxonomy::listTerms( $this->constant( 'main_taxonomy' ), 'all', [], FALSE ),
 				'name',
-				'slug'
+				'slug',
 			)
 		) : $terms;
 	}

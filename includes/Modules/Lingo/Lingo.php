@@ -63,7 +63,7 @@ class Lingo extends gEditorial\Module
 		Core\HTML::desc( sprintf(
 			/* translators: `%s`: ISO code */
 			_x( 'Helps with Importing Language Identifiers from %s into WordPress.', 'Tool Box', 'geditorial-lingo' ),
-			Core\HTML::code( 'ISO 639-1/Alpha-2' )
+			Core\HTML::code( 'ISO 639-1/Alpha-2' ),
 		) );
 	}
 
@@ -104,7 +104,7 @@ class Lingo extends gEditorial\Module
 				'description' => sprintf(
 					/* translators: `%s`: ISO code */
 					_x( 'Language Identifiers from %s into WordPress', 'Importer: Description', 'geditorial-lingo' ),
-					Core\HTML::code( 'ISO 639-1/Alpha-2' )
+					Core\HTML::code( 'ISO 639-1/Alpha-2' ),
 				),
 				/* translators: `%s`: redirect URL */
 				'redirect' => _x( 'If your browser doesn&#8217;t redirect automatically, <a href="%s">click here</a>.', 'Importer: Redirect', 'geditorial-lingo' ),
@@ -142,6 +142,7 @@ class Lingo extends gEditorial\Module
 			'meta_box_cb'        => $this->get_setting( 'metabox_advanced' ) ? NULL : FALSE,
 		], NULL, [
 			'custom_captype'  => TRUE,
+			'keep_all_terms'  => TRUE,
 			'custom_icon'     => $this->module->icon,
 			'admin_managed'   => TRUE,
 			'single_selected' => ! $this->get_setting( 'selectmultiple_term' ),

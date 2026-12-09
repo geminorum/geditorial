@@ -24,7 +24,9 @@ class Archives extends gEditorial\Module
 			'icon'     => 'editor-ul',
 			'i18n'     => 'adminonly',
 			'access'   => 'stable',
-			'keywords' => [],
+			'keywords' => [
+				'archives',
+			],
 		];
 	}
 

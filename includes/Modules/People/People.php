@@ -145,6 +145,7 @@ class People extends gEditorial\Module
 			'content_rich'    => TRUE,
 			'reverse_ordered' => 'id',        // NOTE: latest first
 			'meta_tagline'    => TRUE,
+			'keep_all_terms'  => TRUE,
 			'suitable_metas'  => [
 				'fullname' => NULL,
 				'tagline'  => NULL,
@@ -168,6 +169,7 @@ class People extends gEditorial\Module
 			'custom_icon'     => 'superhero-alt',
 			'single_selected' => ! $this->get_setting( 'selectmultiple_term', TRUE ),
 			'admin_managed'   => TRUE,
+			'keep_all_terms'  => TRUE,
 		] );
 
 		$this->register_taxonomy( 'type_taxonomy', [
@@ -175,9 +177,10 @@ class People extends gEditorial\Module
 			'public'       => FALSE,
 			'rewrite'      => FALSE,
 		], 'main_taxonomy', [
-			'target_object' => 'taxonomy',
-			'custom_icon'   => 'superhero',
-			'admin_managed' => TRUE,
+			'target_object'  => 'taxonomy',
+			'custom_icon'    => 'superhero',
+			'admin_managed'  => TRUE,
+			'keep_all_terms' => TRUE,
 		] );
 
 		$this->corecaps__handle_taxonomy_metacaps_roles( 'main_taxonomy' );

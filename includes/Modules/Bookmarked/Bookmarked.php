@@ -353,13 +353,13 @@ class Bookmarked extends gEditorial\Module
 	}
 
 	public function subcontent_sanitize_data_from_import(
-		array|false $data,
+		false|array $data,
 		string $field,
 		mixed $raw,
 		mixed $post,
 		string $column_title,
 		string $source_title
-	): array|false {
+	): false|array {
 
 		$context ??= 'import';
 

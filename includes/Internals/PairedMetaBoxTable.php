@@ -110,7 +110,7 @@ trait PairedMetaBoxTable
 		$context ??= 'tablebox';
 
 		// `$constants  = $this->paired_get_constants();`
-		$meta       = WordPress\Term::getMeta( $paired_term );
+		$meta       = WordPress\TermMeta::all( $paired_term );
 		$posttypes  = $this->posttypes();
 		$can_assign = $this->role_can( 'paired' );
 

@@ -76,7 +76,7 @@ class Gallery extends gEditorial\Module
 		return $this->filters( 'posttypes_excluded',
 			gEditorial\Settings::posttypesExcluded( $extra + [
 				$this->constant( 'album_posttype' ),
-			], $this->keep_posttypes )
+			], $this->keep_posttypes ),
 		);
 	}
 

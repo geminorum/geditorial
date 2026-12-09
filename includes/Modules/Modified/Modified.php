@@ -336,15 +336,23 @@ class Modified extends gEditorial\Module
 		);
 	}
 
-	public function entry_modified_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function entry_modified_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return $this->modified_data_summary( array_merge( [
 			'echo' => FALSE,
 		], (array) $atts ) );
 	}
 
-	public function post_modified_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function post_modified_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'id'             => get_queried_object_id(),
 			'format'         => NULL,

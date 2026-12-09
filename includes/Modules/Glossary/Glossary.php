@@ -127,6 +127,7 @@ class Glossary extends gEditorial\Module
 			'auto_parents'    => $this->get_setting( 'auto_term_parents', TRUE ),
 			'single_selected' => ! $this->get_setting( 'selectmultiple_term', TRUE ),
 			'custom_captype'  => TRUE,
+			'keep_all_terms'  => TRUE,
 			'suitable_metas'  => [
 				'abbr' => NULL,
 			],
@@ -209,8 +210,12 @@ class Glossary extends gEditorial\Module
 			: $template;
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		return gEditorial\ShortCode::listPosts( 'assigned',
 			'post',
 			$this->constant( 'main_taxonomy' ),
@@ -220,7 +225,7 @@ class Glossary extends gEditorial\Module
 			], (array) $atts ),
 			$content,
 			$tag ?: $this->constant( 'main_shortcode' ),
-			$this->key
+			$this->key,
 		);
 	}
 

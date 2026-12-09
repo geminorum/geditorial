@@ -34,7 +34,7 @@ class ModuleHelper extends gEditorial\Helper
 		if ( ! $post = WordPress\Post::get( $post ) )
 			return $fallback;
 
-		return Core\Arraay::stripByKeys( WordPress\Post::getMeta( $post ), [
+		return Core\Arraay::stripByKeys( WordPress\PostMeta::all( $post ), [
 			'_edit_lock',
 		] );
 	}

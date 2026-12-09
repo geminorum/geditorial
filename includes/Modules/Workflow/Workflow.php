@@ -293,7 +293,7 @@ class Workflow extends gEditorial\Module
 
 		foreach ( $query->query( $args ) as $term ) {
 
-			$metas = WordPress\Term::getMeta( $term, [
+			$metas = WordPress\TermMeta::all( $term, [
 				'order'     => '',
 				'color'     => '',
 				'posttype'  => '',

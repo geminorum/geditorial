@@ -106,24 +106,24 @@ trait CoreTaxonomies
 		// NOTE: ordering here is important!
 		$settings = self::parsed( [
 			'parent_module'   => $this->key,
-			'target_object'   => 'post',   // `post`/`user`/`comment`/`taxonomy`/`none`
+			'target_object'   => 'post',       // `post`/`user`/`comment`/`taxonomy`/`none`
 			'custom_icon'     => TRUE,
 			'is_viewable'     => NULL,
 			'custom_captype'  => FALSE,
-			'admin_managed'   => NULL,     // pseudo-setting: manage only for admins
-			'content_rich'    => NULL,     // pseudo-setting: the terms have additional content beside just assignment to posts.
+			'admin_managed'   => NULL,         // pseudo-setting: manage only for admins
+			'content_rich'    => NULL,         // pseudo-setting: the terms have additional content beside just assignment to posts.
 			'auto_parents'    => FALSE,
 			'auto_children'   => FALSE,
-			'single_selected' => FALSE,    // TRUE or callable: @SEE: `Services\TermHierarchy::getSingleSelectTerm()`
-			'reverse_ordered' => NULL,     // the value used on `orderby`: `name`/`id`
+			'single_selected' => FALSE,        // TRUE or callable: @SEE: `Services\TermHierarchy::getSingleSelectTerm()`
+			'reverse_ordered' => NULL,         // the value used on `orderby`: `name`/`id`
 			'auto_assigned'   => NULL,
 			'terms_related'   => NULL,
-			'archive_content' => NULL,     // Used to suggest on content of the archive page // TODO
-			'meta_tagline'    => NULL,     // `FALSE`, meta-key or `TRUE` for default `tagline` // TODO
-			'suitable_metas'  => NULL,     // Optional list of meta suggested for this taxonomy.
+			'archive_content' => NULL,         // Used to suggest on content of the archive page // TODO
+			'meta_tagline'    => NULL,         // `FALSE`, meta-key or `TRUE` for default `tagline` // TODO
+			'suitable_metas'  => NULL,         // Optional list of meta suggested for this taxonomy.
 			'keep_all_terms'  => NULL,
 			'search_titles'   => NULL,
-			'ical_source'     => TRUE,     // `TRUE`/`FALSE`/`paired`
+			'ical_source'     => TRUE,         // `TRUE`/`FALSE`/`paired`
 
 			/// after register
 			'module_link' => (bool) in_array( $constant, [ 'main_taxonomy', 'primary_taxonomy' ], TRUE ),

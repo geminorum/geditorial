@@ -48,7 +48,7 @@ class Countables extends gEditorial\Module
 	}
 
 	// TODO: add setting
-	private function countbox_default_template( $type )
+	private function countbox_default_template( string $type ): string
 	{
 		$template = '<div class="-countable {{countable}}" data-count="{{count}}">'
 			.'<a href="{{link}}">'
@@ -57,11 +57,18 @@ class Countables extends gEditorial\Module
 				.'<span class="-text">{{text}}</span>'
 			.'</a></div>';
 
-		return $this->filters( 'countbox_default_template', $template, $type );
+		return $this->filters( 'countbox_default_template',
+			$template,
+			$type,
+		);
 	}
 
-	public function posttype_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function posttype_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'counter'    => FALSE, // FIXME
 			'title'      => NULL,
@@ -109,12 +116,16 @@ class Countables extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'posttype_shortcode' ),
-			$args
+			$args,
 		);
 	}
 
-	public function taxonomy_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function taxonomy_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'counter'    => FALSE, // FIXME
 			'title'      => NULL,
@@ -158,7 +169,7 @@ class Countables extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'taxonomy_shortcode' ),
-			$args
+			$args,
 		);
 	}
 }

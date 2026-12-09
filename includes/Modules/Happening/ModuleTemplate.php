@@ -7,7 +7,6 @@ use geminorum\gEditorial\WordPress;
 
 class ModuleTemplate extends gEditorial\Template
 {
-
 	const MODULE = 'happening';
 
 	// FIXME: must get latest from meta date

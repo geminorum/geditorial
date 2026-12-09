@@ -541,7 +541,7 @@ class Personage extends gEditorial\Module
 
 	protected function _render_mainbox_content(
 		object $object,
-		array|false $box,
+		false|array $box,
 		?string $context = NULL,
 		?object $screen = NULL,
 	): void {
@@ -803,7 +803,7 @@ class Personage extends gEditorial\Module
 	}
 
 	// NOTE: only runs in lieu of `Identified` module on import!
-	public function importer_posts_insert( array|false $data, array $arguments ): array|false
+	public function importer_posts_insert( false|array $data, array $arguments ): false|array
 	{
 		if ( FALSE === $data )
 			return $data; // already aborted!
@@ -834,7 +834,7 @@ class Personage extends gEditorial\Module
 	}
 
 	// NOTE: always runs on import!
-	public function importer_posts_insert_maketitle( array|false $data, array $arguments ): array|false
+	public function importer_posts_insert_maketitle( false|array $data, array $arguments ): false|array
 	{
 		if ( FALSE === $data )
 			return $data; // already aborted!

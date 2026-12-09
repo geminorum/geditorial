@@ -113,7 +113,7 @@ class Banking extends gEditorial\Module
 
 		$strings['metabox'] = [
 			'supportedbox_title'  => _x( 'Banking', 'MetaBox Title', 'geditorial-banking' ),
-			// 'metabox_action' => _x( 'Directory', 'MetaBox Action', 'geditorial-banking' ),
+			// `'metabox_action' => _x( 'Directory', 'MetaBox Action', 'geditorial-banking' ),`
 
 			/* translators: `%1$s`: current post title, `%2$s`: post-type singular name */
 			'mainbutton_title' => _x( 'Bank Accounts of %1$s', 'Button Title', 'geditorial-banking' ),
