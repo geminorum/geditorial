@@ -37,24 +37,21 @@ class ProfileSummary extends gEditorial\Widget
 
 			if ( $user->first_name || $user->last_name ) {
 				echo '<li class="-row -name list-group-item">';
-					gEditorial\Info::renderIcon( 'fullname' );
-					echo ' ';
+					Services\Communities::renderFieldIcons( 'fullname' );
 					echo "$user->first_name $user->last_name";
 				echo '</li>';
 			}
 
 			if ( $user->user_email ) {
 				echo '<li class="-row -email list-group-item">';
-					gEditorial\Info::renderIcon( 'email' );
-					echo ' ';
+					Services\Communities::renderFieldIcons( 'email' );
 					echo Core\Link::mailto( $user->user_email );
 				echo '</li>';
 			}
 
 			if ( $user->user_url ) {
 				echo '<li class="-row -url list-group-item">';
-					gEditorial\Info::renderIcon( 'url' );
-					echo ' ';
+					Services\Communities::renderFieldIcons( 'url' );
 					echo Core\Link::get( Core\URL::prepTitle( $user->user_url ), $user->user_url );
 				echo '</li>';
 			}
@@ -66,8 +63,7 @@ class ProfileSummary extends gEditorial\Widget
 					continue;
 
 				echo '<li class="-row -contact -contact-'.$method.' list-group-item">';
-					gEditorial\Info::renderIcon( $method, $title );
-					echo ' ';
+					Services\Communities::renderFieldIcons( $method, $title );
 					echo Services\PostTypeFields::prepFieldRow( $value, $method, [
 						'type'  => 'contact_method',
 						'title' => $title,
@@ -77,15 +73,15 @@ class ProfileSummary extends gEditorial\Widget
 
 			if ( $user->user_registered ) {
 				echo '<li class="-row -registered list-group-item">';
-					gEditorial\Info::renderIcon( 'registered' );
-					echo ' ';
+					Services\Communities::renderFieldIcons( 'registered' );
 					gEditorial\Info::renderRegistered( $user->user_registered );
 				echo '</li>';
 			}
 
 			// TODO: add option for display
 			echo WordPress\Strings::getJoined( WordPress\Role::get( 0, [], $user ),
-				'<li class="-row -roles list-group-item">'.gEditorial\Info::renderIcon( 'roles', NULL, FALSE, FALSE ).' ',
+				'<li class="-row -roles list-group-item">'.
+					Services\Communities::renderFieldIcons( 'roles', NULL, FALSE, FALSE ).' ',
 				'</li>'
 			);
 

@@ -333,43 +333,16 @@ class Info extends WordPress\Main
 		).$after;
 	}
 
-	// TODO: Migrate to `Icons` service
-	// NOTE: front-end only. `$icon` must be an array
+	#[\Deprecated( 'USE `Services\Communities::getFieldIcon()`' )]
 	public static function getIcon( array $icon, ?string $title = '', ?string $link = '' ): string
 	{
-		return Core\HTML::tag( ( $link ? 'a' : 'span' ), [
-			'href'   => $link ?: FALSE,
-			'title'  => $title ?: FALSE,
-			'class'  => [ '-icon', ( $link ? '-link' : '-info' ) ],
-			'target' => $link ? '_blank' : FALSE,
-		], Services\AssetRegistry::icon( $icon[1], $icon[0] ) );
+		return Services\Communities::getFieldIcon( $icon, $title, $link );
 	}
 
-	// TODO: Migrate to `Icons` service: `Icons::renderByField()`
-	public static function renderIcon(
-		string $for,
-		?string $text    = NULL,
-		?string $link    = '',
-		bool    $verbose = TRUE,
-	): bool|string {
-
-		$html = '';
-
-		switch ( $for ) {
-			case 'url'       : $html = self::getIcon( [ 'octicons', 'link' ], $text ?? _x( 'URL', 'Info: Icon Title', 'geditorial' ), $link ); break;
-			case 'email'     : $html = self::getIcon( [ 'octicons', 'mail' ], $text ?? _x( 'Email', 'Info: Icon Title', 'geditorial' ), $link ); break;
-			case 'roles'     : $html = self::getIcon( [ 'gridicons', 'user-circle' ], $text ?? _x( 'Roles', 'Info: Icon Title', 'geditorial' ), $link ); break;
-			case 'fullname'  : $html = self::getIcon( [ 'octicons', 'note' ], $text ?? _x( 'Name', 'Info: Icon Title', 'geditorial' ), $link ); break;
-			case 'registered': $html = self::getIcon( [ 'octicons', 'calendar' ], $text ?? _x( 'Registered', 'Info: Icon Title', 'geditorial' ), $link ); break;
-			default          : $html = self::getIcon( Core\Icon::guess( $for, [ 'social-logos', 'mail' ] ), $text ?? _x( 'Contact', 'Info: Icon Title', 'geditorial' ), $link ); break;
-		}
-
-		if ( ! $verbose )
-			return $html;
-
-		echo $html.' '; // NOTE: extra space only on verbose
-
-		return $html ? TRUE : FALSE;
+	#[\Deprecated( 'USE `Services\Communities::renderFieldIcons()`' )]
+	public static function renderIcon( string $for, ?string $text = NULL, ?string $link = '', bool $verbose = TRUE ): bool|string
+	{
+		return Services\Communities::renderFieldIcons( $for, $text, $link, $verbose );
 	}
 
 	/**

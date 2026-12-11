@@ -99,4 +99,48 @@ class Communities extends gEditorial\Service
 			$service,
 		);
 	}
+
+	// OLD: `Info::getIcon()`
+	public static function getFieldIcon( mixed $icon, ?string $title = '', ?string $link = '' ): string
+	{
+		return Core\HTML::tag( ( $link ? 'a' : 'span' ), [
+			'href'   => $link ?: FALSE,
+			'title'  => $title ?: FALSE,
+			'class'  => [ '-icon', ( $link ? '-link' : '-info' ) ],
+			'target' => $link ? '_blank' : FALSE,
+		], Icons::get( $icon ) );
+	}
+
+	// OLD: `Info::renderIcon()`
+	public static function renderFieldIcons(
+		string  $for,
+		?string $text    = NULL,
+		?string $link    = '',
+		bool    $verbose = TRUE,
+	): bool|string {
+
+		$html = '';
+
+		switch ( $for ) {
+			case 'url'       : $html = self::getFieldIcon( [ 'octicons', 'link' ], $text ?? _x( 'URL', 'Service: Communities: Social Icon Title', 'geditorial' ), $link ); break;
+			case 'email'     : $html = self::getFieldIcon( [ 'octicons', 'mail' ], $text ?? _x( 'Email', 'Service: Communities: Social Icon Title', 'geditorial' ), $link ); break;
+			case 'roles'     : $html = self::getFieldIcon( [ 'gridicons', 'user-circle' ], $text ?? _x( 'Roles', 'Service: Communities: Social Icon Title', 'geditorial' ), $link ); break;
+			case 'fullname'  : $html = self::getFieldIcon( [ 'octicons', 'note' ], $text ?? _x( 'Name', 'Service: Communities: Social Icon Title', 'geditorial' ), $link ); break;
+			case 'registered': $html = self::getFieldIcon( [ 'octicons', 'calendar' ], $text ?? _x( 'Registered', 'Service: Communities: Social Icon Title', 'geditorial' ), $link ); break;
+
+			default:
+				$html = self::getFieldIcon(
+					Core\Icon::guess( $for, [ 'social-logos', 'mail' ] ),
+					$text ?? _x( 'Contact', 'Service: Communities: Social Icon Title', 'geditorial' ),
+					$link
+				);
+		}
+
+		if ( ! $verbose )
+			return $html;
+
+		echo $html.' '; // NOTE: extra space only on verbose
+
+		return $html ? TRUE : FALSE;
+	}
 }
