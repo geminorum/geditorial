@@ -882,8 +882,12 @@ class StaticCovers extends gEditorial\Module
 		], $url_template );
 	}
 
-	public function post_cover_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function post_cover_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'id' => is_singular() ? get_queried_object_id() : NULL,
 
@@ -955,12 +959,16 @@ class StaticCovers extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'post_cover_shortcode' ),
-			$args
+			$args,
 		);
 	}
 
-	public function term_cover_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function term_cover_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'id' => WordPress\IsIt::term() ? get_queried_object_id() : NULL,
 

@@ -93,7 +93,7 @@ class Icons extends gEditorial\Service
 	}
 
 	// OLD: `Visual::getMenuIcon()`
-	public static function menu( string|array $icon, ?string $fallback_icon = NULL ): string
+	public static function menu( null|string|array $icon, ?string $fallback_icon = NULL ): string
 	{
 		if ( ! $icon )
 			$icon = $fallback_icon ?? 'screenoptions';

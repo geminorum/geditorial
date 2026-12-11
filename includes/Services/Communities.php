@@ -82,10 +82,10 @@ class Communities extends gEditorial\Service
 	 * @return string
 	 */
 	public static function prepSocial_Legacy(
-		string $value,
+		string  $value,
 		?string $service = NULL,
-		mixed $empty = '',
-		bool $icon = FALSE,
+		mixed   $empty   = '',
+		bool    $icon    = FALSE,
 	): mixed {
 
 		if ( self::empty( $value ) )

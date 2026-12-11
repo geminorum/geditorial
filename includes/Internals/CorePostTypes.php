@@ -45,16 +45,16 @@ trait CorePostTypes
 			'show_in_rest' => TRUE,
 			'rest_base'    => $this->constant( self::und( $constant, 'rest' ), $this->constant( self::und( $constant, 'archive' ), $plural ) ),
 
-			// 'rest_namespace' => 'wp/v2', // @SEE: https://core.trac.wordpress.org/ticket/54536
-			// 'late_route_registration' => TRUE, // A flag to direct the REST API controllers for autosave / revisions should be registered before/after the post type controller.
+			// `'rest_namespace' => 'wp/v2',` // @SEE: https://core.trac.wordpress.org/ticket/54536
+			// `'late_route_registration' => TRUE,` // A flag to direct the REST API controllers for autosave / revisions should be registered before/after the post type controller.
 
 			'delete_with_user' => FALSE,
-			'randomable'       => FALSE,
+			'randomable'       => FALSE, // @SEE: https://make.wordpress.org/core/2026/11/05/your-content-is-going-to-get-more-random/
 			'can_export'       => TRUE,
 
 			'exclude_from_search' => $this->get_setting( self::und( $constant, 'exclude_search' ), FALSE ),
 
-			/// gEditorial Props // TODO: move to settings
+			/// `gEditorial` Props // TODO: move to settings
 			Services\Paired::PAIRED_TAXONOMY_PROP     => FALSE,  // @SEE: `Paired::isPostType()`
 			gEditorial\MetaBox::POSTTYPE_MAINBOX_PROP => FALSE,  // @SEE: `hook_taxonomy_metabox_mainbox()`
 
@@ -180,11 +180,7 @@ trait CorePostTypes
 					else
 						break;
 
-					if ( is_array( $icon ) )
-						$args['menu_icon'] = Core\Icon::getBase64( $icon[1], $icon[0] );
-
-					else
-						$args['menu_icon'] = self::dsh( 'dashicons', $icon );
+					$args['menu_icon'] = Services\Icons::menu( $icon, 'welcome-write-blog' );
 
 					// NOTE: passing icon on the original format: string/array
 					$args[Services\Icons::MENUICON_PROP] = $icon;
@@ -222,7 +218,7 @@ trait CorePostTypes
 							return $post->post_type === $posttype ? TRUE : $access;
 						}, 12, 6 );
 
-					// makes `Tabloid` links visible for non-viewable post-types
+					// NOTE: makes `Tabloid` links visible for non-viewable post-types!
 					add_filter( $this->hook_base( 'tabloid', 'is_post_viewable' ),
 						static function ( $viewable, $post ) use ( $posttype ) {
 							return $post->post_type === $posttype ? TRUE : $viewable;
@@ -273,10 +269,10 @@ trait CorePostTypes
 									if ( 'edit_comment' !== $cap )
 										return $caps;
 
-									if ( empty( $passed_args[0] ) || ! $comment = get_comment( (int) $passed_args[0] ) )
+									if ( empty( $passed_args[0] ) || ( ! $comment = get_comment( (int) $passed_args[0] ) ) )
 										return $caps;
 
-									if ( empty( $comment->comment_post_ID ) || ! $post = get_post( $comment->comment_post_ID ) )
+									if ( empty( $comment->comment_post_ID ) || ( ! $post = get_post( $comment->comment_post_ID ) ) )
 										return $caps;
 
 									if ( $posttype !== $post->post_type )

@@ -175,13 +175,13 @@ trait SubContents
 	protected function subcontent_get_fields( ?string $context = 'display', ?string $settings_key = NULL ): array
 	{
 		$all        = $this->subcontent_define_fields();
-		// $hidden     = $this->subcontent_get_hidden_fields( $context );
-		// $unique     = $this->subcontent_get_unique_fields( $context );
-		// $readonly   = $this->subcontent_get_readonly_fields( $context );
+		// `$hidden     = $this->subcontent_get_hidden_fields( $context );`
+		// `$unique     = $this->subcontent_get_unique_fields( $context );`
+		// `$readonly   = $this->subcontent_get_readonly_fields( $context );`
 
-		// $searchable = $this->subcontent_get_searchable_fields( $context );
-		// $selectable = $this->subcontent_get_selectable_fields( $context );
-		// $importable = $this->subcontent_get_importable_fields( $context );
+		// `$searchable = $this->subcontent_get_searchable_fields( $context );`
+		// `$selectable = $this->subcontent_get_selectable_fields( $context );`
+		// `$importable = $this->subcontent_get_importable_fields( $context );`
 		$required   = $this->subcontent_get_required_fields( $context );
 		$enabled    = $this->get_setting( $settings_key ?? 'subcontent_fields', array_keys( $all ) );
 		$fields     = [];

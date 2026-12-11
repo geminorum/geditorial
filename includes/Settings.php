@@ -585,7 +585,7 @@ class Settings extends WordPress\Main
 
 		printf( '<h1 class="wp-heading-inline settings-title'.$class.'">%s%s%s</h1>', $before, $title, $extra );
 
-		// echo '<span class="subtitle">'.'</span>';
+		// `echo '<span class="subtitle">'.'</span>';`
 
 		$action = ' <a href="%s" class="page-title-action settings-title-action">%s</a>';
 

@@ -179,7 +179,7 @@ class Entry extends gEditorial\Module
 	{
 		shortcode_ui_register_for_shortcode( $this->constant( 'main_shortcode' ), [
 			'label'         => Core\HTML::escape( _x( 'Entry Section', 'UI: Label', 'geditorial-entry' ) ),
-			'listItemImage' => Services\Icons::menu( $this->module->icon ),
+			'listItemImage' => Services\Icons::menu( $this->module->icon ?? NULL ),
 			'attrs'         => [
 				[
 					'label'    => Core\HTML::escape( _x( 'Section', 'UI: Label', 'geditorial-entry' ) ),

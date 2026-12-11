@@ -66,7 +66,7 @@ class Info extends WordPress\Main
 
 			} catch ( \Brick\Postcode\UnknownCountryException $e ) {
 
-				// Exception thrown when an unknown country code is provided
+				// Exception thrown when an unknown country code is provided.
 				Helper::log( 'Exception: `Info::fromPostCode()` :: '.$e->getMessage(), NULL, 'FAILED' );
 
 				$info['raw']     = $raw;
@@ -74,7 +74,7 @@ class Info extends WordPress\Main
 
 			} catch ( \Brick\Postcode\InvalidPostcodeException $e ) {
 
-				// Exception thrown when trying to format an invalid postcode
+				// Exception thrown when trying to format an invalid `postcode`.
 				Helper::log( 'Exception: `Info::fromPostCode()` :: '.$e->getMessage(), NULL, 'FAILED' );
 
 				$info = FALSE;
@@ -120,10 +120,10 @@ class Info extends WordPress\Main
 			return;
 
 		Core\HTML::desc( sprintf(
-			/* translators: `%1$s`: P2P plugin URL, `%2$s`: O2O plugin URL */
+			/* translators: `%1$s`: `P2P` plugin URL, `%2$s`: `O2O` plugin URL */
 			_x( 'Please consider installing <a href="%1$s" target="_blank">Posts to Posts</a> or <a href="%2$s" target="_blank">Objects to Objects</a>.', 'Info: P2P', 'geditorial-admin' ),
 			'https://github.com/scribu/wp-posts-to-posts/',
-			'https://github.com/voceconnect/objects-to-objects' )
+			'https://github.com/voceconnect/objects-to-objects' ),
 		);
 	}
 
@@ -133,7 +133,7 @@ class Info extends WordPress\Main
 		return sprintf(
 			/* translators: `%s`: code placeholder */
 			_x( 'Connected via %s', 'Info: P2P', 'geditorial-admin' ),
-			Core\HTML::code( 'P2P' )
+			Core\HTML::code( 'P2P' ),
 		);
 	}
 
@@ -142,7 +142,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before.Plugin::wrong( FALSE ).$after,
 			$block ?? TRUE,
-			'-empty -wrong'
+			'-empty -wrong',
 		);
 
 		return FALSE;
@@ -153,7 +153,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before.Plugin::moment( FALSE ).$after,
 			$block ?? TRUE,
-			'-empty -moment'
+			'-empty -moment',
 		);
 
 		return FALSE;
@@ -164,7 +164,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'There are no reports available!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -no-reports'
+			'-empty -no-reports',
 		);
 
 		return FALSE;
@@ -175,7 +175,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'There are no imports available!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -no-imports'
+			'-empty -no-imports',
 		);
 
 		return FALSE;
@@ -186,7 +186,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'There are no exports available!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -no-exports'
+			'-empty -no-exports',
 		);
 
 		return FALSE;
@@ -197,7 +197,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'There are no customs available!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -no-customs'
+			'-empty -no-customs',
 		);
 
 		return FALSE;
@@ -208,7 +208,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'There are no tools available!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -no-tools'
+			'-empty -no-tools',
 		);
 
 		return FALSE;
@@ -219,7 +219,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'There are no roles available!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -no-roles'
+			'-empty -no-roles',
 		);
 
 		return FALSE;
@@ -230,7 +230,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'There are no posts available!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -no-posts'
+			'-empty -no-posts',
 		);
 
 		return FALSE;
@@ -241,7 +241,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'There are no terms available!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -no-terms'
+			'-empty -no-terms',
 		);
 
 		return FALSE;
@@ -252,7 +252,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'There are no data available!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -no-data'
+			'-empty -no-data',
 		);
 
 		return FALSE;
@@ -263,7 +263,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'The MIME-type is not provided!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -not-empty-mimetype'
+			'-empty -not-empty-mimetype',
 		);
 
 		return FALSE;
@@ -274,7 +274,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'The post-type is not provided!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -not-empty-posttype'
+			'-empty -not-empty-posttype',
 		);
 
 		return FALSE;
@@ -285,7 +285,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'The taxonomy is not provided!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -not-empty-taxonomy'
+			'-empty -not-empty-taxonomy',
 		);
 
 		return FALSE;
@@ -296,7 +296,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'The post-type is not supported!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -not-supported-posttype'
+			'-empty -not-supported-posttype',
 		);
 
 		return FALSE;
@@ -307,7 +307,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'The taxonomy is not supported!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -not-supported-taxonomy'
+			'-empty -not-supported-taxonomy',
 		);
 
 		return FALSE;
@@ -318,7 +318,7 @@ class Info extends WordPress\Main
 		Core\HTML::desc(
 			$before._x( 'The field is not supported!', 'Info: Message', 'geditorial-admin' ).$after,
 			$block ?? TRUE,
-			'-empty -not-supported-field'
+			'-empty -not-supported-field',
 		);
 
 		return FALSE;
@@ -329,7 +329,7 @@ class Info extends WordPress\Main
 		echo $before.sprintf(
 			/* translators: `%s`: date-time string */
 			_x( 'Registered on %s', 'Info: Message', 'geditorial' ),
-			Helper::getDateEditRow( $datetime_string, '-registered' )
+			Helper::getDateEditRow( $datetime_string, '-registered' ),
 		).$after;
 	}
 

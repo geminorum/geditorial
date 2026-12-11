@@ -131,11 +131,11 @@ class Socialite extends gEditorial\Module
 				'main_shortcode_constant' => [ NULL, 'socialite' ],
 				$this->settings_shortcode_constant(
 					'shortcode_posts',
-					_x( 'Posts', 'Setting: Short-code Title', 'geditorial-socialite' )
+					_x( 'Posts', 'Setting: Short-code Title', 'geditorial-socialite' ),
 				),
 				$this->settings_shortcode_constant(
 					'shortcode_terms',
-					_x( 'Terms', 'Setting: Short-code Title', 'geditorial-socialite' )
+					_x( 'Terms', 'Setting: Short-code Title', 'geditorial-socialite' ),
 				),
 			],
 		];
@@ -546,8 +546,12 @@ class Socialite extends gEditorial\Module
 	}
 
 	// @SEE: https://codepen.io/geminorum/pen/xxrjYKK
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'fallback_icon' => NULL,
 			'context'       => NULL,
@@ -600,12 +604,16 @@ class Socialite extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			Core\HTML::rows( $list ),
 			$tag,
-			$args
+			$args,
 		);
 	}
 
-	public function shortcode_posts( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function shortcode_posts(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'id'      => NULL,
 			'fields'  => NULL,
@@ -632,12 +640,16 @@ class Socialite extends gEditorial\Module
 				$args['fields'],
 			) ?: NULL,
 			$tag,
-			$args
+			$args,
 		);
 	}
 
-	public function shortcode_terms( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function shortcode_terms(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'id'      => NULL,
 			'fields'  => NULL,
@@ -664,7 +676,7 @@ class Socialite extends gEditorial\Module
 				$args['fields'],
 			) ?: NULL,
 			$tag,
-			$args
+			$args,
 		);
 	}
 }

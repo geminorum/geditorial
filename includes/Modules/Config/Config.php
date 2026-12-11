@@ -167,7 +167,7 @@ class Config extends gEditorial\Module
 			gEditorial\Plugin::CAPABILITY_SETTINGS,
 			$slug,
 			[ $this, 'admin_settings_page' ],
-			Services\Icons::menu( $this->module->icon ),
+			Services\Icons::menu( $this->module->icon ?? NULL ),
 		);
 
 		// `tools_page_geditorial-tools`

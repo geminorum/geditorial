@@ -15,8 +15,8 @@ trait CoreBlocks
 	{
 		$blocktypes ??= $this->get_module_blocktypes();
 
-		foreach ( $blocktypes as $blocktype => $blocktypes_args )
-			if ( FALSE === $this->coreblocks__register_blocktype( $blocktype, $blocktypes_args ) )
+		foreach ( $blocktypes as $blocktype => $blocktype_args )
+			if ( FALSE === $this->coreblocks__register_blocktype( $blocktype, $blocktype_args ) )
 				$this->log( 'FAILED', sprintf( 'CANNOT REGISTER BLOCKTYPE: %s', $blocktype ), $blocktype );
 	}
 
@@ -110,7 +110,7 @@ trait CoreBlocks
 				};
 		}
 
-		return register_block_type( $blocktype, $args );
+		return \register_block_type( $blocktype, $args );
 	}
 
 	// @SEE: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-context/

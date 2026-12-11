@@ -258,11 +258,7 @@ trait CoreTaxonomies
 					else
 						break;
 
-					if ( is_array( $icon ) )
-						$args['menu_icon'] = Core\Icon::getBase64( $icon[1], $icon[0] );
-
-					else
-						$args['menu_icon'] = self::dsh( 'dashicons', $icon );
+					$args['menu_icon'] = Services\Icons::menu( $icon, 'tag' );
 
 					// NOTE: passing icon on the original format: string/array
 					$args[Services\Icons::MENUICON_PROP] = $icon;

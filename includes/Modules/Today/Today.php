@@ -1192,7 +1192,7 @@ class Today extends gEditorial\Module
 			if ( FALSE === ( $the_day = ModuleHelper::getTheDayFromPost( $post, $default, $constants ) ) )
 				return $null;
 
-			if ( ! $the_date = ModuleHelper::getTheDayDateMySQL( $the_day, $default, FALSE ) )
+			if ( ! $the_date = ModuleHelper::getTheDayDateMySQL( $the_day, $default ) )
 				return $null;
 
 			return Services\Calendars::getPostEvent( $post, $context, $the_date );
@@ -1240,8 +1240,12 @@ class Today extends gEditorial\Module
 		return $events;
 	}
 
-	public function main_shortcode( null|string|array $atts = [], ?string $content = NULL, string $tag = '' ): mixed
-	{
+	public function main_shortcode(
+		null|string|array $atts    = [],
+		?string           $content = NULL,
+		string            $tag     = '',
+	): mixed {
+
 		$args = WordPress\ShortCode::attributes( [
 			'cal'       => $this->default_calendar(),
 			'day'       => '',
@@ -1271,7 +1275,7 @@ class Today extends gEditorial\Module
 		return gEditorial\ShortCode::wrap(
 			$html,
 			$this->constant( 'main_shortcode' ),
-			$args
+			$args,
 		);
 	}
 

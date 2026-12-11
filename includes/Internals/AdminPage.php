@@ -70,7 +70,7 @@ trait AdminPage
 			$cap,
 			$slug,
 			[ $this, 'render_menu_adminpage' ],
-			Services\Icons::menu( $this->module->icon ),
+			Services\Icons::menu( $this->module->icon ?? NULL ),
 			$position ?? $this->positions[$context] ?? 3,
 		);
 
