@@ -6,5 +6,5 @@
 		'wp-url',
 		'xlsx'
 	),
-	'version' => 'd46309ec0ee5aeb10b08'
+	'version' => '1bcae63a524199da1446'
 );

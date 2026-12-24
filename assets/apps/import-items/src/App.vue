@@ -28,9 +28,7 @@
           <th class="table-actions" style="width:40px">
             <ImportSpinner :class="{ 'is-active': searchSpinner }" :title="i18n.loading"></ImportSpinner>
           </th>
-          <th v-for="(field, key) in fields" :class="[key]">
-            {{ field }}
-          </th>
+          <th v-for="(field, key) in fields" :class="[key]" :title="field"><span>{{ field }}</span></th>
         </tr>
       </thead><tbody>
         <tr v-for="item in filteredItems" :key="item.id">

@@ -8,6 +8,7 @@
   background-color: #fff;
   border: 1px solid #8c8f94;
   border-top: none;
+  z-index: 1;
 
   .close-me {
     position: absolute;

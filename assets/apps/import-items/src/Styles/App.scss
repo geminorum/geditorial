@@ -170,10 +170,24 @@
       width: calc(28px + 2px + 28px);
     }
 
-    // &.title {}
+    > span {
+      display: inline-block;
+      vertical-align: middle;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    &.identifier {
-      width: 65px;
+    &.title { width: auto; }
+    &.identifier { width: 8ch; } // 65px;
+
+    &.venue_string {
+      span { width: 25px; }
+    }
+
+    &.total_hours,
+    &.total_days, {
+     span { width: 25px; }
     }
   }
 
