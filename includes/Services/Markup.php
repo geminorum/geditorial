@@ -256,4 +256,50 @@ MARKUP;
 			'style' => 'text-wrap:auto',
 		], $input );
 	}
+
+	// NOTE: simpler version: `gEditorial\Plugin::nojs()`
+	public static function noScriptMessage( bool $verbose = TRUE ): string|true
+	{
+		$html = Core\HTML::tag( 'noscript', Core\HTML::strong(
+			_x( 'We\'re sorry but this application doesn\'t work properly without JavaScript enabled. Please enable it to continue.', 'Service: Markup: No Script Message', 'geditorial' ),
+		) );
+
+		if ( ! $verbose )
+			return $html;
+
+		echo $html;
+		return TRUE;
+	}
+
+	public static function renderAppMounter( string $name, ?string $module = '', bool $verbose = TRUE, ?string $message = NULL ): string|true
+	{
+		$html = Core\HTML::tag( 'div', [
+			'id'    => self::dsh( static::BASE, 'app', $name ),
+			'class' => [
+				'-wrap',
+				self::dsh( static::BASE, 'wrap' ),
+				self::pdsh( $module ),
+				'editorial-app',
+				'hide-if-no-js',
+			],
+		], $message ?? gEditorial\Plugin::moment() );
+
+		if ( ! $verbose )
+			return $html;
+
+		echo $html;
+		return TRUE;
+	}
+
+	public static function renderChartJS( string $name, false|string $module = FALSE ): string
+	{
+		return Core\HTML::wrap( Core\HTML::tag( 'canvas', [
+			'id' => self::dsh( static::BASE, 'chart', $name ),
+		] ), [
+			self::dsh( static::BASE, 'wrap' ),
+			self::pdsh( $module ),
+			'editorial-chart',
+			'hide-if-no-js',
+		] );
+	}
 }

@@ -20,42 +20,6 @@ class Scripts extends WordPress\Main
 		return strtolower( self::dsh( static::BASE, str_replace( '.', '-', $name ) ) );
 	}
 
-	// TODO: move to `Services\Markup`
-	// NOTE: simpler version: `gEditorial\Plugin::nojs()`
-	public static function noScriptMessage( bool $verbose = TRUE ): string|true
-	{
-		$html = Core\HTML::tag( 'noscript', Core\HTML::strong(
-			_x( 'We\'re sorry but this application doesn\'t work properly without JavaScript enabled. Please enable it to continue.', 'Scripts: No Script Message', 'geditorial' ),
-		) );
-
-		if ( ! $verbose )
-			return $html;
-
-		echo $html;
-		return TRUE;
-	}
-
-	// TODO: move to `Services\Markup`
-	public static function renderAppMounter( string $name, ?string $module = '', bool $verbose = TRUE, ?string $message = NULL ): string|true
-	{
-		$html = Core\HTML::tag( 'div', [
-			'id'    => self::dsh( static::BASE, 'app', $name ),
-			'class' => [
-				'-wrap',
-				self::dsh( static::BASE, 'wrap' ),
-				( $module ? ( '-'.$module ) : '' ),
-				'editorial-app',
-				'hide-if-no-js',
-			],
-		], $message ?? Plugin::moment() );
-
-		if ( ! $verbose )
-			return $html;
-
-		echo $html;
-		return TRUE;
-	}
-
 	public static function enqueueApp( string $name, array $dependencies = [], ?string $version = NULL, string $path = 'assets/apps', ?string $base_path = NULL, ?string $base_url = NULL ): string
 	{
 		$script = sprintf( '%s%s/%s/build/main.js',        $base_url  ?? static::URL,  $path, $name );
@@ -756,19 +720,6 @@ JS;
 		return $enqueue
 			? self::enqueuePackage( 'chartjs', 'chart.js/chart.umd', [], $ver )
 			: self::registerPackage( 'chartjs', 'chart.js/chart.umd', [], $ver );
-	}
-
-	// TODO: move to `Services\Markup`
-	public static function markupChartJS( string $name, false|string $module = FALSE ): string
-	{
-		return Core\HTML::wrap( Core\HTML::tag( 'canvas', [
-			'id' => self::dsh( static::BASE, 'chart', $name ),
-		] ), [
-			self::dsh( static::BASE, 'wrap' ),
-			( $module ? ( '-'.$module ) : '' ),
-			'editorial-chart',
-			'hide-if-no-js',
-		] );
 	}
 
 	public static function enqueueChartJS_Bar( string $name, array $data, array $atts = [] ): string

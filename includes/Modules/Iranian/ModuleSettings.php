@@ -294,7 +294,7 @@ class ModuleSettings extends gEditorial\Settings
 
 		echo self::toolboxColumnOpen( _x( 'Iranian Reports', 'Header', 'geditorial-iranian' ) );
 			echo self::toolboxCardOpen( _x( 'Country Summary', 'Card Title', 'geditorial-iranian' ), FALSE );
-				echo gEditorial\Scripts::markupChartJS( $chartname, static::MODULE );
+				echo Services\Markup::renderChartJS( $chartname, static::MODULE );
 			echo '</div>';
 		echo '</div>';
 

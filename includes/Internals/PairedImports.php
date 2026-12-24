@@ -240,8 +240,8 @@ trait PairedImports
 				),
 			);
 
-				gEditorial\Scripts::renderAppMounter( 'import-items', $this->key );
-				gEditorial\Scripts::noScriptMessage();
+				Services\Markup::renderAppMounter( 'import-items', $this->key );
+				Services\Markup::noScriptMessage();
 
 			gEditorial\Settings::wrapClose( TRUE, $context );
 

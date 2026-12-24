@@ -425,8 +425,8 @@ class Byline extends gEditorial\Module
 				),
 			);
 
-				gEditorial\Scripts::renderAppMounter( static::APP_NAME, $this->key );
-				gEditorial\Scripts::noScriptMessage();
+				Services\Markup::renderAppMounter( static::APP_NAME, $this->key );
+				Services\Markup::noScriptMessage();
 
 			ModuleSettings::wrapClose( FALSE, $context );
 

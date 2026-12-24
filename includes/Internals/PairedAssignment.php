@@ -174,8 +174,8 @@ trait PairedAssignment
 				),
 			);
 
-				gEditorial\Scripts::renderAppMounter( $custom_app ?? ( defined( 'self::APP_NAME' ) ? constant( 'self::APP_NAME' ) : 'assignment-dock' ), $this->key );
-				gEditorial\Scripts::noScriptMessage();
+				Services\Markup::renderAppMounter( $custom_app ?? ( defined( 'self::APP_NAME' ) ? constant( 'self::APP_NAME' ) : 'assignment-dock' ), $this->key );
+				Services\Markup::noScriptMessage();
 
 			gEditorial\Settings::wrapClose( FALSE, $context );
 

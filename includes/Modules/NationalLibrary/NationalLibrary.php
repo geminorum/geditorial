@@ -529,8 +529,8 @@ class NationalLibrary extends gEditorial\Module
 	// NOTE: fires via @hook: `geditorial_national_library_searchform`
 	public function searchform_frontend( bool $enqueue = TRUE ): void
 	{
-		gEditorial\Scripts::renderAppMounter( static::APP_NAME, $this->module->name );
-		gEditorial\Scripts::noScriptMessage();
+		Services\Markup::renderAppMounter( static::APP_NAME, $this->module->name );
+		Services\Markup::noScriptMessage();
 
 		if ( $enqueue )
 			$this->_do_enqueue_app();
@@ -1018,7 +1018,7 @@ class NationalLibrary extends gEditorial\Module
 		if ( FALSE === $args['context'] )
 			return NULL;
 
-		$html = gEditorial\Scripts::renderAppMounter(
+		$html = Services\Markup::renderAppMounter(
 			static::APP_NAME,
 			$this->module->name,
 			FALSE,
@@ -1029,7 +1029,7 @@ class NationalLibrary extends gEditorial\Module
 			$this->_do_enqueue_app();
 
 		return gEditorial\ShortCode::wrap(
-			$html.gEditorial\Scripts::noScriptMessage( FALSE ),
+			$html.Services\Markup::noScriptMessage( FALSE ),
 			$this->constant( 'searchform_shortcode' ),
 			$args,
 		);

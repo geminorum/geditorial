@@ -872,8 +872,8 @@ trait SubContents
 				),
 			);
 
-				gEditorial\Scripts::renderAppMounter( $custom_app ?? 'subcontent-grid', $this->key );
-				gEditorial\Scripts::noScriptMessage();
+				Services\Markup::renderAppMounter( $custom_app ?? 'subcontent-grid', $this->key );
+				Services\Markup::noScriptMessage();
 
 			gEditorial\Settings::wrapClose( FALSE, $context );
 
