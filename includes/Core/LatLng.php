@@ -104,8 +104,8 @@ class LatLng extends Base
 		if ( $geo_link = self::extractFromGeoLink( $sanitized, '' ) )
 			return $geo_link;
 
-		// if ( $custom_scheme = self::extractFromCustomScheme( $sanitized, '' ) )
-		// 	return $custom_scheme;
+		// `if ( $custom_scheme = self::extractFromCustomScheme( $sanitized, '' ) )`
+		// 	`return $custom_scheme;`
 
 		// Extracts `lat/lng` from URLs
 		if ( URL::isValid( $sanitized ) )
@@ -161,8 +161,8 @@ class LatLng extends Base
 	// Standard Formats
 	// https://www.npmjs.com/package/haversine-distance
 	// `{ latitude: 37.8136, longitude: 144.9631 }` // (object)
-	// `{ lat: 37.8136, lng: 144.9631 }` // lat, lng (object)
-	// `{ lat: 33.8650, lon: 151.2094 }` // lat, lon (object)
+	// `{ lat: 37.8136, lng: 144.9631 }` // `lat`, `lng` (object)
+	// `{ lat: 33.8650, lon: 151.2094 }` // `lat`, `lon` (object)
 	// `[ 144.9631, 37.8136 ];` // GeoJSON (array)
 	public static function extractFromObject( object $data, mixed $fallback = FALSE ): mixed
 	{
@@ -416,9 +416,13 @@ class LatLng extends Base
 		'https://plus.codes/',
 	];
 
-	public static function extractFromPlusCode( mixed $data, $fallback = FALSE, $reference = NULL )
-	{
-		if ( ! $data = Text::force( $data ) )
+	public static function extractFromPlusCode(
+		mixed $input,
+		mixed $fallback  = FALSE,
+		mixed $reference = NULL,
+	): mixed {
+
+		if ( ! $data = Text::force( $input ) )
 			return $fallback;
 
 		/**
@@ -474,21 +478,21 @@ class LatLng extends Base
 	 * Extracts coordinates from given Neshan.org identifier.
 	 * @example `6a_bs-tSIxQN1b` from `https://nshn.ir/6a_bs-tSIxQN1b`
 	 *
-	 * @param string $data
-	 * @param bool $fallback
+	 * @param mixed $input
+	 * @param mixed $fallback
 	 * @param mixed $reference
-	 * @return null|false|string
+	 * @return mixed
 	 */
 	public static function extractFromNeshan(
-		string $data,
-		null|false|string $fallback = FALSE,
-		mixed $reference = NULL
-	): null|false|string {
+		mixed $input,
+		mixed $fallback  = FALSE,
+		mixed $reference = NULL,
+	): mixed {
 
-		if ( ! $data = Text::force( $data ) )
+		if ( ! $data = Text::force( $input ) )
 			return $fallback;
 
-		// $canonical = sprintf( 'https://neshan.org/maps/places/%s', $data );
+		// `$canonical = sprintf( 'https://neshan.org/maps/places/%s', $data );`
 		$canonical = sprintf( 'https://neshan.org/maps/share/%s', $data );
 
 		if ( ! $html = WordPress\Remote::getHTML( $canonical ) )
@@ -496,7 +500,7 @@ class LatLng extends Base
 
 		// `<div id="map" data-ssr-loc="lat,long"></div>`
 		$extracted = WordPress\HTML::extractAttributes( $html, [
-			'map' => 'data-ssr-loc',
+			'#map' => 'data-ssr-loc',
 		], [
 			'tag_name'    => 'DIV',
 			'breadcrumbs' => [ 'HTML', 'BODY' ],
@@ -520,14 +524,14 @@ class LatLng extends Base
 	// https://codeberg.org/comaps/url-processor/
 	// https://comaps.app/
 	// https://organicmaps.app/
-	// Regex("""((?:(?:https?://)?(?:comaps\.at|ge0\.me|omaps\.app)|ge0:/)/$URI_REST)""")
+	// `Regex("""((?:(?:https?://)?(?:comaps\.at|ge0\.me|omaps\.app)|ge0:/)/$URI_REST)""")`
 	public static function extractFromCoMaps(
-		string $data,
-		null|false|string $fallback = FALSE,
-		mixed $reference = NULL
-	): null|false|string {
+		mixed $input,
+		mixed $fallback  = FALSE,
+		mixed $reference = NULL,
+	): mixed {
 
-		if ( ! $data = Text::force( $data ) )
+		if ( ! $data = Text::force( $input ) )
 			return $fallback;
 
 		if ( ! ( $code = explode( '/', $data, 2 )[0] ?? '' ) )
@@ -540,14 +544,14 @@ class LatLng extends Base
 
 		// `<a class="button" id="geolink" href="geo:52.05539,-2.71519?Z=6">`
 		$extracted = WordPress\HTML::extractAttributes( $html, [
-			'geolink' => 'href',
+			'#geolink' => 'href',
 		], [
 			'tag_name'    => 'A',
 			'breadcrumbs' => [ 'HTML', 'BODY', 'DIV', 'DIV', 'DIV' ],
 		], TRUE );
 
 		return $extracted
-			? self::extractFromGeoLink( $sanitized, $fallback )
+			? self::extractFromGeoLink( $extracted, $fallback )
 			: $fallback;
 	}
 
@@ -587,13 +591,13 @@ class LatLng extends Base
 
 	/**
 	 * Converts `DMS` (degrees / minutes / seconds) to decimal degrees.
-	 * @author Todd Trann - May 22, 2015
+	 * @author `Todd Trann` - May 22, 2015
 	 * @source https://github.com/prairiewest/phpconvertdmstodecimal
 	 *
 	 * @param string $latlng
 	 * @return false|string
 	 */
-	public static function convertDMSToDecimal( $latlng )
+	public static function convertDMSToDecimal( string $latlng ): false|string
 	{
 		$valid           = FALSE;
 		$decimal_degrees = 0;
@@ -706,7 +710,7 @@ class LatLng extends Base
 	 *
 	 * @source `JeroenDesloovere\Distance::between()`
 	 * @link https://github.com/jeroendesloovere/distance
-	 * @author Jeroen Desloovere <info@jeroendesloovere.be>
+	 * @author `Jeroen Desloovere` <info@jeroendesloovere.be>
 	 * @source https://www.geodatasource.com/developers/php
 	 *
 	 * @param float $latitude1
@@ -844,7 +848,7 @@ class LatLng extends Base
 	{
 		return (bool) preg_match(
 			'/^(\+|-)?(?:180(?:(?:\.0{1,6})?)|(?:[0-9]|[1-9][0-9]|1[0-7][0-9])(?:(?:\.[0-9]{1,6})?))$/',
-			(string) $longitude
+			(string) $longitude,
 		);
 	}
 
@@ -860,7 +864,7 @@ class LatLng extends Base
 	{
 		return (bool) preg_match(
 			'/^[-]?(([0-8]?[0-9])\.(\d+))|(90(\.0+)?),[-]?((((1[0-7][0-9])|([0-9]?[0-9]))\.(\d+))|180(\.0+)?)$/',
-			sprintf( '%s,%s', $latitude, $longitude )
+			sprintf( '%s,%s', $latitude, $longitude ),
 		);
 	}
 
@@ -876,7 +880,7 @@ class LatLng extends Base
 	 * @param string $data
 	 * @return void
 	 */
-	public static function kmz( $data )
+	public static function kmz( $data ): void
 	{
 		header( 'Content-Type: application/vnd.google-earth.kmz' );
 		header( 'Content-Disposition: attachment; filename="test.kmz"' );

@@ -318,7 +318,7 @@ class Text extends Base
 
 		// `$text = self::stripPunctuation( $text );`
 
-		$text = str_replace( [ '%20', '+', '–', '—' ], '-', $text );
+		$text = str_replace( [ '%20', '+', '–', '—', '_' ], '-', $text );
 		$text = preg_replace( '/[\r\n\t -]+/', '-', $text );
 		$text = preg_replace( '/\.{2,}/', '.', $text );
 		// `$text = preg_replace( '/-{2,}/', '-', $text );`
@@ -1900,9 +1900,12 @@ class Text extends Base
 		return "\xEF\xBB\xBF".$output; // `UTF8-Bom` for the Damn Excel!
 	}
 
-	public static function download( string $contents, string $name, string $mime = 'application/octet-stream' ): bool
-	{
-		if ( ! $contents )
+	public static function download(
+		string $data,
+		string $name,
+	): bool {
+
+		if ( ! $data )
 			return FALSE;
 
 		header( 'Content-Description: File Transfer' );
@@ -1910,18 +1913,17 @@ class Text extends Base
 		header( 'Expires: 0' ); // no cache
 		header( 'Cache-Control: must-revalidate, post-check=0, pre-check=0' );
 		header( 'Cache-Control: private', FALSE );
-		header( 'Content-Type: '.$mime );
+		header( 'Content-Type: application/octet-stream' );
 		header( 'Content-Disposition: attachment; filename="'.$name.'"' );
 		header( 'Content-Transfer-Encoding: binary' );
 		header( 'Connection: close' );
 
 		@ob_clean();
-		flush();
+		@flush();
 
-		echo $contents;
+		echo $data;
 
 		exit;
-		return TRUE;
 	}
 
 	// TODO: move to `Core\Encoding`

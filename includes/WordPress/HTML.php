@@ -147,9 +147,20 @@ class HTML extends Core\Base
 
 		while ( $processor->next_tag( $tag_query ) ) {
 
-			foreach ( $lookup as $target_id => $target_attribute ) {
+			foreach ( $lookup as $target_selector => $target_attribute ) {
 
-				if ( $target_id !== $processor->get_attribute( 'id' ) )
+				// HTML ID attribute selector starting with `#`
+				if ( str_starts_with( $target_selector, '#' )
+					&& Core\Text::stripPrefix( $target_selector, '#' ) !== $processor->get_attribute( 'id' ) )
+					continue;
+
+				// CSS class selector starting with `.`
+				else if ( str_starts_with( $target_selector, '.' )
+					&& ! $processor->has_class( Core\Text::stripPrefix( $target_selector, '.' ) ) )
+					continue;
+
+				// HTML ID attribute selector without `#`
+				else if ( $target_selector !== $processor->get_attribute( 'id' ) )
 					continue;
 
 				if ( ! $attribute = $processor->get_attribute( $target_attribute ) )
@@ -158,7 +169,7 @@ class HTML extends Core\Base
 				if ( $single )
 					return $attribute;
 
-				$data[$target_id] = $attribute;
+				$data[$target_selector] = $attribute;
 			}
 		}
 

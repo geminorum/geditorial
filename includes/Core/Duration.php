@@ -7,7 +7,8 @@ class Duration extends Base
 
 	// TODO: must convert to `DataType`
 	// @SEE: `Timespan` DataType
-
+	// @SEE: https://github.com/markuspoerschke/iCal/issues/795
+	// https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.6
 
 	public static function is( mixed $input ): bool
 	{

@@ -43,14 +43,14 @@ class Link extends Base
 	 * @return array
 	 */
 	public static function buttonClass(
-		bool $small = TRUE,
+		bool         $small = TRUE,
 		string|array $extra = [],
 	): array {
 
 		$classes = array_merge( [
-			'btn'                   ,   // BS5
+			'btn'                   ,   // BS-5
 			'btn-default'           ,   // BS: DEPRECATED
-			'btn-outline-secondary' ,   // BS5
+			'btn-outline-secondary' ,   // BS-5
 			'button'                ,   // WP Core: Admin
 			'-button'               ,   // OURS!
 		], (array) $extra );
@@ -58,19 +58,19 @@ class Link extends Base
 		if ( ! $small )
 			return $classes;
 
-		$classes[] = 'btn-sm';        // BS5
+		$classes[] = 'btn-sm';        // BS-5
 		$classes[] = 'button-small';  // WP Core: Admin
 
 		return $classes;
 	}
 
 	public static function button(
-		mixed $html,
-		false|string $link = '#',
+		mixed             $html,
+		false|string      $link  = '#',
 		null|false|string $title = '',
-		bool $icon = FALSE,
-		mixed $data = [],
-		string $id = '',
+		bool              $icon  = FALSE,
+		mixed             $data  = [],
+		string            $id    = '',
 	): string {
 
 		if ( ! $html )
@@ -88,10 +88,10 @@ class Link extends Base
 
 	// @SEE: https://github.com/zxing/zxing/wiki/Barcode-Contents#e-mail-address
 	public static function mailto(
-		string $email,
-		null|false|string $title = '',
-		?string $content = NULL,
-		string|array $class = '',
+		string            $email,
+		null|false|string $title   = '',
+		?string           $content = NULL,
+		string|array      $class   = '',
 	): string {
 
 		return '<a class="'.HTML::prepClass( '-mailto', $class ).'"'
@@ -102,10 +102,10 @@ class Link extends Base
 	}
 
 	public static function tel(
-		string $number,
-		null|false|string $title = '',
-		?string $content = NULL,
-		string|array $class = '',
+		string            $number,
+		null|false|string $title   = '',
+		?string           $content = NULL,
+		string|array      $class   = '',
 	): string {
 
 		return '<a class="'.HTML::prepClass( '-tel', $class ).'"'
@@ -117,10 +117,10 @@ class Link extends Base
 	}
 
 	public static function geo(
-		string $data,
-		null|false|string $title = '',
-		?string $content = NULL,
-		string|array $class = '',
+		string            $data,
+		null|false|string $title   = '',
+		?string           $content = NULL,
+		string|array      $class   = '',
 	): string {
 
 		return '<a class="'.HTML::prepClass( '-geo', $class )
@@ -146,7 +146,7 @@ class Link extends Base
 
 		return HTML::escapeURL( sprintf(
 			Text::starts( $data, 'tel:' ) ? '%s' : 'tel:%s',
-			str_replace( [ '(', ')', '-', '.', '|', ' ' ], '', $data )
+			str_replace( [ '(', ')', '-', '.', '|', ' ' ], '', $data ),
 		) );
 	}
 
@@ -159,7 +159,7 @@ class Link extends Base
 
 		return HTML::escapeURL( sprintf(
 			Text::starts( $data, 'sms:' ) ? '%s' : 'sms:%s',
-			str_replace( [ '(', ')', '-', '.', '|', ' ' ], '', $data )
+			str_replace( [ '(', ')', '-', '.', '|', ' ' ], '', $data ),
 		) );
 	}
 
@@ -171,7 +171,7 @@ class Link extends Base
 
 		return HTML::escapeURL( sprintf(
 			Text::starts( $data, 'geo:' ) ? '%s' : 'geo:%s',
-			str_replace( [ '(', ')', '-', ' ' ], '', $data )
+			str_replace( [ '(', ')', '-', ' ' ], '', $data ),
 		) );
 	}
 }

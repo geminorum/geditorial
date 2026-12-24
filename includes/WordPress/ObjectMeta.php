@@ -34,7 +34,21 @@ class ObjectMeta extends Core\Base
 		return count( $NucleusObjectMetaRegistry[static::META_TYPE] );
 	}
 
-	// @REF: `register_post_meta()`
+	/**
+	 * Registers a meta key.
+	 *
+	 * It is recommended to register meta keys for a specific combination of
+	 * object type and object subtype. If passing an object subtype is omitted,
+	 * the meta key will be registered for the entire object type. However, it
+	 * can be partly overridden in case a more specific meta key of the same
+	 * name exists for the same object type and a subtype. If an object type
+	 * does not support any subtypes, such as blogs, users, or comments, you
+	 * should commonly call this function without passing a subtype.
+	 *
+	 * @param string $key
+	 * @param array $arguments
+	 * @return bool
+	 */
 	public static function register( string $key, false|array $arguments = [] ): bool
 	{
 		if ( ! $key )

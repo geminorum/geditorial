@@ -15,10 +15,10 @@ class Theme extends Core\Base
 	 * @param string $slug
 	 * @param null|string $name
 	 * @param bool $locate
-	 * @param array $args
+	 * @param array $arguments
 	 * @return void|array
 	 */
-	public static function getPart( $slug, $name = NULL, $locate = TRUE, $args = [] )
+	public static function getPart( string $slug, ?string $name = NULL, bool $locate = TRUE, array $arguments = [] )
 	{
 		$name      = (string) $name;
 		$templates = [];
@@ -31,12 +31,27 @@ class Theme extends Core\Base
 		if ( ! $locate )
 			return $templates;
 
-		do_action( "get_template_part_{$slug}", $slug, $name, $args );
-		do_action( 'get_template_part', $slug, $name, $templates, $args );
+		do_action( "get_template_part_{$slug}",
+			$slug,
+			$name,
+			$arguments,
+		);
 
-		locate_template( $templates, TRUE, FALSE, $args );
+		do_action( 'get_template_part',
+			$slug,
+			$name,
+			$templates,
+			$arguments,
+		);
 
-		do_action( "get_template_part_{$slug}_after", $slug, $name, $templates, $args );
+		locate_template( $templates, TRUE, FALSE, $arguments );
+
+		do_action( "get_template_part_{$slug}_after",
+			$slug,
+			$name,
+			$templates,
+			$arguments,
+		);
 	}
 
 	// @REF: `get_page_template()`
@@ -108,7 +123,7 @@ class Theme extends Core\Base
 		return wp_get_theme()->get_page_templates( $post, $posttype ?? 'page' );
 	}
 
-	public static function restPost( $data, $setup = FALSE, $network = FALSE )
+	public static function restPost( object $data, bool $setup = FALSE, bool $network = FALSE ): object
 	{
 		$dummy = [
 			'ID'                    => -9999,
@@ -249,7 +264,7 @@ class Theme extends Core\Base
 	}
 
 	// @SOURCE: `bp_theme_compat_reset_post()`
-	public static function resetQuery( $args = [], $extras = [], $content_callback = FALSE, $title_callback = FALSE )
+	public static function resetQuery( array $args = [], array $extras = [], false|callable $content_callback = FALSE, false|callable $title_callback = FALSE )
 	{
 		global $wp_query, $post;
 
@@ -289,13 +304,14 @@ class Theme extends Core\Base
 				'is_tax'        => FALSE,
 				'is_home'       => FALSE,
 				'is_front_page' => FALSE,
+				'is_singular'   => FALSE,
 
 				'taxonomy' => FALSE, // works for queried as term
 			], $args );
 
 		} else {
 
-			// to better support MySQL 8 and higher,
+			// To better support MySQL 8 and higher,
 			// which is dropping support for `NO_ZERO_DATES`
 			// @REF: `bbp_get_empty_datetime()`
 			$date = '0000-00-00 00:00:00';
@@ -333,22 +349,23 @@ class Theme extends Core\Base
 				'is_tax'        => FALSE,
 				'is_home'       => FALSE,
 				'is_front_page' => FALSE,
+				'is_singular'   => FALSE,
 
 				'taxonomy' => FALSE, // works for queried as term
 			], $args );
 		}
 
-		// Set the `$post` global.
+		// Sets the `$post` global.
 		$post = new \WP_Post( (object) $dummy );
 
-		// Copy the new post global into the main `$wp_query`.
+		// Copies the new post global into the main `$wp_query`.
 		$wp_query->post  = $post;
 		$wp_query->posts = [ $post ];
 
 		$wp_query->queried_object    = $post;
 		$wp_query->queried_object_id = $post->ID;
 
-		// Prevent comments form from appearing.
+		// Prevents comments form from appearing.
 		$wp_query->post_count    = 1;
 		$wp_query->is_404        = $dummy['is_404'];
 		$wp_query->is_page       = $dummy['is_page'];
@@ -357,15 +374,16 @@ class Theme extends Core\Base
 		$wp_query->is_tax        = $dummy['is_tax'];
 		$wp_query->is_home       = $dummy['is_home'];
 		$wp_query->is_front_page = $dummy['is_front_page'];
+		$wp_query->is_singular   = $dummy['is_singular'];
 
 		unset( $dummy );
 
-		// Force the header back to 200 status if not a deliberate 404.
+		// Forces the header back to 200 status if not a deliberate 404.
 		// @REF: https://bbpress.trac.wordpress.org/ticket/1973
 		if ( ! $wp_query->is_404() )
 			status_header( 200 );
 
-		// If we are resetting a post, we are in theme compat.
+		// If we are resetting a post, we are in `theme-compat` mode.
 		self::compatActive( TRUE );
 
 		if ( FALSE !== $extras )
@@ -374,9 +392,9 @@ class Theme extends Core\Base
 		if ( $content_callback && is_callable( $content_callback ) )
 			Hook::filterOnce( 'the_content', $content_callback, 12, 1 );
 
-		// NOTE: can not relay on `$post_id` filter data!
+		// NOTE: can not rely on `$post_id` filter data!
 		if ( $title_callback && is_callable( $title_callback ) )
-			// Hook::filterOnce( 'the_title', $title_callback, 12, 2 );
+			// `Hook::filterOnce( 'the_title', $title_callback, 12, 2 );`
 			add_filter( 'the_title', $title_callback, 12, 2 );
 
 		// If we are in `theme-compat`, we don't need the `Edit` post link.
@@ -433,17 +451,27 @@ class Theme extends Core\Base
 			add_filter( 'gtheme_navigation_crumb_archive', '__return_false' );
 	}
 
-	public static function set404()
+	public static function set404(): bool
 	{
 		global $wp_query;
 
-		if ( empty( $wp_query ) || ! \is_object( $wp_query ) )
+		if ( empty( $wp_query ) || ! is_object( $wp_query ) )
 			return FALSE;
 
 		return $wp_query->is_404 = TRUE;
 	}
 
-	public static function render_post_template( $template, $post, $args = [] )
+	public static function setSingular(): bool
+	{
+		global $wp_query;
+
+		if ( empty( $wp_query ) || ! is_object( $wp_query ) )
+			return FALSE;
+
+		return $wp_query->is_singular = TRUE;
+	}
+
+	public static function render_post_template( string $template, mixed $post, array $args = [] ): void
 	{
 		if ( ! $post = Post::get( $post ) )
 			return;

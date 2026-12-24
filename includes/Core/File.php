@@ -944,10 +944,10 @@ class File extends Base
 	}
 
 	// @REF: https://paulund.co.uk/html5-download-attribute
+	// @SEE: https://github.com/gasparesganga/jquery-ajax-downloader
 	public static function download(
 		string  $path,
 		?string $name = NULL,
-		string  $mime = 'application/octet-stream',
 	): bool {
 
 		if ( ! self::readable( $path ) )
@@ -966,7 +966,7 @@ class File extends Base
 		header( 'Expires: 0' ); // no cache
 		header( 'Cache-Control: must-revalidate, post-check=0, pre-check=0' );
 		header( 'Cache-Control: private', FALSE );
-		header( 'Content-Type: '.$mime );
+		header( 'Content-Type: application/octet-stream' );
 		header( 'Content-Length: '.self::size( $path ) );
 		header( 'Content-Disposition: attachment; filename="'.( $name ?? basename( $path ) ).'"' );
 		header( 'Content-Transfer-Encoding: binary' );
