@@ -688,7 +688,7 @@ JS;
 
 	// @REF: https://github.com/mbraak/jqTree
 	// @REF: http://mbraak.github.io/jqTree/
-	public static function pkgJqTree( bool $enqueue = FALSE, string $ver = '2.0.1' )
+	public static function pkgJqTree( bool $enqueue = FALSE, string $ver = '2.1.1' )
 	{
 		return $enqueue
 			? self::enqueuePackage( 'jqtree', 'jqtree/tree.jquery', [ 'jquery' ], $ver )
