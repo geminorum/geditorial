@@ -494,7 +494,6 @@ JS;
 
 	/**
 	 * Registers or Enqueues the `JsBarcode` package.
-	 * TODO: move to `Services\Barcodes`
 	 *
 	 * @repo https://github.com/lindell/JsBarcode
 	 *

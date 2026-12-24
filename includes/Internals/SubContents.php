@@ -740,7 +740,7 @@ trait SubContents
 		return $this->filters( 'provide_markup', $markup, $parent, $context );
 	}
 
-	protected function subcontent_do_main_shortcode( 
+	protected function subcontent_do_main_shortcode(
 		null|string|array $atts    = [],
 		?string           $content = NULL,
 		string            $tag     = '',

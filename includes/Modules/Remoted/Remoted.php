@@ -349,7 +349,7 @@ class Remoted extends gEditorial\Module
 
 		Core\File::removeDir( Core\File::join( get_temp_dir(), $identifier ) );
 
-		@unlink( Core\File::join(
+		Core\File::unlink( Core\File::join(
 			$destination ?? WP_CONTENT_DIR,
 			sprintf( '%s.zip', $identifier )
 		) );

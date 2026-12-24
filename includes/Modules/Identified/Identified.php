@@ -287,7 +287,7 @@ class Identified extends gEditorial\Module
 				'href'   => Services\Barcodes::binaryEyeLink( $type, Core\URL::home() ),
 				'title'  => Services\Icons::adminBarMarkup( 'camera' ),
 				'meta'   => [
-					'class' => $this->adminbar__get_css_class( [ '-binary-eye', '-'.$type ], TRUE ),
+					'class' => $this->adminbar__get_css_class( [ '-binary-eye', self::pdsh( $type ) ], TRUE ),
 					'title' => sprintf(
 						/* translators: `%s`: identifier type */
 						_x( 'Scan %s', 'Node Title', 'geditorial-identified' ),

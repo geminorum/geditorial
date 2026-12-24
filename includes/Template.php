@@ -108,7 +108,11 @@ class Template extends WordPress\Main
 		if ( empty( $args['wrap'] ) )
 			return $html;
 
-		return '<div class="'.Core\HTML::prepClass( static::BASE.'-wrap', ( $module ? '-'.$module : '' ), '-term-image-wrap' ).'">'.$html.'</div>';
+		return '<div class="'.Core\HTML::prepClass(
+			static::BASE.'-wrap',
+			self::pdsh( $module ),
+			'-term-image-wrap'
+		).'">'.$html.'</div>';
 	}
 
 	public static function termImage( array $arguments = [], ?string $module = NULL ): bool|string

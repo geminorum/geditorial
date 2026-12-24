@@ -70,7 +70,7 @@ class Datetime extends WordPress\Main
 	public static function stringFormat( string $input ): string
 	{
 		// FIXME: WTF: messes with the dates!
-		// $input = str_replace( '/', self::dateSeparator(), $input );
+		// `$input = str_replace( '/', self::dateSeparator(), $input );`
 
 		return Core\Text::trim( $input );
 	}
@@ -143,7 +143,7 @@ class Datetime extends WordPress\Main
 				Core\Date::get(
 					$format ?? self::dateFormats( 'daydate' ),
 					$post->post_modified,
-				)
+				),
 			)
 			: Core\Date::htmlDateTime(
 				$post->post_modified,
@@ -155,7 +155,7 @@ class Datetime extends WordPress\Main
 	public static function htmlHumanTime(
 		mixed   $datetime,
 		bool    $flip            = FALSE,
-		?string $timezone_string = NULL
+		?string $timezone_string = NULL,
 	): false|string {
 
 		if ( ! $timestamp = Core\Date::timestamp( $datetime, $timezone_string, FALSE ) )
@@ -527,7 +527,7 @@ class Datetime extends WordPress\Main
 
 		// NOTE: full-dates stored in Gregorian
 		else if ( Core\Date::isInFormat( $sanitized, 'Y-m-d' ) )
-			// $datetime = sprintf( '%s 23:59:59', $sanitized );
+			// `$datetime = sprintf( '%s 23:59:59', $sanitized );`
 			$datetime = sprintf( '%s 00:00:00', $sanitized );
 
 		else if ( Core\Date::isInFormat( $sanitized, $format ?? Core\Date::MYSQL_FORMAT ) )

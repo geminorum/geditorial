@@ -477,7 +477,8 @@ class Lingo extends gEditorial\Module
 
 	protected function render_imports_html( string $uri, string $sub, string $action, string $context ): bool
 	{
-		$context   ??= 'imports';
+		$context ??= 'imports';
+
 		$rawdata   = $this->get_imports_raw_data();
 		$taxonomy  = $this->constant( 'language_taxonomy' );
 		$metakeys  = $this->_get_supported_metakeys( $context );
@@ -503,7 +504,7 @@ class Lingo extends gEditorial\Module
 	public function terms_disable_field_edit( bool $disabled, string $field, string $taxonomy ): bool
 	{
 		return $taxonomy === $this->constant( 'language_taxonomy' )
-			? ( ! current_user_can( 'manage_options' ) ) // restrict to administrators only!
+			? ( ! current_user_can( 'manage_options' ) )  // restrict to administrators only!
 			: $disabled;
 	}
 
